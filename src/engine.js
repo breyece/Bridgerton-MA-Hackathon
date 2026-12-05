@@ -273,19 +273,55 @@
     } else if (/section loss|steel/.test(desc)) {
       lines.push({ label: "Structural steel repairs", trace: "DERIVED_unit_costs.csv item 107.97 avg_other_bids_unit", math: "Priced per LB ($" + (prices.steel && prices.steel.price) + "). Quantity is " + qty + " " + unit + ".", amount: null, assumption: "EA or LF is not converted to pounds. Material dollars are not applied." });
     }
-    const labor = hours && rate ? hours * rate : null;
+    const laborLow = hours && rate ? hours * (rate / 1.5) : null;
+    const laborHigh = hours && rate ? hours * rate * 1.25 : null;
+    const matLow = material == null ? null : material * 0.75;
+    const matHigh = material == null ? null : material * 1.35;
     if (hours) {
       lines.push({
         label: "Crew time",
-        trace: rate ? "Hours × loaded rate" : "Hours only",
-        math: hours + " h × " + (rate ? "$" + rate + "/h" : "rate not set"),
-        amount: labor,
-        assumption: "Rate is an estimate and can be changed. SIMULATED_work_orders.csv has no dollar amounts."
+        trace: rate ? "Hours × BLS wage to loaded rate × 1.25" : "Hours only",
+        math: hours + " h × " + (rate ? "($" + (rate / 1.5).toFixed(2) + "–$" + (rate * 1.25).toFixed(2) + ")/h" : "rate not set"),
+        amount: laborLow,
+        assumption: "Low is the published wage (rate / 1.50). High is the loaded rate plus 25% for a short call. See reference/cost-range.md."
       });
     }
-    const total = (material || 0) + (labor || 0);
-    const partial = material == null || labor == null;
-    return { material, labor, total, partial, lines, hours: hours || null, rate: rate || null };
+    const has = laborLow != null || material != null;
+    const low = has ? (laborLow || 0) + (matLow || 0) : null;
+    const high = has ? (laborHigh || 0) + (matHigh || 0) : null;
+    const partial = material == null || laborLow == null;
+    return { material, labor: laborLow, low, high, total: has ? (low + high) / 2 : 0, partial, lines, hours: hours || null, rate: rate || null };
+  }
+
+  function fitDay(crews, cand, bridge, finding, hours, bookings, startDate, skipBad) {
+    let best = null;
+    cand.forEach(crew => {
+      let day = startDate;
+      for (let i = 0; i < 120; i++) {
+        const fx = dayForecast(bridge, day);
+        if (skipBad && weatherSensitive(finding) && fx && fx.bad) {
+          day = addDays(day, 1);
+          continue;
+        }
+        const week = monday(day);
+        const used = (bookings[crew.id] && bookings[crew.id][week]) || 0;
+        const free = crew.hoursPerWeek - used;
+        if (hours <= crew.hoursPerWeek && hours <= free) {
+          const slot = {
+            ok: true, crew: crew.id, crewSize: crew.size, hoursPerWeek: crew.hoursPerWeek,
+            date: day, week, hours, bookedThrough: crew.bookedThrough,
+            fte: crew.size ? Math.round(crew.size * (hours / crew.hoursPerWeek) * 100) / 100 : null,
+            district: crew.district,
+            weather: fx ? fx.text : "Past the 7-day forecast",
+            temp: fx ? fx.temp : null
+          };
+          if (!best || slot.date < best.date || (slot.date === best.date && crew.hoursPerWeek > best.hoursPerWeek)) best = slot;
+          break;
+        }
+        day = addDays(monday(day), 7);
+      }
+    });
+    return best;
   }
 
   function proposeSlot(crews, bridge, finding, asOf, hours, bookings) {
@@ -315,33 +351,20 @@
         if (after > start) start = after;
       }
       if (spring && spring > start) start = spring;
-      const sensitive = weatherSensitive(finding);
-      let day = start;
-      let heldForWeather = false;
-      for (let i = 0; i < 120; i++) {
-        const fx = dayForecast(bridge, day);
-        if (sensitive && fx && fx.bad) {
-          heldForWeather = true;
-          day = addDays(day, 1);
-          continue;
-        }
-        const week = monday(day);
-        const used = (bookings[crew.id] && bookings[crew.id][week]) || 0;
-        const free = crew.hoursPerWeek - used;
-        if (hours <= crew.hoursPerWeek && hours <= free) {
-          const slot = {
-            ok: true, crew: crew.id, crewSize: crew.size, hoursPerWeek: crew.hoursPerWeek,
-            date: day, week, hours, contract, winter: winter || null, bookedThrough: crew.bookedThrough,
-            fte: crew.size ? Math.round(crew.size * (hours / crew.hoursPerWeek) * 100) / 100 : null,
-            district: crew.district,
-            weather: fx ? fx.text : "Past the 7-day forecast",
-            heldForWeather
-          };
-          if (!best || slot.date < best.date || (slot.date === best.date && crew.hoursPerWeek > best.hoursPerWeek)) best = slot;
-          break;
-        }
-        day = addDays(monday(day), 7);
+      const calendar = fitDay(crews, [crew], bridge, finding, hours, bookings, start, false);
+      if (!calendar) return;
+      let suggested = null;
+      const fx = dayForecast(bridge, calendar.date);
+      if (weatherSensitive(finding) && fx && fx.bad) {
+        suggested = fitDay(crews, [crew], bridge, finding, hours, bookings, calendar.date, true);
       }
+      const slot = Object.assign(calendar, {
+        contract, winter: winter || null,
+        suggestedDate: suggested && suggested.date !== calendar.date ? suggested.date : null,
+        suggestText: suggested && suggested.date !== calendar.date ? suggested.weather : null,
+        suggestTemp: suggested && suggested.date !== calendar.date ? suggested.temp : null
+      });
+      if (!best || slot.date < best.date || (slot.date === best.date && crew.hoursPerWeek > best.hoursPerWeek)) best = slot;
     });
     if (!best) return { ok: false, contract, winter: winter || null, reason: "Hours do not fit in a week without passing HOURS_PER_WEEK_AVAILABLE." };
     return best;
@@ -378,6 +401,10 @@
     approved.forEach(p => {
       const hours = p.st.hours != null && p.st.hours !== "" ? +p.st.hours : null;
       const slot = proposeSlot(data.crews, p.bridge, p.f, asOf, hours, bookings);
+      if (slot.ok && p.st.slotDate) {
+        slot.date = p.st.slotDate;
+        slot.week = monday(p.st.slotDate);
+      }
       slotById[p.f.id] = slot;
       if (slot.ok) {
         bookings[slot.crew] = bookings[slot.crew] || {};
@@ -415,7 +442,13 @@
         cost,
         hours: previewHours,
         finding: p.f,
-        bridge: p.bridge
+        bridge: p.bridge,
+        status: p.st.decision === "approve" ? "Scheduled"
+          : p.st.requested ? "Requested"
+          : p.st.decision === "defer" ? "Deferred"
+          : p.st.decision === "escalate" ? "Escalated"
+          : p.st.decision === "reject" ? "Closed"
+          : "Open"
       };
     });
   }
@@ -504,7 +537,7 @@
       return { ok: false, error: "Unknown finding.", state: next };
     }
     const st = Object.assign({}, next.st[cmd.id]);
-    const reason = (cmd.reason || "").trim();
+    let reason = (cmd.reason || "").trim();
     if ((action === "defer" || action === "escalate" || action === "reject") && !reason) {
       next.hist.pop();
       return { ok: false, error: "A reason is required.", state: next };
@@ -542,6 +575,32 @@
     } else if (action === "briefed") {
       st.briefed = !st.briefed;
       label = st.briefed ? "On the board" : "Off the board";
+    } else if (action === "request") {
+      if (!st.verified && !cmd.verified) {
+        next.hist.pop();
+        return { ok: false, error: "Verify the extracted finding before requesting a work order.", state: next };
+      }
+      st.verified = true;
+      st.requested = true;
+      const n = state.woSeq || 1;
+      st.woId = st.woId || ("DESK-" + String(n).padStart(4, "0"));
+      if (!(state.st[cmd.id] && state.st[cmd.id].woId)) next.woSeq = n + 1;
+      st.requestedBy = who;
+      st.requestedAt = new Date().toISOString();
+      label = "Work order requested " + st.woId;
+    } else if (action === "schedule") {
+      if (!st.requested) {
+        next.hist.pop();
+        return { ok: false, error: "Request the work order before scheduling it.", state: next };
+      }
+      st.scheduled = true;
+      st.decision = "approve";
+      st.approvedBy = who;
+      st.approvedAt = new Date().toISOString();
+      st.slotDate = cmd.slotDate || st.slotDate || null;
+      st.dateChoice = cmd.dateChoice || "kept";
+      label = "Scheduled " + st.woId + " for " + (st.slotDate || "unspecified");
+      reason = (st.dateChoice === "suggested" ? "Accepted suggested day" : "Kept calendar day");
     } else if (action !== "correct") {
       next.hist.pop();
       return { ok: false, error: "Unknown action.", state: next };
@@ -575,7 +634,8 @@
     return {
       asOf: data.meta.asOfDefault || "2026-12-05",
       who: "",
-      role: "dispatcher",
+      role: "pm",
+      personRole: "Program manager",
       filter: "all",
       rate: b.laborRate != null ? b.laborRate : DEFAULT_RATE,
       budgets: {

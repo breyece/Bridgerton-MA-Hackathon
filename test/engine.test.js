@@ -68,8 +68,13 @@ assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: "", role
 st.who = "D1 engineer";
 assert.equal(E.answer(data, st, { id: scour.id, action: "defer", who: st.who, role: "dispatcher", reason: "" }).ok, false);
 assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: st.who, role: "dispatcher" }).ok, false);
-const ok = E.answer(data, st, { id: scour.id, action: "approve", who: st.who, role: "dispatcher", verified: true, hours: 24 });
+const requested = E.answer(data, st, { id: scour.id, action: "request", who: st.who, role: "Dispatcher", verified: true, hours: 24 });
+assert.equal(requested.ok, true);
+assert.equal(requested.state.log[requested.state.log.length - 1].role, "Dispatcher");
+assert.ok(/requested/.test(requested.state.log[requested.state.log.length - 1].action));
+const ok = E.answer(data, requested.state, { id: scour.id, action: "schedule", who: st.who, role: "Dispatcher", slotDate: "2027-03-01", dateChoice: "kept" });
 assert.equal(ok.ok, true);
+assert.ok(/Kept calendar day/.test(ok.state.log[ok.state.log.length - 1].reason));
 const cards = E.buildCards(data, ok.state);
 assert.equal(cards[0].state, "Active");
 assert.equal(cards.filter(c => c.state === "Active").length, 1);
@@ -112,8 +117,8 @@ const paint = {
 };
 const paintSlot = E.proposeSlot(crews, wet, paint, "2026-12-05", 24, {});
 assert.equal(paintSlot.ok, true);
-assert.equal(paintSlot.date, "2026-12-22");
-assert.equal(paintSlot.heldForWeather, true);
+assert.equal(paintSlot.date, "2026-12-21");
+assert.equal(paintSlot.suggestedDate, "2026-12-22");
 const scourFx = Object.assign({}, scour, { mappedTypes: [] });
 const cardsFx = E.buildCards({
   meta: data.meta, budgets, findings: [scourFx], bridges: { X: wet },
