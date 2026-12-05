@@ -118,9 +118,6 @@ def main():
     cells = forecast.get("cells") or {}
     fetched_at = forecast.get("fetchedAt")
     towns = load_towns()
-    public_reports = {
-        "A130250FJMUNNBI": "Public PDF on file: ashfield_A-13-025_burton_hill_rd_2025.pdf. Teammate packet on maurice-prototype left severity unclassified. This row stays an NBI code, not that narrative.",
-    }
 
     # MassDOT open data: count only. Full layer is not used as work orders.
     massdot = {"url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/Bridges/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json", "ok": False}
@@ -227,7 +224,7 @@ def main():
             "matchedWoIds": [],
             "repeated": False,
             "sourceUrl": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/MA25.txt",
-            "note": public_reports.get(sn) or "Real NBI codes, not an inspection sentence. No public work-order file was joined.",
+            "note": "Real NBI codes, not an inspection sentence. No public work-order file was joined.",
         })
 
     # Do not call NWS again here if the cell is missing. Record the gap.

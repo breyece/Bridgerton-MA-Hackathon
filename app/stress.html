@@ -973,7 +973,7 @@ function renderDetail() {
     + '<label class="field">Hours <input data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" style="width:72px"> ' + hq(HELP.hours) + "</label>"
     + '<div class="steps"><button type="button" class="btn p" data-a="request"' + (st.requested ? " disabled" : "") + ">Request work order</button> " + hq(HELP.approve)
     + (st.woId ? "<p class=\"muted\">" + esc(st.woId) + " requested.</p>" : "")
-    + (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">Calendar " + (slot.ok ? fmtDay(slot.date) + " · " + slot.crew : "needs hours") + "</p>")
+    + (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">" + (slot.ok ? ("Calendar " + fmtDay(slot.date) + " · " + slot.crew) : esc(slot.reason || "Needs hours")) + "</p>")
     + '<button type="button" class="btn" data-a="schedule" data-choice="suggested"' + (!st.requested || !slot.suggestedDate ? " disabled" : "") + ">Schedule suggested day</button> " + hq(HELP.accept)
     + '<button type="button" class="btn" data-a="schedule" data-choice="kept"' + (!st.requested || !slot.ok ? " disabled" : "") + ">Keep calendar day</button> " + hq(HELP.keep)
     + '<input class="txt" data-reason placeholder="Reason" aria-label="Reason">'
