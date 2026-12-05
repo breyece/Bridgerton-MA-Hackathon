@@ -1,10 +1,11 @@
 # Quick start
 
-1. Open `app/index.html`. Double-click it. Nothing is installed and nothing is sent.
-2. The screen is **Today**. Type your name.
-3. The first row is A-13-001, Ashfield, scour after the July 2026 flood. The subtitle has the crossings and one weather line.
-4. Tap the row. Type hours (scour has no hour in the log). Tap the circle.
-5. Switch to **Crew**. You should see a large date on D1-CONTRACTOR, and your approval in the thread.
-6. Switch to **Month**. Budget left drops by the cost of those hours. The other three numbers are findings with no work order, days until a matching order, and crews with room.
+1. Open `app/index.html`. It starts on **Budget**.
+2. Type your name and leave the role as Program manager. Both are saved in this browser.
+3. Read the four tiles: budget left, burn, findings with no work order, and the queue cost range.
+4. Open **Queue**. Click the Ashfield scour row. The panel on the right is the evidence.
+5. Check that the words match the report. Enter hours. Click **Request work order**. Then click **Keep calendar day** or **Schedule suggested day**. Weather never moves the date for you.
+6. Open **Crew**. The large date is the slot you just chose. Capacity bars sit under it.
+7. Export from the header if you need the CSV. The ? next to a control explains it.
 
-The as-of date, crew rate, and CSV export are in the menu.
+Nothing is sent.

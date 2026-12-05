@@ -1,12 +1,10 @@
 # Engineer
 
-Crew shows the handoff. You do not approve here.
+Crew shows capacity and the slot someone already scheduled. You do not approve on this screen.
 
-1. Open **Crew** after someone has tapped a circle on Today.
-2. The large date is the slot. It is on or after the crew’s booked-through date. Concrete, coatings, and joints also skip forecast rain or freezing, and they stay out of 1 Dec–31 Mar.
-3. The line under the date is the crew and the weather note. “Past the 7-day forecast” means the slot is later than the National Weather Service snapshot.
-4. Turn on **On the board** when the crew has been told. That writes a line. It does not send a message.
-5. The thread under that is the decisions for this bridge: who approved, deferred, or escalated, and when.
-6. If the date is wrong, go back to Today and undo from the menu. Do not book a crew that has no calendar row.
-
-The order stays in this browser until someone exports the CSV.
+1. Set your name and role to Engineer.
+2. Read the large date. It is the day the dispatcher kept or accepted. It is not sent anywhere.
+3. The bars under it are simulated crew calendars: hours of open and scheduled work against about four weeks of capacity, and the booked-through date. There is no public statewide crew file.
+4. A weather note such as “Past the 7-day forecast” means the slot is later than the National Weather Service snapshot embedded in the page.
+5. If the date is wrong, the dispatcher uses the menu... there is no undo on this screen. Go back to Queue only if the row is still open. Scheduled rows leave the queue.
+6. The CSV export is the handoff. It lists the request and the schedule as separate lines.

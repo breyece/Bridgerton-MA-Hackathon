@@ -13,6 +13,7 @@ ICM, from `CONTEXT.md` and `ROUTING.md`.
 | `reference/` | Factory rules. Stable. Scoring, work-type map, budgets, winter ban |
 | `stages/01-ingest` through `07-dispatch` | One job each. `output/` is plain text a person can edit |
 | `stages/08-weather` | NWS forecast fetched at build time. The page reads the file. It does not call the network |
+| `stages/09-stress-test` | Real statewide NBI only. No simulated findings |
 | `src/engine.js` | Scoring, matching, slots. Pure functions. Tested |
 | `src/app.js`, `src/template.html` | The screen |
 | `scripts/run_pipeline.py` | Rebuilds stage outputs and `app/index.html` |
@@ -49,7 +50,7 @@ Do not pass `--refresh-verify` unless you mean to throw away edits in `stages/03
 - A new rule: `reference/` first, then the engine, then the build script.
 - A corrected finding: `stages/03-verify/output/findings.csv`, then re-run the pipeline.
 - A new stage: next number, its own `CONTEXT.md` and `output/`. Do not bury it inside another stage.
-- Screen copy: `src/app.js`. Keep one job and one primary action per view.
+- Screen copy: `src/app.js`. The desk is a desktop dashboard: Budget, Queue, Crew. Request and schedule are two steps. Weather suggests a day and does not move it. Cost is a low-to-high range (`reference/cost-range.md`).
 
 ## Rules
 
