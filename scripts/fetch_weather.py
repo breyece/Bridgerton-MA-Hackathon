@@ -50,13 +50,17 @@ def summarize(periods: list[dict]) -> dict:
         day = by_date.setdefault(date, {"date": date, "temp": None, "pop": 0, "text": "", "bad": False, "heavy": False})
         day["pop"] = max(day["pop"], pop)
         day["heavy"] = day["heavy"] or heavy
+        if wet or freezing:
+            day["bad"] = True
         if p.get("isDaytime"):
             day["temp"] = p.get("temperature")
             day["text"] = text
-            day["bad"] = wet or freezing or (p.get("temperature") or 99) <= 32
-        elif day["temp"] is None:
+            if (p.get("temperature") or 99) <= 32:
+                day["bad"] = True
+        elif not day["text"]:
             day["text"] = text
-            day["bad"] = day["bad"] or wet or freezing
+        if wet and day["text"] and not any(w in day["text"].lower() for w in WET):
+            day["text"] = day["text"] + ", then " + text.lower()
     days = [by_date[k] for k in sorted(by_date)][:7]
     return {"days": days, "workable7": sum(1 for d in days if not d["bad"] and (d["temp"] is None or d["temp"] > 35))}
 
