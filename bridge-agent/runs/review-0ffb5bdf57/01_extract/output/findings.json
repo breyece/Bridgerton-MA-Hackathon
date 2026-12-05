@@ -1,0 +1,195 @@
+{
+  "current": {
+    "structure_number": "A130140FNMUNNBI",
+    "inspection_date": "2023-07-25",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "text_extraction": {
+      "method": "native-text"
+    },
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Joints",
+        "description": "Joint seal torn; debris-filled; leaking onto bearings",
+        "quantity": "554 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Joint seal torn; debris-filled; leaking onto bearings",
+          "bbox": [
+            169.0,
+            393.615,
+            419.0,
+            408.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUPER / Bearings",
+        "description": "Bearings frozen and tipped; masonry plate corroded",
+        "quantity": "19 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Bearings frozen and tipped; masonry plate corroded",
+          "bbox": [
+            169.0,
+            408.615,
+            419.0,
+            423.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUPER / Beams/girders",
+        "description": "Section loss on bottom flanges near bearings",
+        "quantity": "31 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Section loss on bottom flanges near bearings",
+          "bbox": [
+            169.0,
+            423.615,
+            419.0,
+            438.615
+          ]
+        }
+      },
+      {
+        "id": "F004",
+        "component": "SUB / Piers",
+        "description": "Pier cap spalling with exposed rebar",
+        "quantity": "217 SF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Pier cap spalling with exposed rebar",
+          "bbox": [
+            169.0,
+            438.615,
+            419.0,
+            453.615
+          ]
+        }
+      },
+      {
+        "id": "F005",
+        "component": "CHANNEL / Scour",
+        "description": "Undermining at abutment footing",
+        "quantity": "279 LF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Undermining at abutment footing",
+          "bbox": [
+            169.0,
+            453.615,
+            419.0,
+            468.615
+          ]
+        }
+      },
+      {
+        "id": "F006",
+        "component": "CHANNEL / Channel",
+        "description": "Bank erosion near abutment",
+        "quantity": "294 LF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Bank erosion near abutment",
+          "bbox": [
+            169.0,
+            468.615,
+            419.0,
+            486.615
+          ]
+        }
+      }
+    ]
+  },
+  "prior": {
+    "structure_number": "A130140FNMUNNBI",
+    "inspection_date": "2021-08-19",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "text_extraction": {
+      "method": "native-text"
+    },
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Joints",
+        "description": "Joint seal torn; debris-filled; leaking onto bearings",
+        "quantity": "554 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Joint seal torn; debris-filled; leaking onto bearings",
+          "bbox": [
+            169.0,
+            393.615,
+            419.0,
+            408.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUPER / Bearings",
+        "description": "Bearings frozen and tipped; masonry plate corroded",
+        "quantity": "19 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Bearings frozen and tipped; masonry plate corroded",
+          "bbox": [
+            169.0,
+            408.615,
+            419.0,
+            423.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUPER / Beams/girders",
+        "description": "Section loss on bottom flanges near bearings",
+        "quantity": "31 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Section loss on bottom flanges near bearings",
+          "bbox": [
+            169.0,
+            423.615,
+            419.0,
+            441.615
+          ]
+        }
+      }
+    ]
+  }
+}

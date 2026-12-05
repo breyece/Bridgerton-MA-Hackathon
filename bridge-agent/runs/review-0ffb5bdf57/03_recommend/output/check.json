@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "input.json": "7e0295103d4bfbfc591372325b0bb4f296ff2753c7deca47dfb4dce81d3affe5",
+    "../../_shared/rules.json": "70cbf1f87317b98ca223b51ff8bf890a8fc9f1b7d864dd94263e138c13a96f77",
+    "../../_tools/bridge.py": "3263ba0c7fa7d620e5cf47cf21830b529044ead6004d98e09b7f5b79811f1fe3",
+    "../../_tools/extraction.py": "98674f5ab4a4aa7a088e3dbd05a35bcc8b3e75473238d6d38da69a14e05813d0",
+    "03_recommend/CONTEXT.md": "fe7e4d70c1d9bc936d42d7c488e9eea9175683abf1eb55e67efc8cddea804fc1",
+    "../../_shared/rules.md": "1e7ec100d6116cb7fe4cf96f777733cefaf6176e38a6a9aa2c5dad24e96b0047",
+    "../../_shared/schema.md": "c5358db17cc28db425240ec8bba3f380edc936e06ccec578f99d72943202878c",
+    "../../_tools/pdf_source.py": "2f350f1fc5d10abdac4fe5fdf7900045082cb903714f9095c75719542859f826",
+    "../../_tools/ocr.swift": "aca3db06a6777058929834e559a3ff910f4cd541a0d9a4c26ea1cc1b54b595b9",
+    "inventory.json": "4a9b825ce4f432bb454144db9d22405430125691980120dc18095c9a36a6ad37",
+    "history.json": "b7cf9091e24960f8a7b34cd9c58460e86845d4f01b923592d73e87394b02c70b",
+    "work-orders.json": "9060e924e29f74bea454655e8d7e1a9201ec5940c70428dac973dd7edd5f5508",
+    "crews.json": "fc15c48302a659dbcf240080a30fc8bfa521aaf45f52aa792b976a632013be01",
+    "../../_tools/weather.py": "6621c8e2672818a6316133dd059bc4a916be2c563bba36900f6b0d9f4b6dc11b",
+    "../../../data/bridges/PUBLIC_storm_events.csv": "50882c3fc0af0a2c08d075438ce38218d1251796369e138eb2cb58291e96bf50",
+    "../../../data/bridges/SOURCES.csv": "3bb4618df0fc44d85a339e20ff48d3777f128f762f77c15ffa40628a6deb89c9",
+    "01_extract/output/findings.json": "7b553f3895c45041a80bc3215b7eb6564c0ec5b0f9c0a770aa26d50b95f7f89b",
+    "01_extract/output/check.json": "07826b066185cfff9ce1b04f2d596e93441a8e53b5a30da676e0ca731a6bb785",
+    "01_extract/output/check.md": "6ff9392177fd4de74b7bcccab6670cdba86e9802c9f2bc5aeb16669df297353c",
+    "02_reconcile/output/reconciliation.json": "5e7665ccd8016723d46b457e49910425f7e49e74c0f2393890aa736d28a27083",
+    "02_reconcile/output/check.json": "6660beb516feb1fdd5c8e74c240c3b8b5957d3092622159bee5d5eb53ab4bad7",
+    "02_reconcile/output/check.md": "6ff9392177fd4de74b7bcccab6670cdba86e9802c9f2bc5aeb16669df297353c"
+  },
+  "artifact_sha256": "8e67db3ec1c12181bba8bec9787001038c0843fe95e0d9328339900d28addfe3",
+  "view_sha256": "03752ce7bacbb2da07e318d1a8fa4f254f4a25b4c7f19219beaece4e200aa0cf",
+  "checked_at": "2026-12-05T18:59:20.664699+00:00"
+}

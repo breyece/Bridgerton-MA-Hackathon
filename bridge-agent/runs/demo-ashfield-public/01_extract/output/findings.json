@@ -3,193 +3,405 @@
     "structure_number": "A130250FJMUNNBI",
     "inspection_date": "2025-03-31",
     "provenance": "PUBLIC",
-    "method": "public-remarks-candidates-v1",
+    "method": "public-massdot-codes-v2",
+    "text_extraction": {
+      "method": "native-text"
+    },
     "findings": [
       {
         "id": "F001",
         "component": "Item 58.2 - Deck Condition",
         "description": "The deck has scattered transverse hairline cracks, with and without efflorescence, typically near the East Abutment. There are isolated spalls and honeycomb, with and without exposed rebar. There are scattered spalls with exposed rebar in the deck overhangs. See the following for specific locations and conditions.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 3,
           "quote": "The deck has scattered transverse hairline cracks, with and without efflorescence, typically near the East Abutment. There are isolated spalls and honeycomb, with and without exposed rebar. There are scattered spalls with exposed rebar in the deck overhangs. See the following for specific locations and conditions."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.2",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "7 M-P 2. Deck Condition",
+            "bbox": [
+              15.414900000000003,
+              278.263322,
+              195.993602,
+              286.263322
+            ]
+          }
+        ]
       },
       {
         "id": "F002",
         "component": "Item 58.2 - Deck Condition",
         "description": "● North Overhang, near West Abutment: 1'-0\" long x 6\" high x 2\" deep spall with exposed rebar (no section loss). ● Bay 1, near East Abutment: 10\" wide x 6\" long x up to 2-1/4\" deep spall with exposed rebar (no section loss). ● Bay 2, near East Abutment: 2'-0\" wide x 3'-0\" long honeycomb. ● Bay 3, near East Abutment: 6-1/2\" wide x 1'-0\" long x 2-1/2\" deep honeycomb with exposed rebar (no section loss) (Photo 9). ● Bay 4, between Diaphragms 1 and 2: 4\" diameter patch. ● South Overhang: Six (6) up to 8\" wide x 4\" long x 1\" deep spalls with exposed rebar (no section loss).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 3,
           "quote": "● North Overhang, near West Abutment: 1'-0\" long x 6\" high x 2\" deep spall with exposed rebar (no section loss). ● Bay 1, near East Abutment: 10\" wide x 6\" long x up to 2-1/4\" deep spall with exposed rebar (no section loss). ● Bay 2, near East Abutment: 2'-0\" wide x 3'-0\" long honeycomb. ● Bay 3, near East Abutment: 6-1/2\" wide x 1'-0\" long x 2-1/2\" deep honeycomb with exposed rebar (no section loss) (Photo 9). ● Bay 4, between Diaphragms 1 and 2: 4\" diameter patch. ● South Overhang: Six (6) up to 8\" wide x 4\" long x 1\" deep spalls with exposed rebar (no section loss)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.2",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "7 M-P 2. Deck Condition",
+            "bbox": [
+              15.414900000000003,
+              278.263322,
+              195.993602,
+              286.263322
+            ]
+          }
+        ]
       },
       {
         "id": "F003",
         "component": "Item 58.4 - Curbs",
         "description": "The curbs have isolated scale up to 7\" long x 3\" wide x 2\" deep.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 3,
           "quote": "The curbs have isolated scale up to 7\" long x 3\" wide x 2\" deep."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.4",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "7 M-P 4. Curbs",
+            "bbox": [
+              15.414900000000003,
+              310.263222,
+              195.993602,
+              318.263222
+            ]
+          }
+        ]
       },
       {
         "id": "F004",
         "component": "Item 58.8 - Railing",
         "description": "The railings typically have scattered areas of peeling paint with light rust throughout. There are scattered tipped posts and up to 100% section loss to isolated anchor bolt nuts at base plates. There are scattered broken welds at the interface between the post and base plate. Isolated cracked welds at the South Railing",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
         "evidence": {
           "page": 3,
           "quote": "The railings typically have scattered areas of peeling paint with light rust throughout. There are scattered tipped posts and up to 100% section loss to isolated anchor bolt nuts at base plates. There are scattered broken welds at the interface between the post and base plate. Isolated cracked welds at the South Railing"
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.8",
+            "code": "S-A",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4 S-A 8. Railing",
+            "bbox": [
+              15.414900000000003,
+              374.263023,
+              195.993602,
+              382.263023
+            ]
+          }
+        ]
       },
       {
         "id": "F005",
         "component": "Item 58.8 - Railing",
         "description": "have been repaired since the previous Routine Inspection (3/1/2023). See the following for specific locations and conditions.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "have been repaired since the previous Routine Inspection (3/1/2023). See the following for specific locations and conditions."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.8",
+            "code": "S-A",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4 S-A 8. Railing",
+            "bbox": [
+              15.414900000000003,
+              374.263023,
+              195.993602,
+              382.263023
+            ]
+          }
+        ]
       },
       {
         "id": "F006",
         "component": "Item 58.8 - Railing",
         "description": "● First post from west: Tipped to the west and cracked weld along the base plate 2-1/2\" at north and south. ● All railings anchor bolt nuts have light to moderate rust. Isolated anchor bolt nuts up to 100% section loss. South Railing",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "● First post from west: Tipped to the west and cracked weld along the base plate 2-1/2\" at north and south. ● All railings anchor bolt nuts have light to moderate rust. Isolated anchor bolt nuts up to 100% section loss. South Railing"
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.8",
+            "code": "S-A",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4 S-A 8. Railing",
+            "bbox": [
+              15.414900000000003,
+              374.263023,
+              195.993602,
+              382.263023
+            ]
+          }
+        ]
       },
       {
         "id": "F007",
         "component": "Item 58.8 - Railing",
         "description": "● First post from west: Previously noted cracked weld at base plate repaired. ● DEF S-A: Second post from west: Tipped to the east and cracked weld along the base plate full length at north and 3-1/4\" at south. ● Third post from west: Tipped to the east. Previously noted cracked weld at base plate repaired. ● DEF S-A: Fourth post from west: Tipped to the east and cracked weld along the base plate full length at north and 2-1/2\" at south (Photo 10). ● All railings anchor bolt nuts have light to moderate rust. Isolated anchor bolt nuts up to 100% section loss (Photo 11). ● East end of railing: Easily moved by hand.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "● First post from west: Previously noted cracked weld at base plate repaired. ● DEF S-A: Second post from west: Tipped to the east and cracked weld along the base plate full length at north and 3-1/4\" at south. ● Third post from west: Tipped to the east. Previously noted cracked weld at base plate repaired. ● DEF S-A: Fourth post from west: Tipped to the east and cracked weld along the base plate full length at north and 2-1/2\" at south (Photo 10). ● All railings anchor bolt nuts have light to moderate rust. Isolated anchor bolt nuts up to 100% section loss (Photo 11). ● East end of railing: Easily moved by hand."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "58.8",
+            "code": "S-A",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4 S-A 8. Railing",
+            "bbox": [
+              15.414900000000003,
+              374.263023,
+              195.993602,
+              382.263023
+            ]
+          },
+          {
+            "item": "58.8",
+            "code": "S-A",
+            "source": "explicit-remark",
+            "page": 4,
+            "quote": "● First post from west: Previously noted cracked weld at base plate repaired. ● DEF S-A: Second post from west: Tipped to the east and cracked weld along the base plate full length at north and 3-1/4\" at south. ● Third post from west: Tipped to the east. Previously noted cracked weld at base plate repaired. ● DEF S-A: Fourth post from west: Tipped to the east and cracked weld along the base plate full length at north and 2-1/2\" at south (Photo 10). ● All railings anchor bolt nuts have light to moderate rust. Isolated anchor bolt nuts up to 100% section loss (Photo 11). ● East end of railing: Easily moved by hand."
+          },
+          {
+            "item": "58.8",
+            "code": "S-A",
+            "source": "explicit-remark",
+            "page": 4,
+            "quote": "● First post from west: Previously noted cracked weld at base plate repaired. ● DEF S-A: Second post from west: Tipped to the east and cracked weld along the base plate full length at north and 3-1/4\" at south. ● Third post from west: Tipped to the east. Previously noted cracked weld at base plate repaired. ● DEF S-A: Fourth post from west: Tipped to the east and cracked weld along the base plate full length at north and 2-1/2\" at south (Photo 10). ● All railings anchor bolt nuts have light to moderate rust. Isolated anchor bolt nuts up to 100% section loss (Photo 11). ● East end of railing: Easily moved by hand."
+          }
+        ]
       },
       {
         "id": "F008",
         "component": "Item 59.4 - Girders or Beams",
         "description": "The beams have scattered areas of light rust throughout and isolated locations of heavy rust. The beam ends are partially encased in the concrete backwalls (Photos 12-13). The visible portion of the beam ends have isolated locations of up to 5/16\" section loss (0.13\" remaining). The beam properties vary from 21\" WF 59 beams specified in the design plans (Sketch 4). There are typically 1\" diameter holes in each bottom flange over the abutments. There is an isolated location with six (6) 1\" diameter holes in the web near the beam end. See the following for locations and conditions.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "The beams have scattered areas of light rust throughout and isolated locations of heavy rust. The beam ends are partially encased in the concrete backwalls (Photos 12-13). The visible portion of the beam ends have isolated locations of up to 5/16\" section loss (0.13\" remaining). The beam properties vary from 21\" WF 59 beams specified in the design plans (Sketch 4). There are typically 1\" diameter holes in each bottom flange over the abutments. There is an isolated location with six (6) 1\" diameter holes in the web near the beam end. See the following for locations and conditions."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "59.4",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4. Girders or Beams 6 M-P",
+            "bbox": [
+              186.414502,
+              306.263222,
+              388.993103,
+              314.263222
+            ]
+          }
+        ]
       },
       {
         "id": "F009",
         "component": "Item 59.4 - Girders or Beams",
         "description": "● Web and bottom flange at West Abutment: Up to 1/16\" section loss. ● Web and bottom flange at East Abutment: Section loss (Sketch 5).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "● Web and bottom flange at West Abutment: Up to 1/16\" section loss. ● Web and bottom flange at East Abutment: Section loss (Sketch 5)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "59.4",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4. Girders or Beams 6 M-P",
+            "bbox": [
+              186.414502,
+              306.263222,
+              388.993103,
+              314.263222
+            ]
+          }
+        ]
       },
       {
         "id": "F010",
         "component": "Item 59.4 - Girders or Beams",
         "description": "● Web, top flange and bottom flange at East Abutment: Section loss (Sketch 6 and Photo 12).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "● Web, top flange and bottom flange at East Abutment: Section loss (Sketch 6 and Photo 12)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "59.4",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4. Girders or Beams 6 M-P",
+            "bbox": [
+              186.414502,
+              306.263222,
+              388.993103,
+              314.263222
+            ]
+          }
+        ]
       },
       {
         "id": "F011",
         "component": "Item 59.4 - Girders or Beams",
         "description": "● Web and bottom flange at West Abutment: Section loss (Sketch 7 and Photo 13).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 4,
           "quote": "● Web and bottom flange at West Abutment: Section loss (Sketch 7 and Photo 13)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "59.4",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4. Girders or Beams 6 M-P",
+            "bbox": [
+              186.414502,
+              306.263222,
+              388.993103,
+              314.263222
+            ]
+          }
+        ]
       },
       {
         "id": "F012",
         "component": "Item 59.4 - Girders or Beams",
         "description": "● Web and bottom flange at East Abutment: Section loss (Sketch 8).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 5,
           "quote": "● Web and bottom flange at East Abutment: Section loss (Sketch 8)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "59.4",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "4. Girders or Beams 6 M-P",
+            "bbox": [
+              186.414502,
+              306.263222,
+              388.993103,
+              314.263222
+            ]
+          }
+        ]
       },
       {
         "id": "F013",
         "component": "Item 59.14 - Paint / Coating",
         "description": "There is typically scattered freckled rust throughout the superstructure with isolated locations of failed paint and section loss to isolated beam ends (Photos 8, 12 and 13). All remaining paint is chalked.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 5,
           "quote": "There is typically scattered freckled rust throughout the superstructure with isolated locations of failed paint and section loss to isolated beam ends (Photos 8, 12 and 13). All remaining paint is chalked."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "59.14",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "5 14. Paint / Coating M-P",
+            "bbox": [
+              186.414502,
+              559.262624,
+              388.993103,
+              567.262624
+            ]
+          }
+        ]
       },
       {
         "id": "F014",
-        "component": "Item 60.1 - Abutments",
-        "description": "Item 60.1.a - Pedestals The pedestals are partially embedded in the concrete backwalls (Photo 14). The visible portion of the pedestals are typically spalled up to full length x full width x full height. See the following for specific locations and conditions.",
+        "component": "Item 60.1.a - Pedestals",
+        "description": "The pedestals are partially embedded in the concrete backwalls (Photo 14). The visible portion of the pedestals are typically spalled up to full length x full width x full height. See the following for specific locations and conditions.",
         "quantity": null,
         "severity": "Unclassified",
         "urgency": "Unclassified",
         "classification": "requires-engineer",
         "evidence": {
           "page": 5,
-          "quote": "Item 60.1.a - Pedestals The pedestals are partially embedded in the concrete backwalls (Photo 14). The visible portion of the pedestals are typically spalled up to full length x full width x full height. See the following for specific locations and conditions."
+          "quote": "The pedestals are partially embedded in the concrete backwalls (Photo 14). The visible portion of the pedestals are typically spalled up to full length x full width x full height. See the following for specific locations and conditions."
         }
       },
       {
         "id": "F015",
-        "component": "Item 60.1 - Abutments",
+        "component": "Item 60.1.a - Pedestals",
         "description": "● Beam 1: Two (2) up to 3\" long x 3\" wide x 2\" deep spalls. ● Beam 5: 12\" long x up to 6\" wide x full height spall.",
         "quantity": null,
         "severity": "Unclassified",
@@ -202,7 +414,7 @@
       },
       {
         "id": "F016",
-        "component": "Item 60.1 - Abutments",
+        "component": "Item 60.1.a - Pedestals",
         "description": "● Beam 1: 12\" long x up to 5\" wide x up to full height spall. ● Beam 2: 7\" long x up to 7\" wide x up to full height spall. ● Beam 3: 12\" long x full width of visible portion x full height spall (Photo 14). ● Beam 4: 12\" long x up to 5\" wide x up to 1-1/4\" high spall. ● Beam 5: 12\" long x full width of visible portion x full height spall.",
         "quantity": null,
         "severity": "Unclassified",
@@ -218,143 +430,308 @@
         "component": "Item 60.1.b - Bridge Seats",
         "description": "There is typically light accumulation of debris through the bridge seats at both abutments and moderate to heavy accumulation below the overhangs. There is an isolated area of scaling. See the following for specific locations and conditions.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 5,
           "quote": "There is typically light accumulation of debris through the bridge seats at both abutments and moderate to heavy accumulation below the overhangs. There is an isolated area of scaling. See the following for specific locations and conditions."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.b",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 6 M-P b. Bridge Seats",
+            "bbox": [
+              376.414003,
+              286.181322,
+              574.992605,
+              294.181322
+            ]
+          }
+        ]
       },
       {
         "id": "F018",
         "component": "Item 60.1.b - Bridge Seats",
         "description": "● Below Beam 5 at East Abutment: 3'-0\" long x 4\" high x up to 6\" deep area of scaling that extends onto the breastwall (Photo 15).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 5,
           "quote": "● Below Beam 5 at East Abutment: 3'-0\" long x 4\" high x up to 6\" deep area of scaling that extends onto the breastwall (Photo 15)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.b",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 6 M-P b. Bridge Seats",
+            "bbox": [
+              376.414003,
+              286.181322,
+              574.992605,
+              294.181322
+            ]
+          }
+        ]
       },
       {
         "id": "F019",
         "component": "Item 60.1.d - Breastwalls",
         "description": "There are scattered areas of abrasion and an isolated area of scale. See the folowing for locations and conditions.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 5,
           "quote": "There are scattered areas of abrasion and an isolated area of scale. See the folowing for locations and conditions."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.d",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 7 M-P d. Breastwalls",
+            "bbox": [
+              376.414003,
+              308.181222,
+              574.992605,
+              316.181222
+            ]
+          }
+        ]
       },
       {
         "id": "F020",
         "component": "Item 60.1.d - Breastwalls",
         "description": "● Below Beam 5: Area of scale. See Item 60.1.b - Bridge Seats for additional comments.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "● Below Beam 5: Area of scale. See Item 60.1.b - Bridge Seats for additional comments."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.d",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 7 M-P d. Breastwalls",
+            "bbox": [
+              376.414003,
+              308.181222,
+              574.992605,
+              316.181222
+            ]
+          }
+        ]
       },
       {
         "id": "F021",
         "component": "Item 60.1.e - Wingwalls",
         "description": "There are isolated areas of scale at the top of the Northeast and Southeast Wingwalls. See the following for locations and conditions.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "There are isolated areas of scale at the top of the Northeast and Southeast Wingwalls. See the following for locations and conditions."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.e",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 6 M-P e. Wingwalls",
+            "bbox": [
+              376.414003,
+              319.181222,
+              574.992605,
+              327.181222
+            ]
+          }
+        ]
       },
       {
         "id": "F022",
         "component": "Item 60.1.e - Wingwalls",
         "description": "● At the top: 2'-0\" long x 6\" high x 3\" deep area of scale.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "● At the top: 2'-0\" long x 6\" high x 3\" deep area of scale."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.e",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 6 M-P e. Wingwalls",
+            "bbox": [
+              376.414003,
+              319.181222,
+              574.992605,
+              327.181222
+            ]
+          }
+        ]
       },
       {
         "id": "F023",
         "component": "Item 60.1.e - Wingwalls",
         "description": "● At the top adjacent to the East Abutment: 1'-0\" long x 1'-0\" high x up to 4\" deep area of scale (Photo 17). ● At the top: Up to 13'-0\" long x 5\" high x up to 8\" deep area of scale (Photo 17).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "● At the top adjacent to the East Abutment: 1'-0\" long x 1'-0\" high x up to 4\" deep area of scale (Photo 17). ● At the top: Up to 13'-0\" long x 5\" high x up to 8\" deep area of scale (Photo 17)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.e",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 6 M-P e. Wingwalls",
+            "bbox": [
+              376.414003,
+              319.181222,
+              574.992605,
+              327.181222
+            ]
+          }
+        ]
       },
       {
         "id": "F024",
         "component": "Item 60.1.j - Scour",
         "description": "SubStructure Scour Notes See Item 60.1.j - Scour for additional comments",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "SubStructure Scour Notes See Item 60.1.j - Scour for additional comments"
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "60.1.j",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 1,
+            "quote": "N 6 M-P Scour j.",
+            "bbox": [
+              376.414003,
+              375.181023,
+              574.992605,
+              383.181023
+            ]
+          }
+        ]
       },
       {
         "id": "F025",
         "component": "Item 61.1 - Channel Scour",
         "description": "The channel flow is shifted towards the West Abutment which differs from the original plans. The plans show the flow distributed evenly below the bridge. There is a scour hole along the sheet pile in front of the West Abutment full length x 4'-0\" wide x 3'-0\" deep. See Item 60.1.j - Scour for additional comments.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "The channel flow is shifted towards the West Abutment which differs from the original plans. The plans show the flow distributed evenly below the bridge. There is a scour hole along the sheet pile in front of the West Abutment full length x 4'-0\" wide x 3'-0\" deep. See Item 60.1.j - Scour for additional comments."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "61.1",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 2,
+            "quote": "1. Channel Scour N 6 M-P",
+            "bbox": [
+              18.914879,
+              131.263662,
+              211.994445,
+              139.263662
+            ]
+          }
+        ]
       },
       {
         "id": "F026",
         "component": "Item 61.2 - Embankment Erosion",
         "description": "The Northwest Embankment has an area of erosion 2'-0\" high x up to 1'-0\" deep.",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "The Northwest Embankment has an area of erosion 2'-0\" high x up to 1'-0\" deep."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "61.2",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 2,
+            "quote": "2. Embankment Erosion N 6 M-P",
+            "bbox": [
+              18.914879,
+              145.263627,
+              211.994445,
+              153.263627
+            ]
+          }
+        ]
       },
       {
         "id": "F027",
         "component": "Item 61.2 - Embankment Erosion",
         "description": "The Southwest Embankment, just downstream from the wingwall has an area of erosion with undercutting and exposed tree roots up to 4'-0\" high x 3'-0\" deep (Photo 18).",
         "quantity": null,
-        "severity": "Unclassified",
-        "urgency": "Unclassified",
-        "classification": "requires-engineer",
+        "severity": "Minor",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
         "evidence": {
           "page": 6,
           "quote": "The Southwest Embankment, just downstream from the wingwall has an area of erosion with undercutting and exposed tree roots up to 4'-0\" high x 3'-0\" deep (Photo 18)."
-        }
+        },
+        "classification_evidence": [
+          {
+            "item": "61.2",
+            "code": "M-P",
+            "source": "component-table",
+            "page": 2,
+            "quote": "2. Embankment Erosion N 6 M-P",
+            "bbox": [
+              18.914879,
+              145.263627,
+              211.994445,
+              153.263627
+            ]
+          }
+        ]
       },
       {
         "id": "F028",

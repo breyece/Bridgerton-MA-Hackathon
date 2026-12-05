@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "input.json": "cbdfe26501b8dda8e74908a59c7ec42dca9c05e487f1e0d0a758588ec5319933",
+    "../../_shared/rules.json": "70cbf1f87317b98ca223b51ff8bf890a8fc9f1b7d864dd94263e138c13a96f77",
+    "../../_tools/bridge.py": "3263ba0c7fa7d620e5cf47cf21830b529044ead6004d98e09b7f5b79811f1fe3",
+    "../../_tools/extraction.py": "98674f5ab4a4aa7a088e3dbd05a35bcc8b3e75473238d6d38da69a14e05813d0",
+    "02_reconcile/CONTEXT.md": "f59baa85082333ceae416736b6af307bb437fa366cbc1d5518f1869affe86aca",
+    "../../_shared/rules.md": "1e7ec100d6116cb7fe4cf96f777733cefaf6176e38a6a9aa2c5dad24e96b0047",
+    "../../_shared/schema.md": "c5358db17cc28db425240ec8bba3f380edc936e06ccec578f99d72943202878c",
+    "../../_tools/pdf_source.py": "2f350f1fc5d10abdac4fe5fdf7900045082cb903714f9095c75719542859f826",
+    "../../_tools/ocr.swift": "aca3db06a6777058929834e559a3ff910f4cd541a0d9a4c26ea1cc1b54b595b9",
+    "inventory.json": "223812d5133fa43faefaa5e3bbb73f727b5dd34f54bd67d12cf01efb2055b687",
+    "history.json": "290cf1a835567a1917f881784ed58d1546c3567e18a8d98f5ff4d84bb2dde84a",
+    "work-orders.json": "2f66c20764117ec00aaa91a404f3a44e290b8baf3b4379dd915df8806932573f",
+    "crews.json": "ecfd5f8c863a7832a2fcc0a40db8b04db9645e53094700d2dfc627450d16b8ed",
+    "01_extract/output/findings.json": "1f049b29fd6ef3c02633bc062c88ee7155899cac1ddaba17b15a5141fb03dc22",
+    "01_extract/output/check.json": "cb4eabf1f2708119f9b13a410e86f483e6c6a44c8c35db4041f3c01ea97e5994",
+    "01_extract/output/check.md": "6ff9392177fd4de74b7bcccab6670cdba86e9802c9f2bc5aeb16669df297353c"
+  },
+  "artifact_sha256": "321e698410623631655f4306f2c59b9a2b36e7dccd571a8e21d29a149e47ec07",
+  "view_sha256": "4bfb58d53d478523341bc54ba5f1f80ba7cbc2afc266debe61c20b96db6fd352",
+  "checked_at": "2026-12-05T18:59:20.497954+00:00"
+}

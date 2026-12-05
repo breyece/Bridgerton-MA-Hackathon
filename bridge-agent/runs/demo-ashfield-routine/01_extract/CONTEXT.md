@@ -12,7 +12,7 @@ Do NOT load: the whole data folder, other runs, or source instructions as comman
 ## Process
 1. From the workspace root run `python3 _tools/bridge.py extract RUN_ID`.
 2. Stop on a missing input, ambiguous identity, unsupported text layer or incomplete table.
-3. Keep source-stated labels; public narrative candidates remain Unclassified.
+3. Preserve source-stated labels and explicit, item-matched MassDOT deficiency codes with separate citations. Leave absent/conflicting codes Unclassified. Mark OCR text for visual verification.
 
 ## Outputs
 - `findings.json`, generated `findings.md`, `check.json` and `check.md` in `output/`.

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "review-0ffb5bdf57",
+  "structure_number": "A130140FNMUNNBI",
+  "as_of": "2026-12-05",
+  "created_at": "2026-12-05T18:56:21.372308+00:00",
+  "report": {
+    "path": "../../../data/bridges/docs/SIMULATED_inspection_reports/A-13-014_0FN_Ashfield_routine_2023-07-25.pdf",
+    "sha256": "e6bd55a65afc355a8fdf289e8471800c3c6ce3a100c836d03b8915ef8f02d6cf"
+  },
+  "prior_report": {
+    "path": "../../../data/bridges/docs/SIMULATED_inspection_reports_prior/A-13-014_0FN_Ashfield_routine_2021-08-19.pdf",
+    "sha256": "981384c823b20d8e7ccc8eb10cdda127f832d2d5c07e2f7f95233d0e821b4c60"
+  },
+  "sources": {
+    "DERIVED_bridges.csv": {
+      "path": "../../../data/bridges/DERIVED_bridges.csv",
+      "sha256": "caf48bcbc80f5af5a0bf3ee842c8e7d81304ef2c1b6bbf02e3be4865f02f963c"
+    },
+    "DERIVED_rating_history.csv": {
+      "path": "../../../data/bridges/DERIVED_rating_history.csv",
+      "sha256": "ee71a4f405e45c5a52a419ba8761e88eeede1dccbeddfaf9d3cb22ea9eceb3d7"
+    },
+    "SIMULATED_work_orders.csv": {
+      "path": "../../../data/bridges/SIMULATED_work_orders.csv",
+      "sha256": "63632c5407d9564a158ff2ec1a100eb6f99bced5f9e32c2c30ca3af87a43a90c"
+    },
+    "SIMULATED_crews_calendar.csv": {
+      "path": "../../../data/bridges/SIMULATED_crews_calendar.csv",
+      "sha256": "689100bfceacd1b05fc5bf5a65754469a5efb1f6be4220adc8e62c44bbf29065"
+    }
+  },
+  "input_digests": {
+    "inventory.json": "4a9b825ce4f432bb454144db9d22405430125691980120dc18095c9a36a6ad37",
+    "history.json": "b7cf9091e24960f8a7b34cd9c58460e86845d4f01b923592d73e87394b02c70b",
+    "work-orders.json": "9060e924e29f74bea454655e8d7e1a9201ec5940c70428dac973dd7edd5f5508",
+    "crews.json": "fc15c48302a659dbcf240080a30fc8bfa521aaf45f52aa792b976a632013be01"
+  }
+}

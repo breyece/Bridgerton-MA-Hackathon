@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "input.json": "cbdfe26501b8dda8e74908a59c7ec42dca9c05e487f1e0d0a758588ec5319933",
+    "../../_shared/rules.json": "70cbf1f87317b98ca223b51ff8bf890a8fc9f1b7d864dd94263e138c13a96f77",
+    "../../_tools/bridge.py": "3263ba0c7fa7d620e5cf47cf21830b529044ead6004d98e09b7f5b79811f1fe3",
+    "../../_tools/extraction.py": "98674f5ab4a4aa7a088e3dbd05a35bcc8b3e75473238d6d38da69a14e05813d0",
+    "01_extract/CONTEXT.md": "9d3df695804049e288fb8b2f29618efb999611b699b5bb7dfaaf17ac8b1152c4",
+    "../../_shared/rules.md": "1e7ec100d6116cb7fe4cf96f777733cefaf6176e38a6a9aa2c5dad24e96b0047",
+    "../../_shared/schema.md": "c5358db17cc28db425240ec8bba3f380edc936e06ccec578f99d72943202878c",
+    "../../_tools/pdf_source.py": "2f350f1fc5d10abdac4fe5fdf7900045082cb903714f9095c75719542859f826",
+    "../../_tools/ocr.swift": "aca3db06a6777058929834e559a3ff910f4cd541a0d9a4c26ea1cc1b54b595b9",
+    "inventory.json": "223812d5133fa43faefaa5e3bbb73f727b5dd34f54bd67d12cf01efb2055b687",
+    "history.json": "290cf1a835567a1917f881784ed58d1546c3567e18a8d98f5ff4d84bb2dde84a",
+    "work-orders.json": "2f66c20764117ec00aaa91a404f3a44e290b8baf3b4379dd915df8806932573f",
+    "crews.json": "ecfd5f8c863a7832a2fcc0a40db8b04db9645e53094700d2dfc627450d16b8ed"
+  },
+  "artifact_sha256": "1f049b29fd6ef3c02633bc062c88ee7155899cac1ddaba17b15a5141fb03dc22",
+  "view_sha256": "8eba829ff6041bd58d944cfff7d6daf922807633b730401faa3d883006fe06c9",
+  "checked_at": "2026-12-05T18:59:20.488970+00:00"
+}

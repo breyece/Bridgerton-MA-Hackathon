@@ -2,17 +2,19 @@
   "dependencies": {
     "input.json": "7fb9f68ebc33e199a41cfa2c3abe666f01143c46fbd532c958518b0e45127c96",
     "../../_shared/rules.json": "70cbf1f87317b98ca223b51ff8bf890a8fc9f1b7d864dd94263e138c13a96f77",
-    "../../_tools/bridge.py": "be06abaf6e01182089c7d8edfe2e9249bd00fdd7df3bdeb6d4a346b4addf2279",
-    "../../_tools/extraction.py": "2e409d412c4777d32dd129f47ca4f2ffdbd559923b22057e349a0784f889dd5d",
-    "01_extract/CONTEXT.md": "57ea3eab89bff565bb395a5e523848cf75335b7bc7d193aaf11d8459f16c54b8",
-    "../../_shared/rules.md": "ab21a921e0e70e422cca5c582a0ced61c18ce28445dea7a114cdc813a5447fb8",
-    "../../_shared/schema.md": "3038769663fc3cea72abad5c6ae92bed2355a65e34c3123397206573a04cfb2b",
+    "../../_tools/bridge.py": "3263ba0c7fa7d620e5cf47cf21830b529044ead6004d98e09b7f5b79811f1fe3",
+    "../../_tools/extraction.py": "98674f5ab4a4aa7a088e3dbd05a35bcc8b3e75473238d6d38da69a14e05813d0",
+    "01_extract/CONTEXT.md": "9d3df695804049e288fb8b2f29618efb999611b699b5bb7dfaaf17ac8b1152c4",
+    "../../_shared/rules.md": "1e7ec100d6116cb7fe4cf96f777733cefaf6176e38a6a9aa2c5dad24e96b0047",
+    "../../_shared/schema.md": "c5358db17cc28db425240ec8bba3f380edc936e06ccec578f99d72943202878c",
+    "../../_tools/pdf_source.py": "2f350f1fc5d10abdac4fe5fdf7900045082cb903714f9095c75719542859f826",
+    "../../_tools/ocr.swift": "aca3db06a6777058929834e559a3ff910f4cd541a0d9a4c26ea1cc1b54b595b9",
     "inventory.json": "223812d5133fa43faefaa5e3bbb73f727b5dd34f54bd67d12cf01efb2055b687",
     "history.json": "290cf1a835567a1917f881784ed58d1546c3567e18a8d98f5ff4d84bb2dde84a",
     "work-orders.json": "2f66c20764117ec00aaa91a404f3a44e290b8baf3b4379dd915df8806932573f",
     "crews.json": "ecfd5f8c863a7832a2fcc0a40db8b04db9645e53094700d2dfc627450d16b8ed"
   },
-  "artifact_sha256": "17d7af2d15e2c73a9057f13e32191e959d430d0ad64aee3e57eeecfe6152361a",
+  "artifact_sha256": "3a85202ff7e4ea2caf34600fb2bac108cdd46e47c5d582a66a1ac410eab6d7a0",
   "view_sha256": "a03feaeb0e8f37fce8ffb5365339d1b115eb6a371f259e823ca77fdef213eda2",
-  "checked_at": "2026-12-05T18:21:19.641175+00:00"
+  "checked_at": "2026-12-05T18:59:20.031019+00:00"
 }

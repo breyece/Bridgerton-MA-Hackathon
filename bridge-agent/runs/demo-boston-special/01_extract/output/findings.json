@@ -4,6 +4,9 @@
     "inspection_date": "2023-12-03",
     "provenance": "SIMULATED",
     "method": "structured-table-bbox-v1",
+    "text_extraction": {
+      "method": "native-text"
+    },
     "findings": [
       {
         "id": "F001",
@@ -31,6 +34,9 @@
     "inspection_date": "2023-10-15",
     "provenance": "SIMULATED",
     "method": "structured-table-bbox-v1",
+    "text_extraction": {
+      "method": "native-text"
+    },
     "findings": [
       {
         "id": "F001",

@@ -7,8 +7,9 @@ provenance: PUBLIC
 
 Generated view of the JSON beside this file; edit the implementation and rerun to change the result.
 
+- Report contains a severe/critical local finding while the 2025 inventory is Fair/Good. Compare the source dates and component evidence; these rating scales are different and this does not establish a contradiction.
 - No previous report was available; findings cannot be called new defects.
-- Public narrative extraction is a set of verbatim candidates, not an exhaustive engineering assessment. Severity, urgency and quantities require engineer interpretation.
+- Public extraction is a set of cited candidates, not an exhaustive engineering assessment. Explicit deficiency codes apply to the cited component; absent or conflicting codes remain Unclassified. Quantities and current repair status require engineer review.
 - Inventory owner code is 03, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew.
 
 ## Current findings
