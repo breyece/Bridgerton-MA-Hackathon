@@ -475,6 +475,10 @@ function readIdentity() {
   if (rate && document.activeElement === rate) S.rate = rate.value === "" ? null : +rate.value;
   save();
 }
+document.addEventListener("focusout", e => {
+  const t = e.target;
+  if (t.matches && t.matches("[data-hours]")) window._hoursNext = e.relatedTarget || null;
+});
 document.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "asof" && t.value) { S.asOf = t.value; save(); render(); }
@@ -506,14 +510,28 @@ document.addEventListener("change", e => {
     const st = S.st[S.selected] = Object.assign({}, S.st[S.selected]);
     st.hours = t.value === "" ? "" : +t.value;
     save();
+    const going = window._hoursNext;
     clearTimeout(window._hoursPaint);
     window._hoursPaint = setTimeout(() => {
       const reason = document.querySelector("#detail [data-reason]");
+      const active = document.activeElement;
+      const wantReason = (going && going.matches && going.matches("[data-reason]")) || (active && active.matches && active.matches("[data-reason]"));
+      const wantHours = active && active.matches && active.matches("[data-hours]");
+      const caret = active && active.matches && active.matches("[data-reason]") && typeof active.selectionStart === "number" ? active.selectionStart : null;
       if (reason && S.selected) {
         S.drafts = S.drafts || {};
         S.drafts[S.selected] = reason.value;
       }
       render();
+      const next = wantReason ? document.querySelector("#detail [data-reason]") : wantHours ? document.querySelector("#detail [data-hours]") : null;
+      if (next) {
+        next.focus();
+        if (wantReason && caret != null && next.setSelectionRange) {
+          const at = Math.min(caret, next.value.length);
+          next.setSelectionRange(at, at);
+        }
+      }
+      window._hoursNext = null;
     }, 0);
   }
 });

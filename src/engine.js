@@ -798,7 +798,7 @@
       st.approvedAt = new Date().toISOString();
       st.slotDate = cmd.slotDate || st.slotDate || null;
       st.dateChoice = cmd.dateChoice || "kept";
-      label = "Scheduled " + st.woId + " for " + (st.slotDate || "unspecified");
+      label = "Scheduled for " + (st.slotDate || "unspecified") + (st.woId ? " as " + st.woId : "");
       reason = reason + (st.dateChoice === "suggested" ? " Accepted suggested day." : " Kept calendar day.");
     } else if (action !== "correct") {
       next.hist.pop();
