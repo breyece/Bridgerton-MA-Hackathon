@@ -1,0 +1,22 @@
+{
+  "downloaded": "2026-12-05",
+  "rows2025": 5311,
+  "rows2024": 5296,
+  "watch": 992,
+  "poor": 501,
+  "postedOrRestricted": 670,
+  "scourCritical": 121,
+  "nullRating": 0,
+  "missingLatLong": 0,
+  "culvertsCoded": 340,
+  "pairs": 5277,
+  "drops": 299,
+  "forecastAttached": 5310,
+  "forecastCellsMissing": 0,
+  "massdot": {
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/Bridges/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+    "ok": true,
+    "count": 571,
+    "note": "Count only. Feature attributes were not downloaded. This is not a work-order file."
+  }
+}

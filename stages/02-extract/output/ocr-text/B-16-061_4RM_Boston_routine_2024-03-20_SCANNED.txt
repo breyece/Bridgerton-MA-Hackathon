@@ -1,0 +1,100 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED.
+
+FORMAT)
+
+ROUTINE INSPECTION
+
+BR.DEPT.NO. [BiN. | CITYTOWN 8 - STRUCTURE NO. INSPECTION DATE 2- DIST
+816-061 4AM BOSTON 'B160614RMDOTNBI MAR 20, 2024 06
+07 - FACILITY CARRIED 06 - FEATURES INTERSECTED 27-YR BUILT] 106 - YR REBUIL¥S - STRUCTURE TYPE
+190 WB HWY PARSONS ST 1964 Stool Stringerimuitibeam or girder
+22- OWNER 29- ADT 109-% TRUCKS | 19-DETOUR (km) | 41-STATUS | 113-SCOUR CRIT,
+Stato Highway Agency 66085 4 5 A N
+TEAM LEADER INSPECTOR CONSULTANT / UNIT WEATHER TEMP (air)
+K Byrne J. Okator, PE. Northgate Bridge Engineers (fictional) Overcast oF
+CONDITION RATINGS (NBI 0-9)
+‘Tem | COMPONENT RATING — | CONDITION
+58 DECK 6 ‘SATISFACTORY
+59 SUPERSTRUGTURE 5 FAIR
+6 SUBSTRUCTURE 6 ‘SATISFACTORY
+6 (CHANNEL & CHANNEL PROTECTION N NOT APPLICABLE
+62 CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT/ ELEMENT | DESCRIPTION ary SEVERITY | URGENCY
+1. | DECK? Railing Railing posts loose; section colision-damaged 596LF | Minor Schedule
+2 | SUPER/ Beamsigirders Section oss on bottom flanges near bearings SEA Moderate | Prortize
+3_ | SUPER /Beamsigiders Paint system failed: active corrosion at fascia beams 27LF Moderate _| Prostize
+4 | SUB/Abuiments Vertical cracks with etforescence at abutment stem 2a3LF | Minor Schedule
+5 | SUPER /Beamsigiders Fascia beam 1: 100% section loss of bottom flange over 3 ftnear south | 1 EA Grtical | ASAP
+bearing: web perforated. Load path compromised
+
+‘Severity: Minor / Moderate / Severe / Critical. Urgency: Immediate (!) act now, notify District Bridge Engineer; ASAP (A) - within weeks: Priorize (P) - next
+maintenance cycle; Schedule (8) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition.
+Railing: Railing posts loose; section collision-damaged (approximately 596 LF).
+
+SUPERSTRUCTURE: Overall the superstructure is in fair condition. Beams/girders: Section loss on bottom flanges near bearings
+(approximately 5 EA). Beams/girders: Paint system failed; active corrosion at fascia beams (approximately 27 LF). Beams/girders:
+Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.
+(approximately 1 EA).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory
+condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 243 LF).
+
+RECOMMENDATIONS.
+
++ ASAP: address beamsigirders - Fascia beam 4: 100% section loss of bottom flange over 3 ft near south beating: web perlorated.
+Load path compromised.
+
+* Continue inspections at the current frequency of 24 months.
+
+PHOTO LOG
+
+[Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of | 90 wo looking north
+
+[Photo 2 - image not included in hackathon dataset}
+
+Photo 2: Elevation view trom the upstream side.
+
+[Photo 3 - image not included in hackathon dataset]
+
+Photo 3: Railing: Raling posts loose; section collision-damagod
+
+[Photo 4 - image not included in hackathon dataset}
+
+Photo 4: Beamsigirders: Section loss on botiom anges near bearings
+
+[Photo 5 - image not included in hackathon dataset}
+
+Photo 5: Beamsigirders: Paint system failed: active corrosion at fascia beams
+
+PAGES
+[Photo 6 - image not included in hackathon dataset)
+
+Photo 6: Abutmonts: Vertical cracks with eforescence at abutment stem
+
+[Photo 7- image not included in hackathon dataset)
+
+Photo 7: Beamsigirders: Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing: web perforated. Load path comp
+
+ATED ropert for the Agents tor Owners hackathor
+
+nd NBI ratings a
+
+na
+SKETCHES
+
+Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by K. Byrne for the District Bridge Inspection Engineer. Reviewed: Date:
+
+ED report forthe Agents fr 8
+
+2028). Bridge idoritty and NBI ratings are real: findings And narrate are symen
+
+PAGES

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bridge report extraction result",
+  "description": "Output of extract_report(path, bridges): one uploaded inspection report.",
+  "type": "object",
+  "required": ["status", "report", "structure_number", "bdept", "bin", "bridge", "findings", "notes", "processed_at"],
+  "properties": {
+    "status": {"enum": ["ok", "no_match", "no_findings"],
+               "description": "no_match: header did not match any bridge, store nothing. no_findings: matched but nothing parsed."},
+    "report": {
+      "type": "object",
+      "properties": {
+        "file": {"type": "string"},
+        "type": {"type": ["string", "null"], "enum": ["routine", "special", "post-flood", null]},
+        "inspection_date": {"type": ["string", "null"], "description": "As printed, e.g. 11/18/2026"},
+        "source_label": {"type": ["string", "null"], "enum": ["PUBLIC", "SIMULATED", null]},
+        "pages": {"type": "integer"},
+        "ocr_pages": {"type": "array", "items": {"type": "integer"}}
+      }
+    },
+    "structure_number": {"type": ["string", "null"], "description": "NBI Item 8, join key to every bridge file"},
+    "bdept": {"type": ["string", "null"], "description": "BR. DEPT. NO. as printed, e.g. B-16-109"},
+    "bin": {"type": ["string", "null"], "description": "3-character BIN, e.g. 3H8"},
+    "bridge": {"type": ["object", "null"], "description": "Town, facility, feature, condition and NBI 2025 ratings from DERIVED_bridges.csv"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "processed_at": {"type": "string", "format": "date-time"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "structure_number", "bdept", "bin", "report", "component", "element", "rating",
+                     "defect", "priority", "finding_text", "extraction_confidence", "extraction_method", "parsed_from", "also_on_pages"],
+        "properties": {
+          "finding_id": {"type": "string", "description": "F- + 8 hex chars, unique"},
+          "structure_number": {"type": "string"},
+          "bdept": {"type": "string"},
+          "bin": {"type": ["string", "null"]},
+          "report": {"type": "object", "description": "file, type, inspection_date, source_label, page"},
+          "component": {"enum": ["deck", "superstructure", "substructure", "channel", "culvert", "joint", "bearing", "railing", "other"]},
+          "element": {"type": "object", "properties": {
+            "name": {"type": ["string", "null"]}, "element_no": {"type": ["integer", "null"]},
+            "cs3_qty": {"type": ["number", "null"], "description": "Quantity in poor/severe condition as printed"},
+            "cs4_qty": {"type": ["number", "null"]}, "unit": {"type": ["string", "null"], "description": "EA, SF, LF, SY, CY..."}}},
+          "rating": {"type": "object", "properties": {
+            "item": {"type": ["string", "null"], "description": "NBI item 058-062 when a rating was stated"},
+            "value": {"type": ["integer", "null"], "minimum": 0, "maximum": 9}}},
+          "defect": {"type": ["string", "null"]},
+          "priority": {"type": ["string", "null"], "description": "Inspector's own label, e.g. 'Critical Immediate', 'Minor Schedule'"},
+          "recommendation": {"type": ["string", "null"]},
+          "finding_text": {"type": "string", "description": "Exact text copied from the report (the evidence)"},
+          "extraction_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "extraction_method": {"type": "string"},
+          "parsed_from": {"enum": ["table", "narrative", "ratings"]},
+          "also_on_pages": {"type": "array", "items": {"type": ["integer", "null"]},
+                            "description": "Pages where the same defect was described again and merged in"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED.
+
+FORMAT)
+ROUTINE INSPECTION
+BR.DEPT.NO. [BLN | CITY/TOWN 8 STRUCTURE NO. INSPECTION DATE 2-01sT
+W.22-007 AUH WEST STOCKBRIDGE W22007AUHDOTNBI JUN 15,2028 o
+07 - FACILITY CARRIED 06 - FEATURES INTERSECTED 27-YR BUILT] 106 - YR REBU|LS - STRUCTURE TYPE
+ST 41 /STIO2/ALBNY WATER WILLIAMS RIVER 2007 Prestressed concrete Box beam or girders
+single or spread
+22- OWNER 29- ADT 409 -% TRUCKS | 19- DETOUR (km) | 41-STATUS | 113-SCOUR CATT,
+Stato Highway Agency 9052 6 2 A a
+TEAM LEADER INSPECTOR [CONSULTANT / UNIT WEATHER TEMP (air)
+R. Thibodeau, PE. Ms Lindqvist Pioneer Valley Structures LLC (fictional) Light rain 46
+CONDITION RATINGS (NBI 0-9)
+Tem | COMPONENT RATING | CONDITION
+58 DECK 7 000
+59 ‘SUPERSTRUGTURE é VERY GOOD
+0 SUBSTRUCTURE 7 6000
+6 ‘CHANNEL & CHANNEL PROTECTION @ VERY G000
+@ CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT/ELEMENT | DESCRIPTION ary ‘SEVERITY | URGENCY
+1. | DECK / Deck Spal with exposed rebar in wheel paths 3398F | Minor Schedule
+2 | SUB /Abuiments Spalled bridge seat; bearing area reduced 908F Minor Schedule
+
+‘Severity: Minor / Moderate / Severe / Critical. Urgency: Immediate (|) - act now, notty District Bridge Engineer; ASAP (A) - within weeks: Priontze (P) - next
+‘maintenance cycle: Schedule (S) - routine maintenance.
+
+Beidg
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls
+with exposed rebar in wheel paths (approximately 339 SF).
+
+SUPERSTRUCTURE: Overall the superstructure is in very good condition. No significant changes since the previous inspection.
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good
+condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 90 SF).
+
+CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.
+RECOMMENDATIONS
+
+* Continue inspections at the current frequency of 24 months.
+
+PHOTO LOG
+
+[Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of st 41 /st102/alby looking south,
+
+{Photo 2 - image not included in hackathon dataset)
+
+Photo 2: Elevation view trom the upstream side,
+
+[Photo 3 - image not included in hackathon dataset}
+
+Photo 3: Deck: Spalis with exposed rebar in wheel paths
+
+[Photo 4 - image not included in hackathon dataset)
+
+Photo 4: Abutments: Spalled bridge seat; bearing area reduced
+
+SIMULATED repo fort
+
+2026), Bidg
+
+SKETCHES
+
+‘Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by R. Thibodeau, P.E. for the District Bridge Inspection Engineer. Reviewed: Date:
+
+SIMULATED rep
+
+Agonts for Owners hackathan (Dee 8, 2026). Bridge
+
+sare real; lndings and navratve ate syothot PAGE4

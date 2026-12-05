@@ -1,0 +1,97 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED
+FORMAT)
+
+ROUTINE INSPECTION
+BR.DEPT.NO. | BiN. | CITYTOWN 8 - STRUCTURE NO. INSPECTION DATE 2- DIST
+816-128 aM BOSTON 8161294VMMBTNBI ‘APR 18, 2020 06
+07 - FACILITY CARRIED 06 - FEATURES INTERSECTED 27- YR BUIL| 106 - YA REBU[L¥3 - STRUCTURE TYPE
+HWY DORCHSTR AVE COMB MBTA & REDLN 1924 1975 Prestressed concrete Box beam or girders
+multiple
+22 - OWNER 29- ADT 4109-% TRUCKS | 19- DETOUR (km) | 41-sTATUS | 113-SCOUR CRIT.
+Other State Agencies 11800 8 2 K N
+TEAM LEADER INSPECTOR ‘CONSULTANT / UNIT WEATHER TEMP (ait)
+S. Nakamura ‘4. Okator, PE ‘MassDOT District inspection team (simulated) Glear 76F
+CONDITION RATINGS (NBI 0-9)
+tem | COMPONENT RATING _ | CONDITION
+58 DECK 6 SATISFACTORY
+59 ‘SUPERSTRUCTURE 3 SERIOUS
+60 ‘SUBSTRUCTURE 6 ‘SATISFACTORY
+6 (CHANNEL & CHANNEL PROTECTION N NOT APPLICABLE
+62 CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT/ELEMENT | DESCRIPTION ary ‘SEVERITY | URGENCY
+1. | DECK Railing Ring posts loose; section colision-damaged 154LF | Minor Schedule
+2 | SUPER Diaphragms Diaphragm connections with rusted-through bolts 11 EA Severe _| ASAP
+3 | SUPER /Beamsigirdors Section loss on bottom flanges near bearings 11EA Severe | ASAP
+4 | SUPER Beams'girdors Paint system failed; active corrosion at fascia beams 86 LF Severe _| ASAP
+5_| SUB/Abuments ‘Spalled bridge seat; bearing area reduced 195 SF | Minor Schedule
+
+‘Severity: Minor / Moderate / Severe / Critical. Urgency: Immediate () - act now, notify District Bridge Engineer; ASAP (A) - within weeks: Prioritize (P) - next
+maintenance cycle; Schedule (S) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition.
+Railing: Railing posts loose; section collision-damaged (approximately 154 LF).
+
+SUPERSTRUCTURE: Overall the superstructure is in serious condition. Diaphragms: Diaphragm connections with rusted-through
+bolts (approximately 11 EA). Beams/girders: Section lass on bottom flanges near bearings (approximately 11 EA). Beams/girders:
+Paint system failed; active corrosion at fascia beams (approximately 86 LF).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each comer. Overall the substructure is in satisfactory
+condition. Abutments: Spalled bridge seat; bearing area reduced (approximately 195 SF).
+
+RECOMMENDATIONS.
+
++ ASAP: address diaphragms - Diaphragm connections with rusted-through bolts
+
++ ASAP: address beamsigirders - Section loss on bottom flanges near bearings
+
++ ASAP: address beams/girders - Paint system failed; active corrosion at fascia beams
+
+* Continue inspections at the current frequency of 6 months.
+
+PHOTO LOG
+
+{Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of hwy dorchstr ave looking north,
+
+[Phato 2 - image not included in hackathon dataset]
+
+Photo 2: Elevation view from the upstream side.
+
+{Photo 3 - image not included in hackathon dataset)
+
+Photo 3: Railing: Raling posts loose: section collision-damaged
+
+[Photo 4 - image not included in hackathon dataset)
+
+Photo 4: Diaphragms: Diaphragm connections with rusted-through bolts
+
+{Photo 5 - image not included in hackathon dataset}
+
+Photo 5: Beamsigirders: Section loss on bottom flanges near bearings
+
+port for the Age wr
+
+pgs and narra
+[Photo 6 - image not included in hackathon dataset)
+
+Photo 6: Beamsigirders: Paint system failed: active corrosion at fascia beams
+
+{Photo 7 image not included in hackathon dataset]
+
+Photo 7: Abutments: Spalled bridge seat; bearing area reduced
+
+MULATED report for the Agents for Owne
+
+SKETCHES
+
+Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by S. Nakamura for the District Bridge Inspection Engineer. Reviewed: Date:
+
+Bridge ientty and NBI ratings ave real; ndings and nasrative are syrthoic PAGES
+
+SIMULATED report forthe Ag

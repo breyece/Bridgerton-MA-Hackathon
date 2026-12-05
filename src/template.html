@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge desk</title>
+<style>
+:root{
+  --bg:#0a0e16;--card:#121826;--ink:#e8ecf4;--ink2:#c9d0dc;--mute:#9aa4b5;
+  --line:rgba(255,255,255,.1);--gline:rgba(255,255,255,.06);
+  --acc:#7b95ff;--ok:#4fd1c5;--warn:#ff8a4c;--crit:#ff6b6b;--l3:#f6c177;--review:#c4b5fd;
+  --pop:#161c2b;--onacc:#0a0e16;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --shadow:none;
+}
+html[data-theme="day"]{
+  --bg:#fdfaf3;--card:#fff;--ink:#1c2140;--ink2:#3a4166;--mute:#6d7390;
+  --line:rgba(28,33,64,.12);--gline:rgba(28,33,64,.08);
+  --acc:#f5a20f;--ok:#0f766e;--warn:#c2410c;--crit:#b91c1c;--l3:#b45309;--review:#6d28d9;
+  --pop:#fff;--onacc:#1c2140;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(900px 420px at 10% -10%,rgba(123,149,255,.16),transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font:14px/1.45 var(--font);
+  font-variant-numeric:tabular-nums;
+}
+html[data-theme="day"] body{
+  background:
+    radial-gradient(900px 420px at 10% -10%,rgba(245,162,15,.18),transparent 60%),
+    var(--bg);
+}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:12px}
+input,select,textarea{
+  color:#1c2140;
+  background:#f4f1e8;
+  caret-color:#1c2140;
+  border:1px solid rgba(28,33,64,.28);
+}
+input::placeholder,textarea::placeholder{color:#5c6478;opacity:1}
+input:focus,select:focus,textarea:focus{color:#1c2140;background:#fff}
+input:disabled,select:disabled,textarea:disabled{color:#1c2140;background:#e7e2d6}
+input:-webkit-autofill,textarea:-webkit-autofill{
+  -webkit-text-fill-color:#1c2140;
+  box-shadow:0 0 0 1000px #f4f1e8 inset;
+}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{max-width:1240px;margin:0 auto;padding:16px 20px 40px}
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  padding:12px 0 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);
+}
+.name{font-weight:650;letter-spacing:-.02em;font-size:18px}
+.seg{display:flex;background:var(--gline);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.field{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}
+.field input,.field select,.txt{color:#1c2140;background:#f4f1e8;border:1px solid rgba(28,33,64,.28);padding:6px 8px;min-height:32px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 12px}
+.btn.p{border:0;color:var(--onacc);background:linear-gradient(180deg,#8ea6ff,#6d86f0)}
+html[data-theme="day"] .btn.p{background:linear-gradient(180deg,#ffc94d,#f5a20f);color:#1c2140}
+.btn:hover,.tile:hover,tr:hover{transform:translateY(-1px);border-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 16px}
+.tile{
+  text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025)),var(--card);
+  color:var(--ink);box-shadow:none;
+}
+html[data-theme="day"] .tile{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.4)),var(--card)}
+.tile b{display:block;font-size:28px;font-weight:560;letter-spacing:-.03em;margin-bottom:4px}
+.tile span{color:var(--mute);font-size:12px}
+.tile.on{border-color:var(--acc)}
+.stage{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--gline);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+tr{cursor:pointer;border-radius:10px}
+tr.sel{background:rgba(123,149,255,.08)}
+.bar{height:8px;border-radius:99px;background:var(--gline);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.crit{color:var(--crit)}.l3{color:var(--l3)}
+.hq{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);color:var(--mute);font:600 11px/1 var(--font);cursor:help;flex:none}
+.hq .tipb{display:none;position:absolute;z-index:40;top:24px;left:0;width:max-content;max-width:340px;padding:10px 12px;border-radius:10px;background:var(--pop);border:1px solid var(--gline);color:var(--ink);font:400 13px/1.45 var(--font);white-space:normal;text-align:left}
+.hq:hover .tipb,.hq:focus .tipb,.hq:focus-visible .tipb,.hq.on .tipb{display:block}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.tools input{flex:1;color:#1c2140;background:#f4f1e8;border:1px solid rgba(28,33,64,.28);padding:8px 10px}
+.check{display:flex;gap:8px;align-items:center;margin:8px 0}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.muted{color:var(--mute);font-size:12px}
+.spark{display:block;width:220px;height:42px;margin:6px 0}
+.prov{display:inline-block;font-size:10px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:1px 6px;color:var(--mute);margin-right:4px}
+#out{display:none}
+.foot{color:var(--mute);font-size:12px;margin-top:16px}
+@media(max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .stage{grid-template-columns:1fr}
+}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.stepper li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--mute)}
+.stepper{padding:0;display:flex}
+.stepper b{color:var(--ink);font-weight:650;margin-right:4px}
+.pri-crit{color:var(--crit)}.pri-urgent{color:var(--warn)}.pri-routine{color:var(--acc)}.pri-monitor{color:var(--mute)}.pri-review{color:var(--review)}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:650}
+.pill.pri-crit{background:rgba(255,107,107,.2)}
+.pill.pri-urgent{background:rgba(255,138,76,.2)}
+.pill.pri-routine{background:rgba(123,149,255,.2)}
+.pill.pri-monitor{background:rgba(154,164,181,.16)}
+.pill.pri-review{background:rgba(196,181,253,.28)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;z-index:60;box-shadow:none}
+tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,transform .18s ease}
+.chart{width:100%;height:auto;display:block;margin:8px 0}
+.hero{font-size:40px;font-weight:560;letter-spacing:-.03em;margin:0}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .btn:hover,.tile:hover,tr:hover{transform:none}
+  tr.leave{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="name">Bridge desk</div>
+  <label class="field">View as
+    <select id="viewAs" aria-label="View as">
+      <option value="pm">Program manager - Overview &amp; funding</option>
+      <option value="dispatcher">Dispatcher - Inspection review</option>
+      <option value="engineer">Engineer - Technical review &amp; scheduling</option>
+    </select>
+  </label>
+  <span id="personaLine" class="muted"></span>
+  <nav class="seg" id="sets" aria-label="Dataset">
+    <button type="button" data-set="sample">Sample</button>
+    <button type="button" data-set="nbi">Statewide</button>
+  </nav>
+  <label class="field">As of <input type="date" id="asof"></label>
+  <span class="hq" tabindex="0">?<span class="tipb">The date used for the winter ban and the forecast. Demo day is 5 Dec 2026. Nothing is sent.</span></span>
+  <button type="button" class="btn" id="theme">Day</button>
+  <span class="hq" tabindex="0">?<span class="tipb">Switches night and day. Night is the default.</span></span>
+  <span class="hq" tabindex="0">?<span class="tipb">View as is a demo switch. It sets the workspace, the queue, the buttons, and the name written on the audit line together. It is not a sign-in.</span></span>
+  <label class="field">Rate <input id="rate" inputmode="decimal" style="width:72px"></label>
+  <span class="hq" tabindex="0">?<span class="tipb">Crew dollars per hour. Default $43.05 is the BLS wage times 1.50. Low and high cost move when you change it.</span></span>
+  <button type="button" class="btn" id="copy">Export</button>
+  <button type="button" class="btn" id="resetDemo" hidden>Reset demo</button>
+  <span class="hq" tabindex="0">?<span class="tipb">Copies the audit log as CSV: time, as-of date, role, name, finding, action, and reason. Nothing is uploaded.</span></span>
+</header>
+<ol class="stepper" id="stepper" aria-label="Ticket stages"></ol>
+<section class="kpis" id="kpis"></section>
+<div id="toast" class="toast" hidden></div>
+<div class="stage">
+  <main id="main"></main>
+  <aside class="panel" id="detail"></aside>
+</div>
+<p class="foot" id="foot"></p>
+<textarea id="out" aria-label="Decision log CSV"></textarea>
+</div>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
