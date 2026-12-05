@@ -12,3 +12,5 @@ MassDOT ArcGIS Bridges layer, count only, same day: https://services.arcgis.com/
 Town names exist only for the 200-bridge event sample (`DERIVED_bridges.csv`). Other rows keep the NBI place code. Item 90 is stored as month and year. No day is invented.
 
 The 235 findings-with-no-work-order figure is the simulated sample only. It is not recomputed on this file.
+
+Forecast cells fetched the same day from https://api.weather.gov: 270 of 270 returned a forecast. No cell failed.
