@@ -1,23 +1,11 @@
-# Bridgerton-MA-Hackathon
+# Bridge dashboard
 
-Open **Bridge Dashboard.html** in a browser. No server or package installation is required.
+Open **Bridge Dashboard.html** in Chrome or Edge. Keep events.js, events-core.js, events.css and data/bridge-data.js alongside it in their current locations. No server or installation is needed.
 
-## Relevant data
+Click **Search recent events**. On your first search, paste your xAI key and click **Search now**. Later searches reuse that key for this page session. Reloading or closing the page clears the key. Searches cover crashes, structural reports, storm warnings and earthquakes; maintenance is excluded. Search uses grok-4.3 with web search and incurs API charges.
 
-- `data/DERIVED_bridges.csv`: 200 real Massachusetts bridge inventory records, including overall/component condition, routine inspection month/year and inspection frequency.
-- `data/DERIVED_rating_history.csv`: 4,814 linked annual NBI records, 1992–2025.
-- `data/bridge-data.js`: dashboard-ready data generated from the two CSV files. The dashboard loads this separate file; data is no longer embedded in the HTML.
+Web searches run only when you click the search button. There are no recurring checks or automatic retries. Report data is cached in the browser without the key. Use **Export JSON** to download a report, or **Choose reports folder** to connect the reports folder for automatic per-bridge JSON saves and to load saved reports. Reconnect that folder each session.
 
-These CSVs are derived from public National Bridge Inventory records. No simulated inspection reports, maintenance records, cost tables, forecasts or unrelated datasets are included. Inspection dates are those reported in the 2025 inventory, not live updates.
+The data bundle contains 200 real Massachusetts bridges and 4,814 annual historical records, derived from public NBI inventory/history CSVs. Inspection dates are from the 2025 inventory. The original CSV copies and build tools are omitted from this minimal dashboard folder.
 
-## Refresh the dashboard data
-
-After editing or replacing the source CSV files, run from this folder:
-
-```powershell
-python prepare_data.py
-```
-
-Then reload the dashboard. The script uses only the Python standard library and reads the CSVs in this repository. The generated JavaScript file allows browsers to load the data from a local HTML file without the restrictions that apply to fetching local CSV/JSON files.
-
-Keep the `data` folder alongside the HTML file when moving or sharing the dashboard.
+Bridge scores and AI event scores are not an engineering safety assessment. Direct searches require xAI browser access and valid API credits. Live paid search requires your own key.
