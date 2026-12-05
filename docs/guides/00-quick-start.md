@@ -1,11 +1,11 @@
 # Quick start
 
-1. Open `app/index.html`. It starts on **Budget**.
-2. Type your name and leave the role as Program manager. Both are saved in this browser.
-3. Read the four tiles: budget left, burn, findings with no work order, and the queue cost range.
-4. Open **Queue**. Click the Ashfield scour row. The panel on the right is the evidence.
-5. Read the quote. Check **I reviewed the evidence**. Enter hours and a rationale. A minor finding is **Request work order**, then **Keep calendar day** or **Schedule suggested day**. A Critical, Severe, Immediate, or ASAP finding is **Send to engineer review** and does not get a crew date. Weather never moves a date for you.
-6. Open **Crew**. The large date is the slot you just chose. Capacity bars sit under it.
-7. Export from the header if you need the CSV. The ? next to a control explains it.
+1. Open `app/index.html`. It starts as Program manager Viola Davis, a demo name. The big number is Critical or Urgent bridges still waiting on the dispatcher.
+2. Switch to **Dispatcher**. The name becomes Denzel Washington. Open **A-13-020 Ashfield** (Poor, posted, scour 4). Read the quote. Check **I reviewed the evidence**. Write a rationale. Click **Verify quote**. The row leaves this page. A note says Sent to Program manager.
+3. Switch to **Program manager**. The same row is here. Click **Approve and fund**. It leaves again. The note says Sent to Engineer.
+4. Switch to **Engineer**. Keanu Reeves is the demo name. Enter hours if needed. **Keep calendar day** or **Schedule suggested day**. Then **Mark in progress** and **Mark done**. Done today lists it.
+5. The strip at the top counts Found, Verified, Approved, Scheduled, In progress, and Done.
+6. **Statewide** loads the Massachusetts inventory beside this file. Crews there are the same simulated calendar, labeled SIMULATED.
+7. A-13-001 is a simulated scour sentence. It is not the demo bridge.
 
 Nothing is sent.

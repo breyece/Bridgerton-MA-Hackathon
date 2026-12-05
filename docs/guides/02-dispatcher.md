@@ -1,6 +1,6 @@
 # Dispatcher
 
-Queue is a table. The right-hand panel is where you act.
+Your page is only the Found stage. Verified rows are on the program manager's page.
 
 1. Set your name and role to Dispatcher.
 2. Click a row. Read the quote and the page number. The small label says repeated, changed, newly documented, or prior resolution unknown. The link opens the source PDF. Scanned rows say OCR, lower confidence. Check the box only after the quote matches that page.

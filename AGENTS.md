@@ -56,6 +56,10 @@ Do not pass `--refresh-verify` unless you mean to throw away edits in `stages/03
 - Reconciliation labels compare a finding with the prior text report on the same bridge: repeated, changed, newly documented, or prior resolution unknown. They do not close a finding.
 - A request needs a name, a role, a rationale, and the evidence box. The log row locks. **New decision** appends another row. Critical, Severe, Immediate, and ASAP findings go to engineer review and are not given a crew slot.
 - Badges: PUBLIC, DERIVED, SIMULATED, ESTIMATE. Do not drop them from a number you add.
+- Stages are in `reference/pipeline.md`. Dispatcher verifies, the program manager funds, the engineer schedules. A ticket leaves the role that just acted.
+- Priority labels are in `reference/priority.md`. Demo names are in `reference/personas.md`.
+- The demo bridge is A-13-020 Ashfield. A-13-001 stays only as a simulated finding.
+- One page, `app/index.html`. Statewide data is `app/statewide.js`, loaded by the Statewide switch.
 
 ## Rules
 

@@ -1,7 +1,15 @@
 {
-const DATA = JSON.parse(document.getElementById("data").textContent);
+let DATA = JSON.parse(document.getElementById("data").textContent);
+const SAMPLE_DATA = DATA;
 const E = BridgeEngine;
-const KEY = "bridgeFollowUpDesk.v3";
+const KEY = "bridgeFollowUpDesk.v4";
+const PERSONA = {
+  pm: { who: "Viola Davis", role: "Program manager" },
+  dispatcher: { who: "Denzel Washington", role: "Dispatcher" },
+  engineer: { who: "Keanu Reeves", role: "Engineer" }
+};
+const DEMO_NAMES = ["Viola Davis", "Denzel Washington", "Keanu Reeves", "Sandra Bullock", "Idris Elba", "Meryl Streep"];
+const STAGES = ["found", "verified", "approved", "scheduled", "progress", "done"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => n == null || Number.isNaN(+n) ? "—" : "$" + Math.round(+n).toLocaleString();
 function fmtDay(s) {
@@ -31,12 +39,18 @@ let CARDS = [];
 function recompute() { CARDS = E.stack(E.buildCards(DATA, S), S.filter || "all"); }
 function byId(id) { return CARDS.find(c => c.id === id); }
 function commit() { return E.commitments(CARDS, S); }
+function stageOf(c) { return (c.st && c.st.stage) || (c.stage) || "found"; }
 function queue() {
-  let rows = CARDS.filter(c => c.state === "Raised" || c.status === "Requested");
-  if (S.tableFilter === "nowo") rows = rows.filter(c => !(c.finding.matchedWoIds || []).length);
+  const want = S.role === "pm" ? "verified" : S.role === "engineer" ? null : "found";
+  let rows = CARDS.filter(c => {
+    const s = stageOf(c);
+    if (S.role === "engineer") return s === "approved" || s === "scheduled" || s === "progress";
+    return s === want;
+  });
   const q = (S.query || "").toLowerCase();
-  if (q) rows = rows.filter(c => (c.finding.bdept + " " + (c.finding.structure || "") + " " + (c.bridge.town || "") + " " + c.finding.desc).toLowerCase().includes(q));
-  if (S.tableFilter === "cost") rows = rows.slice().sort((a, b) => (b.cost.high || 0) - (a.cost.high || 0));
+  if (q) rows = rows.filter(c => (c.finding.bdept + " " + (c.finding.structure || "") + " " + (c.bridge.town || "") + " " + (c.finding.desc || "")).toLowerCase().includes(q));
+  rows.sort((a, b) => ((a.rank && a.rank.level) || 9) - ((b.rank && b.rank.level) || 9) || String(a.finding.bdept).localeCompare(String(b.finding.bdept)));
+  if (S.tableFilter === "cost") rows.sort((a, b) => (b.cost.high || 0) - (a.cost.high || 0));
   return rows;
 }
 function costSpan(rows) {
@@ -53,24 +67,44 @@ function prov(kind) { return '<span class="prov">' + kind + "</span>"; }
 function needsEngineer(f) {
   return !!f && (f.severity === "Critical" || f.severity === "Severe" || f.urgency === "Immediate" || f.urgency === "ASAP");
 }
-function sparkline(series) {
-  if (!series || !series.length) return "";
+function bandName(n) {
+  if (n == null || n === "") return "";
+  n = +n;
+  if (n <= 4) return "Poor";
+  if (n <= 6) return "Fair";
+  return "Good";
+}
+function healthChart(bridge) {
+  const series = bridge && bridge.trend;
+  if (!series || !series.length) return "<p class=\"muted\">No rating history for this bridge.</p>";
+  const w = 520, h = 168, left = 28, right = 8, top = 10, bottom = 22;
   const ys = series.map(p => p[0]);
   const minY = ys[0], maxY = ys[ys.length - 1];
-  const w = 220, h = 42;
-  const x = y => 4 + (maxY === minY ? (w - 8) / 2 : (y - minY) / (maxY - minY) * (w - 8));
-  const Y = v => h - 6 - (Number(v) / 9) * (h - 12);
+  const x = y => left + (maxY === minY ? (w - left - right) / 2 : (y - minY) / (maxY - minY) * (w - left - right));
+  const Y = v => top + (9 - Number(v)) / 9 * (h - top - bottom);
+  const band = (a, b, cls) => '<rect class="' + cls + '" x="' + left + '" y="' + Y(b).toFixed(1) + '" width="' + (w - left - right) + '" height="' + Math.max(1, Y(a) - Y(b)).toFixed(1) + '" opacity="0.18"/>';
+  let svg = '<svg class="chart" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Condition rating by year">';
+  svg += band(0, 4, "pri-crit") + band(4, 6, "pri-urgent") + band(6, 9, "pri-routine");
+  for (const tick of [0, 4, 5, 6, 7, 9]) svg += '<text x="2" y="' + (Y(tick) + 3).toFixed(1) + '" font-size="10" fill="currentColor">' + tick + "</text>";
+  svg += '<text x="' + x(minY) + '" y="' + (h - 4) + '" font-size="10" fill="currentColor">' + minY + "</text>";
+  svg += '<text x="' + (x(maxY) - 24) + '" y="' + (h - 4) + '" font-size="10" fill="currentColor">' + maxY + "</text>";
   const d = series.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
-  return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Lowest rating by year"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const last = series[series.length - 1];
+  svg += '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2"/>';
+  svg += '<circle cx="' + x(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="3.5" fill="currentColor"/>';
+  svg += '<text x="' + Math.min(w - 70, x(last[0]) + 6).toFixed(1) + '" y="' + Math.max(14, Y(last[1]) - 6).toFixed(1) + '" font-size="11" fill="currentColor">' + last[1] + " " + bandName(last[1]) + "</text>";
+  svg += "</svg>";
+  return svg;
 }
 function flatLine(bridge) {
   const series = bridge && bridge.trend;
   if (!series || !series.length) return "No rating history for this bridge.";
   const last = series[series.length - 1];
-  const n = bridge.flatYears || 0;
-  if (n >= 2) return "Flat for " + n + " years at " + last[1] + ".";
-  if (series.length === 1) return "One year on file (" + last[0] + ").";
-  return "Not flat. Lowest rating in " + last[0] + " is " + last[1] + ".";
+  const n = bridge.flatYears || 1;
+  const since = series[Math.max(0, series.length - n)][0];
+  const band = bandName(last[1]);
+  if (n >= 2) return "Lowest rating " + last[1] + " (" + band + ") since " + since + ", unchanged " + n + " years.";
+  return "Lowest rating " + last[1] + " (" + band + ") in " + last[0] + ". It changed from the prior year on file.";
 }
 function weatherCell(c) {
   const slot = c.slot;
@@ -100,7 +134,10 @@ const HELP = {
   kpiBurn: "Share of that maintenance pot already scheduled in this browser.",
   kpiNowo: "Text findings with no matching work order. Click to show only those rows.",
   kpiCost: "Low-to-high estimate for the rows in the queue. Click to sort by the high end.",
-  spark: "Lowest of deck, superstructure, substructure, and culvert for each year in the rating history. Joined on the current structure number. A repeated rating is not a new inspection.",
+  spark: "Y axis is the NBI condition rating, 0 worst to 9 best. Shaded bands are Poor 0–4, Fair 5–6, and Good 7–9. The line is the lowest of deck, superstructure, substructure, and culvert each year. Joined on the current structure number.",
+  drop: "Likely to drop when the lowest rating has fallen in an earlier year, is still 5 or below, and any one of these is true: it has sat there at least 5 years, scour item 113 is 5 or below, or the bridge was built at least 80 years ago. The sentence lists which of those fired. It is not a model score.",
+  pri: "Critical: closed or scour item 113 at 3 or below, or a lowest rating of 2 or below, or a Critical/Immediate finding. Urgent: Poor, posted, scour 4 or 5, lowest rating 3 or 4, or Severe/ASAP. Routine: Fair, lowest 5 or 6, or Moderate/Prioritize. Monitor: the rest. Needs review: an OCR or unclassified sentence that is not already Critical or Urgent. Sort is that order.",
+  atRisk: "Critical or Urgent bridges that are still Found. The dispatcher has not verified a quote, so there is no funding decision yet.",
   quote: "The quote is the extract from that page. The link opens the source PDF. This page does not host the file and does not upload anything. Read the quote before you check the box.",
   reconcile: "Repeated: same component and same words as the prior report, with the same quantity, severity, and urgency. Changed: one of those three differs. Newly documented: this report has no matching prior line. Prior resolution unknown: there is no prior report, so a missing line is not called fixed.",
   search: "Filters the table by bridge number, town, or finding words. It stays on this device.",
@@ -146,14 +183,14 @@ function renderBudget(cmt) {
 
 function renderTable(rows) {
   const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Urgency</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
-  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td>" + esc(c.finding.urgency || "") + "</td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
+  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td class=\"pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
   return '<section class="panel"><div class="tools"><input id="q" placeholder="Search bridge, town, finding" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div><table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " rows. Estimates. " + (rows.length > 400 ? "Showing 400." : "") + "</p></section>";
 }
 
 function renderCrew() {
   const bars = (DATA.crews || []).filter(c => c.bookable).map(c => {
     const weeks = c.hoursPerWeek ? Math.min(100, Math.round(100 * (c.backlogHours || 0) / (c.hoursPerWeek * 4))) : 0;
-    return "<div style=\"margin:10px 0\">" + prov("SIMULATED") + "<strong>" + esc(c.id) + "</strong> <span class=\"muted\">through " + esc(c.bookedThrough || "—") + "</span><div class=\"bar\"><i style=\"width:" + weeks + "%\"></i></div></div>";
+    return "<div style=\"margin:10px 0\">" + prov("SIMULATED") + "<strong>" + esc(c.persona || "Demo crew") + "</strong> <span class=\"muted\">" + esc(c.id) + " through " + esc(c.bookedThrough || "—") + "</span><div class=\"bar\"><i style=\"width:" + weeks + "%\"></i></div></div>";
   }).join("");
   const scheduled = CARDS.filter(c => c.status === "Scheduled");
   const top = scheduled[0];
@@ -174,26 +211,68 @@ function renderDetail() {
   const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the source PDF</a>' : esc(f.file || "");
   return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file || "") + "</p>"
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
-    + sparkline(c.bridge.trend) + "<p class=\"muted\">" + prov("DERIVED") + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
+    + healthChart(c.bridge) + "<p class=\"muted\">" + prov("DERIVED") + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
+    + ((E.likelyDrop(c.bridge).flag) ? "<p>" + esc(E.likelyDrop(c.bridge).text) + " " + hq(HELP.drop) + "</p>" : "")
     + "<blockquote><p>" + prov(f.simulated ? "SIMULATED" : "PUBLIC") + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
     + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
     + "<p>" + prov("ESTIMATE") + "Estimate " + rangeText(c.cost) + " " + hq(HELP.prov) + "</p>"
     + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + (st.locked ? " disabled" : "") + "> I reviewed the evidence " + hq(HELP.verify) + "</label>"
     + '<label class="field">Hours ' + prov("ESTIMATE") + '<input data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" style="width:72px"' + (st.locked ? " disabled" : "") + "> " + hq(HELP.hours) + "</label>"
-    + '<div class="steps"><button type="button" class="btn p" data-a="request"' + (st.requested || st.locked ? " disabled" : "") + ">" + (needsEngineer(f) ? "Send to engineer review" : "Request work order") + "</button> " + hq(needsEngineer(f) ? HELP.engineer : HELP.approve)
-    + (st.woId ? "<p class=\"muted\">" + esc(st.woId) + (st.engineerReview ? " is with the engineer." : " requested.") + "</p>" : "")
-    + (needsEngineer(f) ? "<p class=\"muted\">This finding goes to an engineer. It does not wait for a crew slot. " + hq(HELP.engineer) + "</p>" : (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">" + (slot.ok ? ("Calendar " + fmtDay(slot.date) + " · " + slot.crew) : esc(slot.reason || "Needs hours")) + "</p>"))
-    + (needsEngineer(f) ? "" : '<button type="button" class="btn" data-a="schedule" data-choice="suggested"' + (st.locked || !st.requested || !slot.suggestedDate ? " disabled" : "") + ">Schedule suggested day</button> " + hq(HELP.accept)
-    + '<button type="button" class="btn" data-a="schedule" data-choice="kept"' + (st.locked || !st.requested || !slot.ok ? " disabled" : "") + ">Keep calendar day</button> " + hq(HELP.keep))
-    + '<input class="txt" data-reason placeholder="Rationale" aria-label="Rationale"' + (st.locked ? " disabled" : "") + "> " + hq(HELP.rationale)
-    + '<button type="button" class="btn" data-a="defer"' + (st.locked ? " disabled" : "") + ">Defer</button> " + hq(HELP.defer)
-    + '<button type="button" class="btn" data-a="escalate"' + (st.locked ? " disabled" : "") + ">Escalate</button> " + hq(HELP.escalate)
-    + (st.locked ? '<button type="button" class="btn" data-a="reopen">New decision</button> ' + hq(HELP.reopen) : "")
-    + "</div>";
+    + roleActions(c, st, slot, suggest);
 }
 
+function roleActions(c, st, slot, suggest) {
+  const stage = stageOf(c);
+  const rank = c.rank || { name: "", key: "monitor", needsReview: false };
+  const head = '<p class="pri-' + esc(rank.key) + '">' + esc(rank.name) + (rank.needsReview && rank.key !== "review" ? " · Needs review" : "") + " " + hq(HELP.pri) + "</p>";
+  const reason = '<input class="txt" data-reason placeholder="Rationale" aria-label="Rationale"> ' + hq(HELP.rationale);
+  let body = "";
+  if (S.role === "dispatcher" && stage === "found") {
+    body = '<button type="button" class="btn p" data-a="verify">Verify quote</button> ' + hq(HELP.verify);
+  } else if (S.role === "pm" && stage === "verified") {
+    body = '<button type="button" class="btn p" data-a="fund">Approve and fund</button> ' + hq(HELP.approve);
+  } else if (S.role === "engineer" && stage === "approved") {
+    body = (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">" + (slot.ok ? ("Calendar " + fmtDay(slot.date) + " · " + (slot.persona ? slot.persona + " · " : "") + slot.crew) : esc(slot.reason || "Enter hours")) + "</p>")
+      + '<button type="button" class="btn" data-a="schedule" data-choice="suggested"' + (!slot.suggestedDate ? " disabled" : "") + ">Schedule suggested day</button> " + hq(HELP.accept)
+      + '<button type="button" class="btn p" data-a="schedule" data-choice="kept"' + (!slot.ok ? " disabled" : "") + ">Keep calendar day</button> " + hq(HELP.keep);
+  } else if (S.role === "engineer" && stage === "scheduled") {
+    body = "<p>Scheduled " + esc(st.slotDate || "") + ".</p>" + '<button type="button" class="btn p" data-a="start">Mark in progress</button>';
+  } else if (S.role === "engineer" && stage === "progress") {
+    body = '<button type="button" class="btn p" data-a="finish">Mark done</button>';
+  } else {
+    const who = stage === "found" ? "Dispatcher" : stage === "verified" ? "Program manager" : stage === "done" ? "no one" : "Engineer";
+    body = "<p class=\"muted\">This ticket is with the " + who + ". It is " + esc(E.stageLabel(stage)) + ".</p>";
+  }
+  return head + '<div class="steps">' + reason + body + "</div>";
+}
+function atRiskCount() {
+  const ids = new Set();
+  CARDS.forEach(c => {
+    if ((c.rank.key === "crit" || c.rank.key === "urgent") && stageOf(c) === "found") ids.add(c.structure || c.id);
+  });
+  return ids.size;
+}
+function renderStepper() {
+  const counts = {};
+  STAGES.forEach(s => counts[s] = 0);
+  CARDS.forEach(c => { const s = stageOf(c); if (counts[s] != null) counts[s] += 1; });
+  const labels = { found: "Found", verified: "Verified", approved: "Approved", scheduled: "Scheduled", progress: "In progress", done: "Done" };
+  document.getElementById("stepper").innerHTML = STAGES.map(s => "<li><b>" + counts[s] + "</b>" + labels[s] + "</li>").join("");
+}
+function renderDone() {
+  const today = (S.asOf || "").slice(0, 10);
+  const rows = CARDS.filter(c => stageOf(c) === "done" && (c.st.doneOn || "").slice(0, 10) === today);
+  if (!rows.length) return "<h2>Done today</h2><p class=\"muted\">Nothing has been marked done for this as-of date.</p>";
+  return "<h2>Done today</h2>" + rows.slice(0, 8).map(c => "<p>" + esc(c.finding.bdept) + " · " + esc(c.bridge.town || "") + "</p>").join("");
+}
 function render() {
   recompute();
+  if (!S.who) { S.who = PERSONA.pm.who; S.personRole = PERSONA.pm.role; }
+  if (!S.selected || !byId(S.selected)) {
+    const demo = CARDS.find(c => c.finding.bdept === "A-13-020" && /scour/i.test(c.finding.element || "")) || CARDS.find(c => c.finding.bdept === "A-13-020");
+    if (demo) S.selected = demo.id;
+  }
+  document.querySelectorAll("#sets button").forEach(bt => bt.setAttribute("aria-pressed", (S.dataset || "sample") === bt.dataset.set || ((S.dataset || "sample") === "sample" && bt.dataset.set === "sample") ? "true" : "false"));
   document.documentElement.setAttribute("data-theme", S.theme || "night");
   document.getElementById("theme").textContent = (S.theme || "night") === "night" ? "Day" : "Night";
   document.querySelectorAll("#roles button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.role === S.role ? "true" : "false"));
@@ -201,16 +280,38 @@ function render() {
   document.getElementById("who").value = S.who || "";
   document.getElementById("personRole").value = S.personRole || "Program manager";
   document.getElementById("rate").value = S.rate == null ? "" : S.rate;
+  renderStepper();
   renderKpis();
   const cmt = commit();
   const main = document.getElementById("main");
   const detail = document.getElementById("detail");
-  if (S.role === "pm") { main.innerHTML = renderBudget(cmt); detail.innerHTML = "<p class=\"muted\">Budget view. Open Queue to work a row.</p>"; }
-  else if (S.role === "engineer") { main.innerHTML = renderCrew(); detail.innerHTML = renderDetail(); }
+  if (S.role === "pm") {
+    main.innerHTML = '<section class="panel"><p class="muted">At-risk bridges with no action ' + hq(HELP.atRisk) + '</p><p class="hero">' + atRiskCount() + '</p><p class="muted">Critical or Urgent, still Found. The dispatcher has not verified them.</p>' + renderBudget(cmt).replace('<section class="panel">', "").replace("</section>", "") + renderDone() + "</section>" + renderTable(queue());
+    detail.innerHTML = renderDetail();
+  }
+  else if (S.role === "engineer") { main.innerHTML = renderCrew() + renderTable(queue()); detail.innerHTML = renderDetail(); }
   else { main.innerHTML = renderTable(queue()); detail.innerHTML = renderDetail(); }
   document.getElementById("foot").textContent = "On this device only. Nothing is sent. Estimates use the crew rate.";
 }
 
+function switchSet(name) {
+  const apply = next => { DATA = next; S.dataset = name; S.selected = null; recompute(); render(); };
+  if (name === "sample") { apply(SAMPLE_DATA); return; }
+  if (window.STATEWIDE) { apply(window.STATEWIDE); return; }
+  const s = document.createElement("script");
+  s.src = "statewide.js";
+  s.onload = () => apply(window.STATEWIDE);
+  s.onerror = () => alert("Statewide data did not load. Keep statewide.js beside this page.");
+  document.body.appendChild(s);
+}
+function toast(text) {
+  const el = document.getElementById("toast");
+  if (!el || !text) return;
+  el.hidden = false;
+  el.textContent = text;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.hidden = true; }, 2200);
+}
 function doAnswer(id, action, host, extra) {
   readIdentity();
   if (!S.who || !S.who.trim()) { alert("Enter your name first."); return; }
@@ -227,6 +328,8 @@ function doAnswer(id, action, host, extra) {
   if (!res.ok) { alert(res.error); return; }
   S = res.state;
   save();
+  const last = S.log[S.log.length - 1];
+  toast(last && last.action);
   render();
 }
 
@@ -245,7 +348,13 @@ document.addEventListener("click", e => {
     if (navigator.clipboard) navigator.clipboard.writeText(csv).catch(() => {});
     return;
   }
-  if (t.dataset && t.dataset.role) { S.role = t.dataset.role; save(); render(); return; }
+  if (t.dataset && t.dataset.set) { switchSet(t.dataset.set); return; }
+  if (t.dataset && t.dataset.role) {
+    S.role = t.dataset.role;
+    const persona = PERSONA[S.role];
+    if (persona && (!S.who || DEMO_NAMES.includes(S.who))) { S.who = persona.who; S.personRole = persona.role; }
+    save(); render(); return;
+  }
   if (t.dataset && t.dataset.kpi) {
     S.tableFilter = t.dataset.kpi === "nowo" || t.dataset.kpi === "cost" ? t.dataset.kpi : "nowo";
     if (t.dataset.kpi === "budget" || t.dataset.kpi === "burn") S.role = "pm";
@@ -253,11 +362,12 @@ document.addEventListener("click", e => {
     save(); render(); return;
   }
   const pick = t.closest && t.closest("[data-pick]");
-  if (pick) { S.selected = pick.dataset.pick; S.role = "dispatcher"; save(); render(); return; }
+  if (pick) { S.selected = pick.dataset.pick; save(); render(); return; }
   if (t.dataset && t.dataset.a) {
     const host = document.getElementById("detail");
     const id = S.selected;
     if (!id) return;
+    const go = () => {
     if (t.dataset.a === "schedule") {
       const c = byId(id);
       const choice = t.dataset.choice;
@@ -266,6 +376,11 @@ document.addEventListener("click", e => {
       return;
     }
     doAnswer(id, t.dataset.a, host);
+    };
+    const row = document.querySelector('tr[data-pick="' + id + '"]');
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (row && !reduce) { row.classList.add("leave"); setTimeout(go, 180); }
+    else go();
   }
 });
 function readIdentity() {

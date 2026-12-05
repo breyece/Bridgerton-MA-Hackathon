@@ -443,13 +443,9 @@
         hours: previewHours,
         finding: p.f,
         bridge: p.bridge,
-        status: p.st.decision === "approve" ? "Scheduled"
-          : p.st.engineerReview ? "Engineer review"
-          : p.st.requested ? "Requested"
-          : p.st.decision === "defer" ? "Deferred"
-          : p.st.decision === "escalate" ? "Escalated"
-          : p.st.decision === "reject" ? "Closed"
-          : "Open"
+        rank: priorityOf(p.f, p.bridge),
+        stage: (p.st && p.st.stage) || "found",
+        status: stageLabel((p.st && p.st.stage) || "found")
       };
     });
   }
@@ -519,6 +515,60 @@
       return budgets.chapter90 ? budgets.chapter90[town] : null;
     }
     return null;
+  }
+
+  const STAGE_LABEL = {
+    found: "Found",
+    verified: "Verified",
+    approved: "Approved & funded",
+    scheduled: "Scheduled",
+    progress: "In progress",
+    done: "Done"
+  };
+
+  function stageLabel(stage) { return STAGE_LABEL[stage] || "Found"; }
+
+  function priorityOf(finding, bridge) {
+    const f = finding || {};
+    const b = bridge || {};
+    const low = typeof b.lowest === "number" ? b.lowest : null;
+    const scour = typeof b.scour113 === "number" ? b.scour113 : null;
+    const posted = b.posted || "";
+    const closed = posted === "K" || posted === "B" || posted === "D" || posted === "E" || posted === "R";
+    let level = 4, name = "Monitor", key = "monitor";
+    if (f.severity === "Critical" || f.urgency === "Immediate" || (low != null && low <= 2) || (scour != null && scour <= 3) || closed) {
+      level = 1; name = "Critical"; key = "crit";
+    } else if (f.severity === "Severe" || f.urgency === "ASAP" || b.condition === "P" || (low != null && low <= 4) || posted === "P" || (scour != null && scour <= 5)) {
+      level = 2; name = "Urgent"; key = "urgent";
+    } else if (f.severity === "Moderate" || f.urgency === "Prioritize" || b.condition === "F" || (low != null && low <= 6)) {
+      level = 3; name = "Routine"; key = "routine";
+    }
+    const ambiguous = !!(f.needsReview || f.ocr || f.severity === "Unclassified");
+    if (ambiguous && level >= 3) { level = 5; name = "Needs review"; key = "review"; }
+    return { level, name, key, needsReview: ambiguous };
+  }
+
+  function likelyDrop(bridge) {
+    const series = (bridge && bridge.trend) || [];
+    if (series.length < 2) return { flag: false, text: "" };
+    let dropped = false;
+    for (let i = 1; i < series.length; i++) {
+      if (series[i][0] === series[i - 1][0] + 1 && series[i][1] < series[i - 1][1]) dropped = true;
+    }
+    const last = series[series.length - 1];
+    const flat = bridge.flatYears || 1;
+    const low = last[1];
+    const age = bridge.yearBuilt ? 2026 - bridge.yearBuilt : 0;
+    const scour = typeof bridge.scour113 === "number" ? bridge.scour113 : 99;
+    const adt = bridge.adt || 0;
+    const flag = dropped && low <= 5 && (flat >= 5 || scour <= 5 || age >= 80);
+    if (!flag) return { flag: false, text: "" };
+    const bits = ["the lowest rating dropped in an earlier year"];
+    if (flat >= 5) bits.push("it has sat at " + low + " for " + flat + " years");
+    if (scour <= 5) bits.push("scour item 113 is " + scour);
+    if (age >= 80) bits.push("it was built in " + bridge.yearBuilt);
+    if (adt >= 8000) bits.push("daily traffic is " + adt);
+    return { flag: true, text: "Likely to drop. " + bits.join(", ") + "." };
   }
 
   function needsEngineer(finding) {
@@ -592,7 +642,48 @@
     } else if (action === "hours") {
       label = "Set hours " + st.hours;
     } else if (action === "verify") {
-      label = "Verified extraction";
+      if (!st.verified && !cmd.verified) {
+        next.hist.pop();
+        return { ok: false, error: "Check that you reviewed the evidence.", state: next };
+      }
+      if (!reason) {
+        next.hist.pop();
+        return { ok: false, error: "A rationale is required.", state: next };
+      }
+      st.verified = true;
+      st.stage = "verified";
+      st.verifiedBy = who;
+      label = "Sent to Program manager";
+    } else if (action === "fund") {
+      if ((st.stage || "found") !== "verified") {
+        next.hist.pop();
+        return { ok: false, error: "The dispatcher verifies the quote before the program manager approves funding.", state: next };
+      }
+      if (!reason) {
+        next.hist.pop();
+        return { ok: false, error: "A rationale is required.", state: next };
+      }
+      st.stage = "approved";
+      st.decision = "approve";
+      st.funded = true;
+      st.approvedBy = who;
+      st.approvedAt = new Date().toISOString();
+      label = "Sent to Engineer";
+    } else if (action === "start") {
+      if (st.stage !== "scheduled") {
+        next.hist.pop();
+        return { ok: false, error: "Schedule the crew before marking the work in progress.", state: next };
+      }
+      st.stage = "progress";
+      label = "In progress";
+    } else if (action === "finish") {
+      if (st.stage !== "progress") {
+        next.hist.pop();
+        return { ok: false, error: "Mark the work in progress before marking it done.", state: next };
+      }
+      st.stage = "done";
+      st.doneOn = next.asOf;
+      label = "Done";
     } else if (action === "briefed") {
       st.briefed = !st.briefed;
       label = st.briefed ? "On the board" : "Off the board";
@@ -619,21 +710,18 @@
         label = "Work order requested " + st.woId;
       }
     } else if (action === "schedule") {
-      if (needsEngineer(raw)) {
+      if (st.stage !== "approved" && !st.requested) {
         next.hist.pop();
-        return { ok: false, error: "Critical, Severe, or Immediate findings go to an engineer. They do not wait for a crew slot.", state: next };
-      }
-      if (!st.requested) {
-        next.hist.pop();
-        return { ok: false, error: "Request the work order before scheduling it.", state: next };
+        return { ok: false, error: "The program manager approves funding before a crew date is set.", state: next };
       }
       if (!st.verified && !cmd.verified) {
         next.hist.pop();
         return { ok: false, error: "Check that you reviewed the evidence before scheduling.", state: next };
       }
       st.scheduled = true;
+      st.stage = "scheduled";
       st.decision = "approve";
-      st.locked = true;
+      st.locked = false;
       st.approvedBy = who;
       st.approvedAt = new Date().toISOString();
       st.slotDate = cmd.slotDate || st.slotDate || null;
@@ -725,7 +813,7 @@
     d0, days, addDays, monday, springSlot, splitElement, mapWorkTypes, typesFor,
     healthPart, impactPart, agePart, exposurePart, winterClass, relevantFlood, citedFloodDate,
     proposeSlot, costOf, buildCards, stack, dayBatch, commitments, potKey, allocation,
-    weatherSensitive, forecastDays, dayForecast, weatherLine,
+    weatherSensitive, forecastDays, dayForecast, weatherLine, priorityOf, likelyDrop, stageLabel,
     answer, initialState, noWorkOrderCount, cardState, hourDefault, applyCorrections
   };
 });

@@ -1,6 +1,6 @@
 # Program manager
 
-Budget is the first screen. It answers whether the maintenance pots can carry the work you schedule.
+Your page opens on the count of Critical or Urgent bridges that are still Found. Under that is the maintenance budget. Your queue is only the Verified stage. Approve and fund sends the row to the engineer.
 
 1. Set your name and choose Program manager. The audit line stores both.
 2. Read the four tiles. Budget left is District 1 plus District 6 maintenance, minus the midpoint of scheduled estimates. Burn is that share. No work order is the text-report count. Queue estimate is the low-to-high range for the rows in the queue.

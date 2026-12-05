@@ -8,7 +8,7 @@
 :root{
   --bg:#0a0e16;--card:#121826;--ink:#e8ecf4;--ink2:#c9d0dc;--mute:#9aa4b5;
   --line:rgba(255,255,255,.1);--gline:rgba(255,255,255,.06);
-  --acc:#7b95ff;--ok:#4fd1c5;--warn:#ff8a4c;--crit:#ff6b6b;--l3:#f6c177;
+  --acc:#7b95ff;--ok:#4fd1c5;--warn:#ff8a4c;--crit:#ff6b6b;--l3:#f6c177;--review:#c4b5fd;
   --pop:#161c2b;--onacc:#0a0e16;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
   --shadow:none;
@@ -16,7 +16,7 @@
 html[data-theme="day"]{
   --bg:#fdfaf3;--card:#fff;--ink:#1c2140;--ink2:#3a4166;--mute:#6d7390;
   --line:rgba(28,33,64,.12);--gline:rgba(28,33,64,.08);
-  --acc:#f5a20f;--ok:#0f766e;--warn:#c2410c;--crit:#b91c1c;--l3:#b45309;
+  --acc:#f5a20f;--ok:#0f766e;--warn:#c2410c;--crit:#b91c1c;--l3:#b45309;--review:#6d28d9;
   --pop:#fff;--onacc:#1c2140;
 }
 *{box-sizing:border-box}
@@ -90,9 +90,19 @@ tr.sel{background:rgba(123,149,255,.08)}
   .kpis{grid-template-columns:1fr 1fr}
   .stage{grid-template-columns:1fr}
 }
+.stepper{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.stepper li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--mute)}
+.stepper{padding:0;display:flex}
+.stepper b{color:var(--ink);font-weight:650;margin-right:4px}
+.pri-crit{color:var(--crit)}.pri-urgent{color:var(--warn)}.pri-routine{color:var(--acc)}.pri-monitor{color:var(--mute)}.pri-review{color:var(--review)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;z-index:60;box-shadow:none}
+tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,transform .18s ease}
+.chart{width:100%;height:auto;display:block;margin:8px 0}
+.hero{font-size:40px;font-weight:560;letter-spacing:-.03em;margin:0}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
   .btn:hover,.tile:hover,tr:hover{transform:none}
+  tr.leave{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -100,10 +110,14 @@ tr.sel{background:rgba(123,149,255,.08)}
 <div class="app">
 <header class="top">
   <div class="name">Bridge desk</div>
-  <nav class="seg" id="roles" aria-label="View">
-    <button type="button" data-role="pm">Budget</button>
-    <button type="button" data-role="dispatcher">Queue</button>
-    <button type="button" data-role="engineer">Crew</button>
+  <nav class="seg" id="roles" aria-label="Role">
+    <button type="button" data-role="pm">Program manager</button>
+    <button type="button" data-role="dispatcher">Dispatcher</button>
+    <button type="button" data-role="engineer">Engineer</button>
+  </nav>
+  <nav class="seg" id="sets" aria-label="Dataset">
+    <button type="button" data-set="sample">Sample</button>
+    <button type="button" data-set="nbi">Statewide</button>
   </nav>
   <label class="field">As of <input type="date" id="asof"></label>
   <span class="hq" tabindex="0">?<span class="tipb">The date used for the winter ban and the forecast. Demo day is 5 Dec 2026. Nothing is sent.</span></span>
@@ -124,7 +138,9 @@ tr.sel{background:rgba(123,149,255,.08)}
   <button type="button" class="btn" id="copy">Export</button>
   <span class="hq" tabindex="0">?<span class="tipb">Copies the audit log as CSV: time, as-of date, role, name, finding, action, and reason. Nothing is uploaded.</span></span>
 </header>
+<ol class="stepper" id="stepper" aria-label="Ticket stages"></ol>
 <section class="kpis" id="kpis"></section>
+<div id="toast" class="toast" hidden></div>
 <div class="stage">
   <main id="main"></main>
   <aside class="panel" id="detail"></aside>

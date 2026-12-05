@@ -815,6 +815,8 @@ def main():
             "winter": c["WINTER_RESTRICTION"],
             "bookedThrough": c["BOOKED_THROUGH"],
             "source": "SIMULATED",
+            "persona": {"D1-BRG1": "Keanu Reeves", "D1-BRG2": "Sandra Bullock", "D6-BRG1": "Idris Elba", "D6-BRG2": "Meryl Streep", "D6-BRG3": "Demo crew", "D1-CONTRACTOR": "Demo contractor", "D6-CONTRACTOR": "Demo contractor"}.get(c["CREW"], "Demo crew"),
+            "personaDemo": True,
             "bookable": True,
             "backlogHours": round(backlog[c["CREW"]], 1),
             "backlogOrders": backlog_n[c["CREW"]],
@@ -1199,6 +1201,23 @@ def main():
 
     ocr_rows = load_ocr_findings(base, by_key9, wo_by)
     findings.extend(ocr_rows)
+    public_path = ROOT / "stages" / "02-extract" / "output" / "public-findings.csv"
+    if public_path.exists():
+        with public_path.open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                row["page"] = int(float(row["page"])) if row.get("page") else None
+                row["needsReview"] = str(row.get("needsReview", "")).lower() in ("true", "1", "yes")
+                row["publicReport"] = True
+                row["simulated"] = False
+                row["ocr"] = False
+                row["matchedWoIds"] = []
+                row["mappedTypes"] = []
+                row["repeated"] = False
+                row["reconcile"] = "prior resolution unknown"
+                if not row.get("quote"):
+                    row["quote"] = row.get("desc") or ""
+                findings.append(row)
+        print("Public report findings", sum(1 for f in findings if f.get("publicReport")))
     for f in findings:
         if not f.get("quote"):
             f["quote"] = f.get("desc") or ""
@@ -1280,7 +1299,7 @@ def main():
 
     # Hard checks against the published analysis, so a parser drift fails the build.
     problems = []
-    core = [f for f in findings if not f.get("ocr")]
+    core = [f for f in findings if not f.get("ocr") and not f.get("publicReport")]
     core_gap = [f for f in core if not f.get("matchedWoIds")]
     if len(core) != 307:
         problems.append(f"expected 307 text findings, parsed {len(core)}")

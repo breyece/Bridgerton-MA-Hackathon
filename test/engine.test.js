@@ -68,16 +68,19 @@ assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: "", role
 st.who = "D1 engineer";
 assert.equal(E.answer(data, st, { id: scour.id, action: "defer", who: st.who, role: "dispatcher", reason: "" }).ok, false);
 assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: st.who, role: "dispatcher" }).ok, false);
-assert.equal(E.answer(data, st, { id: scour.id, action: "request", who: st.who, role: "Dispatcher", verified: true, hours: 24 }).ok, false);
-const requested = E.answer(data, st, { id: scour.id, action: "request", who: st.who, role: "Dispatcher", verified: true, hours: 24, reason: "The quote matches the report." });
-assert.equal(requested.ok, true);
-assert.equal(requested.state.log[requested.state.log.length - 1].role, "Dispatcher");
-assert.ok(/engineer review/.test(requested.state.log[requested.state.log.length - 1].action));
-const blocked = E.answer(data, requested.state, { id: scour.id, action: "schedule", who: st.who, role: "Dispatcher", reason: "Try a crew.", slotDate: "2027-03-01", dateChoice: "kept" });
-assert.equal(blocked.ok, false);
-assert.equal(E.answer(data, requested.state, { id: scour.id, action: "defer", who: st.who, role: "Dispatcher", reason: "Later." }).ok, false);
-const cards = E.buildCards(data, requested.state);
-assert.equal(cards[0].status, "Engineer review");
+assert.equal(E.answer(data, st, { id: scour.id, action: "verify", who: st.who, role: "Dispatcher", verified: true }).ok, false);
+const verified = E.answer(data, st, { id: scour.id, action: "verify", who: st.who, role: "Dispatcher", verified: true, reason: "The quote matches the report." });
+assert.equal(verified.ok, true);
+assert.equal(verified.state.st[scour.id].stage, "verified");
+assert.equal(verified.state.log[verified.state.log.length - 1].action, "Sent to Program manager");
+const funded = E.answer(data, verified.state, { id: scour.id, action: "fund", who: "Viola Davis", role: "Program manager", reason: "District maintenance covers the midpoint." });
+assert.equal(funded.ok, true);
+assert.equal(funded.state.st[scour.id].stage, "approved");
+const tooSoon = E.answer(data, st, { id: scour.id, action: "fund", who: "Viola Davis", role: "Program manager", reason: "Too soon." });
+assert.equal(tooSoon.ok, false);
+const cards = E.buildCards(data, funded.state);
+assert.equal(cards[0].stage, "approved");
+assert.equal(cards[0].rank.key, "crit");
 const jointFinding = {
   id: "J1", structure: "X", component: "DECK", element: "Joints",
   desc: "Joints Joint seal torn", severity: "Minor", urgency: "Schedule",
@@ -86,10 +89,12 @@ const jointFinding = {
 const dataJoint = Object.assign({}, data, { findings: [jointFinding] });
 const jointState = E.initialState(dataJoint);
 jointState.who = "D1 engineer";
-const jointReq = E.answer(dataJoint, jointState, { id: "J1", action: "request", who: jointState.who, role: "Dispatcher", verified: true, hours: 16, reason: "Joint quote checked." });
-assert.equal(jointReq.ok, true);
-const ok = E.answer(dataJoint, jointReq.state, { id: "J1", action: "schedule", who: jointState.who, role: "Dispatcher", verified: true, reason: "Calendar day is acceptable.", slotDate: "2027-04-01", dateChoice: "kept" });
+const jointVer = E.answer(dataJoint, jointState, { id: "J1", action: "verify", who: "Denzel Washington", role: "Dispatcher", verified: true, reason: "Joint quote checked." });
+const jointFund = E.answer(dataJoint, jointVer.state, { id: "J1", action: "fund", who: "Viola Davis", role: "Program manager", reason: "Fund the joint reseal." });
+assert.equal(jointFund.ok, true);
+const ok = E.answer(dataJoint, jointFund.state, { id: "J1", action: "schedule", who: "Keanu Reeves", role: "Engineer", verified: true, hours: 16, reason: "Calendar day is acceptable.", slotDate: "2027-04-01", dateChoice: "kept" });
 assert.equal(ok.ok, true);
+assert.equal(ok.state.st.J1.stage, "scheduled");
 assert.ok(/Kept calendar day/.test(ok.state.log[ok.state.log.length - 1].reason));
 const jointCards = E.buildCards(dataJoint, ok.state);
 assert.equal(jointCards[0].state, "Active");
@@ -108,6 +113,7 @@ if (fs.existsSync(triagePath)) {
   assert.equal(triage.kpis.findings, 307);
   let mismatches = 0;
   for (const f of triage.findings) {
+    if (f.publicReport || f.ocr) continue;
     const got = E.mapWorkTypes(f.component, f.desc);
     if (JSON.stringify(got) !== JSON.stringify(f.mappedTypes)) mismatches++;
   }

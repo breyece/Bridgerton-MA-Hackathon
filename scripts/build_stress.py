@@ -106,6 +106,37 @@ def plain(row, low):
     return "NBI 2025: " + ", ".join(parts) if parts else "NBI 2025: ratings not coded"
 
 
+def load_simulated_crews():
+    path = Path("/tmp/grokathon/data/bridges/SIMULATED_crews_calendar.csv")
+    personas = {
+        "D1-BRG1": "Keanu Reeves", "D1-BRG2": "Sandra Bullock",
+        "D6-BRG1": "Idris Elba", "D6-BRG2": "Meryl Streep",
+        "D6-BRG3": "Demo crew", "D1-CONTRACTOR": "Demo contractor", "D6-CONTRACTOR": "Demo contractor",
+    }
+    if not path.exists():
+        return []
+    crews = []
+    for c in csv.DictReader(path.open(newline="", encoding="utf-8", errors="replace")):
+        dist = "01" if str(c.get("DISTRICT", "")).startswith("District 1") else "06" if str(c.get("DISTRICT", "")).startswith("District 6") else ""
+        crews.append({
+            "id": c["CREW"],
+            "district": dist,
+            "districtLabel": c.get("DISTRICT"),
+            "size": int(float(c["CREW_SIZE"])) if c.get("CREW_SIZE") else None,
+            "hoursPerWeek": float(c["HOURS_PER_WEEK_AVAILABLE"]) if c.get("HOURS_PER_WEEK_AVAILABLE") else None,
+            "canDo": c.get("CAN_DO") or "",
+            "cannotDo": c.get("CANNOT_DO") or "",
+            "winter": c.get("WINTER_RESTRICTION") or "",
+            "bookedThrough": c.get("BOOKED_THROUGH") or None,
+            "source": "SIMULATED",
+            "persona": personas.get(c["CREW"], "Demo crew"),
+            "personaDemo": True,
+            "bookable": True,
+            "backlogHours": 0,
+        })
+    return crews
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows25 = list(csv.DictReader(NBI25.open(newline="", encoding="utf-8", errors="replace")))
@@ -306,7 +337,7 @@ def main():
         "rules": [],
         "hourMedians": {},
         "prices": {"jointSeal": {"price": None}, "guardrail": {"price": None}, "deckExcavation": {"price": None}, "hmaPatch": {"price": None}, "riprap": {"price": None}, "steel": {"price": None}},
-        "crews": [],
+        "crews": load_simulated_crews(),
         "budgets": json.loads((ROOT / "src" / "template.html").read_text() and "{}") if False else {
             "bridgeProgramAnnual": 1422200000,
             "districtMaintenance": {"01": {"amount": 366819}, "06": {"amount": 1914947}},
@@ -359,9 +390,11 @@ def main():
     html = template.replace("/*__DATA__*/", json.dumps(data, separators=(",", ":")))
     html = html.replace("/*__ENGINE__*/", (ROOT / "src" / "engine.js").read_text())
     html = html.replace("/*__APP__*/", (ROOT / "src" / "app.js").read_text())
+    js_path = ROOT / "app" / "statewide.js"
+    js_path.write_text("window.STATEWIDE=" + json.dumps(data, separators=(",", ":")) + ";\n")
     stress = ROOT / "app" / "stress.html"
-    stress.write_text(html)
-    print(json.dumps({"watch": len(findings), "rows": len(rows25), "html": stress.stat().st_size, "poor": poor, "scourCritical": scour_critical, "massdot": massdot.get("count") or massdot.get("error")}, indent=2))
+    stress.write_text("<!doctype html><meta charset=utf-8><title>Bridge desk</title><p>The statewide inventory is inside <a href=\"index.html\">index.html</a>. Choose Statewide.</p>\n")
+    print(json.dumps({"watch": len(findings), "rows": len(rows25), "js": js_path.stat().st_size, "poor": poor, "scourCritical": scour_critical, "crews": len(data["crews"])}, indent=2))
 
 
 if __name__ == "__main__":
