@@ -92,7 +92,11 @@ function healthChart(bridge) {
   const last = series[series.length - 1];
   svg += '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2"/>';
   svg += '<circle cx="' + x(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="3.5" fill="currentColor"/>';
-  svg += '<text x="' + Math.min(w - 70, x(last[0]) + 6).toFixed(1) + '" y="' + Math.max(14, Y(last[1]) - 6).toFixed(1) + '" font-size="11" fill="currentColor">' + last[1] + " " + bandName(last[1]) + "</text>";
+  svg += '<text x="' + Math.min(w - 90, x(last[0]) + 6).toFixed(1) + '" y="' + Math.max(14, Y(last[1]) - 6).toFixed(1) + '" font-size="11" fill="currentColor">Now ' + last[1] + " " + bandName(last[1]) + "</text>";
+  svg += '<text x="' + (left + 4) + '" y="' + (Y(2) + 4).toFixed(1) + '" font-size="10" fill="currentColor">Poor 0–4</text>';
+  svg += '<text x="' + (left + 4) + '" y="' + (Y(5.5) + 4).toFixed(1) + '" font-size="10" fill="currentColor">Fair 5–6</text>';
+  svg += '<text x="' + (left + 4) + '" y="' + (Y(8) + 4).toFixed(1) + '" font-size="10" fill="currentColor">Good 7–9</text>';
+  svg += '<text x="2" y="10" font-size="10" fill="currentColor">Rating</text>';
   svg += "</svg>";
   return svg;
 }
