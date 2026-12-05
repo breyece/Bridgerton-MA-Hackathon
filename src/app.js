@@ -49,6 +49,10 @@ function lastShort(c) {
   const dates = [b.lastClosed && b.lastClosed.date, b.lastOpen && b.lastOpen.date, c.finding.inspDate].filter(Boolean).sort();
   return dates.length ? fmtDay(dates[dates.length - 1]) : "—";
 }
+function prov(kind) { return '<span class="prov">' + kind + "</span>"; }
+function needsEngineer(f) {
+  return !!f && (f.severity === "Critical" || f.severity === "Severe" || f.urgency === "Immediate" || f.urgency === "ASAP");
+}
 function sparkline(series) {
   if (!series || !series.length) return "";
   const ys = series.map(p => p[0]);
@@ -87,7 +91,11 @@ const HELP = {
   hours: "Crew hours for this task. Typed hours are used when the work-order log has no median.",
   keep: "Schedules the calendar day from the crew’s booked-through date and the winter ban. Weather does not move it.",
   accept: "Schedules the drier day the forecast suggests. Your choice is written in the audit log.",
-  verify: "Check this after you have read the quote and the page. A request stays disabled until you do.",
+  verify: "Check this only after you have read the quote and the page. Request and schedule stay blocked until you do.",
+  rationale: "Why you are requesting, scheduling, deferring, or escalating. The line is locked after it is saved. A new decision adds another log row.",
+  engineer: "Critical, Severe, Immediate, and ASAP findings go to the engineer list. They are not given a crew date.",
+  reopen: "The saved decision stays in the log. This opens a new decision, which is another row, not an edit.",
+  prov: "PUBLIC is a published record. DERIVED is computed from public records. SIMULATED is a stand-in from the event files. ESTIMATE is a calculated range, not a bid.",
   kpiBudget: "District 1 plus District 6 maintenance, minus the midpoint of costs you have scheduled.",
   kpiBurn: "Share of that maintenance pot already scheduled in this browser.",
   kpiNowo: "Text findings with no matching work order. Click to show only those rows.",
@@ -108,13 +116,13 @@ function renderKpis() {
   const span = costSpan(rows);
   const nbi = DATA.meta && DATA.meta.mode === "nbi";
   const tiles = [
-    ["budget", money(left), "Budget left", HELP.kpiBudget],
-    ["burn", burn + "%", "Burn", HELP.kpiBurn],
-    ["nowo", nbi ? String(DATA.kpis.watch) : String(DATA.kpis.noWorkOrder), nbi ? "Poor, posted, or scour" : "No work order", nbi ? "These rows are FHWA NBI codes: Poor, posted or closed, scour item 113 at 3 or below, or a lowest rating of 4 or below. There is no public statewide work-order file, so this is not a findings-to-orders count." : HELP.kpiNowo],
-    ["cost", span ? money(span.low) + "–" + money(span.high) : "—", "Queue estimate", HELP.kpiCost]
+    ["budget", money(left), "Budget left", HELP.kpiBudget, "PUBLIC"],
+    ["burn", burn + "%", "Burn", HELP.kpiBurn, "ESTIMATE"],
+    ["nowo", nbi ? String(DATA.kpis.watch) : String(DATA.kpis.noWorkOrder), nbi ? "Poor, posted, or scour" : "No work order", nbi ? "These rows are FHWA NBI codes: Poor, posted or closed, scour item 113 at 3 or below, or a lowest rating of 4 or below. There is no public statewide work-order file, so this is not a findings-to-orders count." : HELP.kpiNowo, nbi ? "PUBLIC" : "SIMULATED"],
+    ["cost", span ? money(span.low) + "–" + money(span.high) : "—", "Queue estimate", HELP.kpiCost, "ESTIMATE"]
   ];
-  document.getElementById("kpis").innerHTML = tiles.map(([id, n, label, help]) =>
-    '<button type="button" class="tile' + (S.tableFilter === id ? " on" : "") + '" data-kpi="' + id + '"><b>' + esc(n) + "</b><span>" + esc(label) + " " + hq(help) + "</span></button>"
+  document.getElementById("kpis").innerHTML = tiles.map(([id, n, label, help, kind]) =>
+    '<button type="button" class="tile' + (S.tableFilter === id ? " on" : "") + '" data-kpi="' + id + '"><b>' + esc(n) + "</b><span>" + prov(kind) + esc(label) + " " + hq(help) + "</span></button>"
   ).join("");
 }
 
@@ -129,7 +137,7 @@ function renderBudget(cmt) {
   const second = nbi
     ? '<h2 style="margin-top:22px">Poor, posted, or scour</h2><p>' + k.watch + ' of ' + k.findings + ' NBI rows. This is not a work-order count. No public statewide work-order file was joined.</p><div class="bar"><i style="width:' + (k.findings ? Math.round(100 * k.watch / k.findings) : 0) + '%"></i></div>'
     : '<h2 style="margin-top:22px">Findings with no work order</h2><p>' + k.noWorkOrder + ' of ' + k.findings + ' text findings. This snapshot, not a yearly trend.</p><div class="bar"><i style="width:' + gap + '%"></i></div>';
-  return '<section class="panel"><h2>Budget burn</h2><p>' + money(cmt.total) + ' of ' + money(alloc) + ' scheduled (midpoint).</p><div class="bar"><i style="width:' + pct + '%"></i></div>'
+  return '<section class="panel"><h2>Budget burn</h2><p>' + prov("ESTIMATE") + money(cmt.total) + " scheduled of " + prov("PUBLIC") + money(alloc) + " maintenance. " + hq(HELP.prov) + '</p><div class="bar"><i style="width:' + pct + '%"></i></div>'
     + second
     + (k.rating && k.rating.source ? '<h2 style="margin-top:22px">Ratings stay flat</h2><p>' + k.rating.pctSame + '% of consecutive year-pairs are unchanged (' + k.rating.same + ' of ' + k.rating.pairs + ', 1997–2025). ' + hq(HELP.spark) + '</p>' : '')
     + (work == null ? "" : '<p class="muted">' + work + ' of the next 7 forecast days look workable. Forecast ' + esc(String(sample.forecast.asOf || "").slice(0, 16).replace("T", " ")) + ' UTC.</p>')
@@ -145,12 +153,13 @@ function renderTable(rows) {
 function renderCrew() {
   const bars = (DATA.crews || []).filter(c => c.bookable).map(c => {
     const weeks = c.hoursPerWeek ? Math.min(100, Math.round(100 * (c.backlogHours || 0) / (c.hoursPerWeek * 4))) : 0;
-    return "<div style=\"margin:10px 0\"><strong>" + esc(c.id) + "</strong> <span class=\"muted\">through " + esc(c.bookedThrough || "—") + "</span><div class=\"bar\"><i style=\"width:" + weeks + "%\"></i></div></div>";
+    return "<div style=\"margin:10px 0\">" + prov("SIMULATED") + "<strong>" + esc(c.id) + "</strong> <span class=\"muted\">through " + esc(c.bookedThrough || "—") + "</span><div class=\"bar\"><i style=\"width:" + weeks + "%\"></i></div></div>";
   }).join("");
   const scheduled = CARDS.filter(c => c.status === "Scheduled");
   const top = scheduled[0];
   const slot = top && top.slot && top.slot.ok ? fmtDay(top.st ? top.slot.date : top.slot.date) + " · " + top.slot.crew : "No slot yet";
-  return '<section class="panel"><h2>Next scheduled</h2><p style="font-size:28px;margin:8px 0">' + esc(slot) + '</p><h2 style="margin-top:18px">Crew capacity</h2>' + bars + "</section>";
+  const review = CARDS.filter(c => c.status === "Engineer review").slice(0, 12).map(c => "<p>" + prov(c.finding.simulated ? "SIMULATED" : "PUBLIC") + esc(c.finding.bdept) + " · " + esc(c.finding.severity || "") + " " + esc(c.finding.urgency || "") + "</p>").join("");
+  return '<section class="panel"><h2>Next scheduled</h2><p style="font-size:28px;margin:8px 0">' + esc(slot) + '</p><h2 style="margin-top:18px">Engineer review</h2>' + (review || '<p class="muted">No finding is waiting on an engineer.</p>') + ' ' + hq(HELP.engineer) + '<h2 style="margin-top:18px">Crew capacity</h2>' + bars + "</section>";
 }
 
 function renderDetail() {
@@ -165,20 +174,21 @@ function renderDetail() {
   const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the source PDF</a>' : esc(f.file || "");
   return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file || "") + "</p>"
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
-    + sparkline(c.bridge.trend) + "<p class=\"muted\">" + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
-    + "<blockquote><p>" + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
+    + sparkline(c.bridge.trend) + "<p class=\"muted\">" + prov("DERIVED") + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
+    + "<blockquote><p>" + prov(f.simulated ? "SIMULATED" : "PUBLIC") + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
     + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
-    + "<p>Estimate " + rangeText(c.cost) + "</p>"
-    + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + "> Words match the report " + hq(HELP.verify) + "</label>"
-    + '<label class="field">Hours <input data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" style="width:72px"> ' + hq(HELP.hours) + "</label>"
-    + '<div class="steps"><button type="button" class="btn p" data-a="request"' + (st.requested ? " disabled" : "") + ">Request work order</button> " + hq(HELP.approve)
-    + (st.woId ? "<p class=\"muted\">" + esc(st.woId) + " requested.</p>" : "")
-    + (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">" + (slot.ok ? ("Calendar " + fmtDay(slot.date) + " · " + slot.crew) : esc(slot.reason || "Needs hours")) + "</p>")
-    + '<button type="button" class="btn" data-a="schedule" data-choice="suggested"' + (!st.requested || !slot.suggestedDate ? " disabled" : "") + ">Schedule suggested day</button> " + hq(HELP.accept)
-    + '<button type="button" class="btn" data-a="schedule" data-choice="kept"' + (!st.requested || !slot.ok ? " disabled" : "") + ">Keep calendar day</button> " + hq(HELP.keep)
-    + '<input class="txt" data-reason placeholder="Reason" aria-label="Reason">'
-    + '<button type="button" class="btn" data-a="defer">Defer</button> ' + hq(HELP.defer)
-    + '<button type="button" class="btn" data-a="escalate">Escalate</button> ' + hq(HELP.escalate)
+    + "<p>" + prov("ESTIMATE") + "Estimate " + rangeText(c.cost) + " " + hq(HELP.prov) + "</p>"
+    + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + (st.locked ? " disabled" : "") + "> I reviewed the evidence " + hq(HELP.verify) + "</label>"
+    + '<label class="field">Hours ' + prov("ESTIMATE") + '<input data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" style="width:72px"' + (st.locked ? " disabled" : "") + "> " + hq(HELP.hours) + "</label>"
+    + '<div class="steps"><button type="button" class="btn p" data-a="request"' + (st.requested || st.locked ? " disabled" : "") + ">" + (needsEngineer(f) ? "Send to engineer review" : "Request work order") + "</button> " + hq(needsEngineer(f) ? HELP.engineer : HELP.approve)
+    + (st.woId ? "<p class=\"muted\">" + esc(st.woId) + (st.engineerReview ? " is with the engineer." : " requested.") + "</p>" : "")
+    + (needsEngineer(f) ? "<p class=\"muted\">This finding goes to an engineer. It does not wait for a crew slot. " + hq(HELP.engineer) + "</p>" : (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">" + (slot.ok ? ("Calendar " + fmtDay(slot.date) + " · " + slot.crew) : esc(slot.reason || "Needs hours")) + "</p>"))
+    + (needsEngineer(f) ? "" : '<button type="button" class="btn" data-a="schedule" data-choice="suggested"' + (st.locked || !st.requested || !slot.suggestedDate ? " disabled" : "") + ">Schedule suggested day</button> " + hq(HELP.accept)
+    + '<button type="button" class="btn" data-a="schedule" data-choice="kept"' + (st.locked || !st.requested || !slot.ok ? " disabled" : "") + ">Keep calendar day</button> " + hq(HELP.keep))
+    + '<input class="txt" data-reason placeholder="Rationale" aria-label="Rationale"' + (st.locked ? " disabled" : "") + "> " + hq(HELP.rationale)
+    + '<button type="button" class="btn" data-a="defer"' + (st.locked ? " disabled" : "") + ">Defer</button> " + hq(HELP.defer)
+    + '<button type="button" class="btn" data-a="escalate"' + (st.locked ? " disabled" : "") + ">Escalate</button> " + hq(HELP.escalate)
+    + (st.locked ? '<button type="button" class="btn" data-a="reopen">New decision</button> ' + hq(HELP.reopen) : "")
     + "</div>";
 }
 

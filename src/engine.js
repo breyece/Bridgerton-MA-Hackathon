@@ -444,6 +444,7 @@
         finding: p.f,
         bridge: p.bridge,
         status: p.st.decision === "approve" ? "Scheduled"
+          : p.st.engineerReview ? "Engineer review"
           : p.st.requested ? "Requested"
           : p.st.decision === "defer" ? "Deferred"
           : p.st.decision === "escalate" ? "Escalated"
@@ -520,16 +521,27 @@
     return null;
   }
 
+  function needsEngineer(finding) {
+    const severity = finding && finding.severity;
+    const urgency = finding && finding.urgency;
+    return severity === "Critical" || severity === "Severe" || urgency === "Immediate" || urgency === "ASAP";
+  }
+
   function answer(data, state, cmd) {
     const next = clone(state);
     next.hist = next.hist || [];
     next.hist.push(JSON.stringify({ st: state.st, log: state.log, woSeq: state.woSeq, batchIds: state.batchIds, batchKey: state.batchKey }));
     if (next.hist.length > 30) next.hist.shift();
     const who = (cmd.who != null ? cmd.who : state.who || "").trim();
+    const roleName = (cmd.personRole || cmd.role || state.personRole || "").trim();
     const action = cmd.action;
     if (!who) {
       next.hist.pop();
       return { ok: false, error: "Enter who is signing before you record an action.", state: next };
+    }
+    if (roleName !== "Program manager" && roleName !== "Dispatcher" && roleName !== "Engineer") {
+      next.hist.pop();
+      return { ok: false, error: "Choose Program manager, Dispatcher, or Engineer.", state: next };
     }
     const raw = data.findings.find(f => f.id === cmd.id);
     if (!raw) {
@@ -538,9 +550,13 @@
     }
     const st = Object.assign({}, next.st[cmd.id]);
     let reason = (cmd.reason || "").trim();
-    if ((action === "defer" || action === "escalate" || action === "reject") && !reason) {
+    if (st.locked && action !== "reopen") {
       next.hist.pop();
-      return { ok: false, error: "A reason is required.", state: next };
+      return { ok: false, error: "This decision is locked. Record a new decision to add another log row.", state: next };
+    }
+    if ((action === "defer" || action === "escalate" || action === "reject" || action === "request" || action === "schedule" || action === "approve") && !reason) {
+      next.hist.pop();
+      return { ok: false, error: "A rationale is required.", state: next };
     }
     if (action === "approve" && !st.verified && !cmd.verified) {
       next.hist.pop();
@@ -552,6 +568,11 @@
     if (cmd.chargeGrant != null) st.chargeGrant = !!cmd.chargeGrant;
     let label = action;
     if (action === "approve") {
+      if (needsEngineer(raw)) {
+        next.hist.pop();
+        return { ok: false, error: "Critical, Severe, or Immediate findings go to an engineer. They do not wait for a crew slot.", state: next };
+      }
+      st.locked = true;
       st.decision = "approve";
       st.verified = true;
       st.approvedBy = who;
@@ -563,11 +584,11 @@
       }
       label = "Approve " + st.woId;
     } else if (action === "defer") {
-      st.decision = "defer"; st.reason = reason; label = "Defer";
+      st.decision = "defer"; st.reason = reason; st.locked = true; label = "Defer";
     } else if (action === "escalate") {
-      st.decision = "escalate"; st.reason = reason; label = "Escalate";
+      st.decision = "escalate"; st.reason = reason; st.locked = true; label = "Escalate";
     } else if (action === "reject") {
-      st.decision = "reject"; st.reason = reason; label = "Not a finding";
+      st.decision = "reject"; st.reason = reason; st.locked = true; label = "Not a finding";
     } else if (action === "hours") {
       label = "Set hours " + st.hours;
     } else if (action === "verify") {
@@ -575,10 +596,13 @@
     } else if (action === "briefed") {
       st.briefed = !st.briefed;
       label = st.briefed ? "On the board" : "Off the board";
+    } else if (action === "reopen") {
+      st.locked = false;
+      label = "New decision";
     } else if (action === "request") {
       if (!st.verified && !cmd.verified) {
         next.hist.pop();
-        return { ok: false, error: "Verify the extracted finding before requesting a work order.", state: next };
+        return { ok: false, error: "Check that you reviewed the evidence before requesting a work order.", state: next };
       }
       st.verified = true;
       st.requested = true;
@@ -587,20 +611,35 @@
       if (!(state.st[cmd.id] && state.st[cmd.id].woId)) next.woSeq = n + 1;
       st.requestedBy = who;
       st.requestedAt = new Date().toISOString();
-      label = "Work order requested " + st.woId;
+      if (needsEngineer(raw)) {
+        st.engineerReview = true;
+        st.locked = true;
+        label = "Sent to engineer review " + st.woId;
+      } else {
+        label = "Work order requested " + st.woId;
+      }
     } else if (action === "schedule") {
+      if (needsEngineer(raw)) {
+        next.hist.pop();
+        return { ok: false, error: "Critical, Severe, or Immediate findings go to an engineer. They do not wait for a crew slot.", state: next };
+      }
       if (!st.requested) {
         next.hist.pop();
         return { ok: false, error: "Request the work order before scheduling it.", state: next };
       }
+      if (!st.verified && !cmd.verified) {
+        next.hist.pop();
+        return { ok: false, error: "Check that you reviewed the evidence before scheduling.", state: next };
+      }
       st.scheduled = true;
       st.decision = "approve";
+      st.locked = true;
       st.approvedBy = who;
       st.approvedAt = new Date().toISOString();
       st.slotDate = cmd.slotDate || st.slotDate || null;
       st.dateChoice = cmd.dateChoice || "kept";
       label = "Scheduled " + st.woId + " for " + (st.slotDate || "unspecified");
-      reason = (st.dateChoice === "suggested" ? "Accepted suggested day" : "Kept calendar day");
+      reason = reason + (st.dateChoice === "suggested" ? " Accepted suggested day." : " Kept calendar day.");
     } else if (action !== "correct") {
       next.hist.pop();
       return { ok: false, error: "Unknown action.", state: next };
@@ -617,7 +656,7 @@
     next.log.push({
       at: new Date().toISOString(),
       asOf: next.asOf,
-      role: cmd.role || next.role || "",
+      role: roleName,
       who,
       findingId: cmd.id,
       structure: raw.structure,

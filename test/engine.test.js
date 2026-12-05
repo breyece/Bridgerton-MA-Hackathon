@@ -68,17 +68,32 @@ assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: "", role
 st.who = "D1 engineer";
 assert.equal(E.answer(data, st, { id: scour.id, action: "defer", who: st.who, role: "dispatcher", reason: "" }).ok, false);
 assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: st.who, role: "dispatcher" }).ok, false);
-const requested = E.answer(data, st, { id: scour.id, action: "request", who: st.who, role: "Dispatcher", verified: true, hours: 24 });
+assert.equal(E.answer(data, st, { id: scour.id, action: "request", who: st.who, role: "Dispatcher", verified: true, hours: 24 }).ok, false);
+const requested = E.answer(data, st, { id: scour.id, action: "request", who: st.who, role: "Dispatcher", verified: true, hours: 24, reason: "The quote matches the report." });
 assert.equal(requested.ok, true);
 assert.equal(requested.state.log[requested.state.log.length - 1].role, "Dispatcher");
-assert.ok(/requested/.test(requested.state.log[requested.state.log.length - 1].action));
-const ok = E.answer(data, requested.state, { id: scour.id, action: "schedule", who: st.who, role: "Dispatcher", slotDate: "2027-03-01", dateChoice: "kept" });
+assert.ok(/engineer review/.test(requested.state.log[requested.state.log.length - 1].action));
+const blocked = E.answer(data, requested.state, { id: scour.id, action: "schedule", who: st.who, role: "Dispatcher", reason: "Try a crew.", slotDate: "2027-03-01", dateChoice: "kept" });
+assert.equal(blocked.ok, false);
+assert.equal(E.answer(data, requested.state, { id: scour.id, action: "defer", who: st.who, role: "Dispatcher", reason: "Later." }).ok, false);
+const cards = E.buildCards(data, requested.state);
+assert.equal(cards[0].status, "Engineer review");
+const jointFinding = {
+  id: "J1", structure: "X", component: "DECK", element: "Joints",
+  desc: "Joints Joint seal torn", severity: "Minor", urgency: "Schedule",
+  mappedTypes: [E.JOINT], matchedWoIds: []
+};
+const dataJoint = Object.assign({}, data, { findings: [jointFinding] });
+const jointState = E.initialState(dataJoint);
+jointState.who = "D1 engineer";
+const jointReq = E.answer(dataJoint, jointState, { id: "J1", action: "request", who: jointState.who, role: "Dispatcher", verified: true, hours: 16, reason: "Joint quote checked." });
+assert.equal(jointReq.ok, true);
+const ok = E.answer(dataJoint, jointReq.state, { id: "J1", action: "schedule", who: jointState.who, role: "Dispatcher", verified: true, reason: "Calendar day is acceptable.", slotDate: "2027-04-01", dateChoice: "kept" });
 assert.equal(ok.ok, true);
 assert.ok(/Kept calendar day/.test(ok.state.log[ok.state.log.length - 1].reason));
-const cards = E.buildCards(data, ok.state);
-assert.equal(cards[0].state, "Active");
-assert.equal(cards.filter(c => c.state === "Active").length, 1);
-const commit = E.commitments(cards, ok.state);
+const jointCards = E.buildCards(dataJoint, ok.state);
+assert.equal(jointCards[0].state, "Active");
+const commit = E.commitments(jointCards, ok.state);
 assert.ok(commit.total > 0);
 
 const triagePath = path.join(__dirname, "..", "stages", "06-triage", "output", "triage.json");

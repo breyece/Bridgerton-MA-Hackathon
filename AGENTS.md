@@ -54,6 +54,8 @@ Do not pass `--refresh-verify` unless you mean to throw away edits in `stages/03
 - Rating history: `data/DERIVED_rating_history.csv`, joined on `CURRENT_STRUCTURE_NUMBER_008`. The sparkline is the lowest of deck, superstructure, substructure, and culvert. It is not a copy of another dashboard.
 - Each finding shows its page and the extracted quote, plus a link to the source PDF. The desk does not run a file server.
 - Reconciliation labels compare a finding with the prior text report on the same bridge: repeated, changed, newly documented, or prior resolution unknown. They do not close a finding.
+- A request needs a name, a role, a rationale, and the evidence box. The log row locks. **New decision** appends another row. Critical, Severe, Immediate, and ASAP findings go to engineer review and are not given a crew slot.
+- Badges: PUBLIC, DERIVED, SIMULATED, ESTIMATE. Do not drop them from a number you add.
 
 ## Rules
 
