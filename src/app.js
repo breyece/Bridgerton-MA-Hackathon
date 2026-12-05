@@ -100,11 +100,15 @@ function renderBudget(cmt) {
   const alloc = (S.budgets.district01 || 0) + (S.budgets.district06 || 0);
   const pct = alloc ? Math.min(100, Math.round(100 * cmt.total / alloc)) : 0;
   const k = DATA.kpis;
-  const gap = k.findings ? Math.round(100 * k.noWorkOrder / k.findings) : 0;
+  const nbi = DATA.meta && DATA.meta.mode === "nbi";
+  const gap = !nbi && k.findings ? Math.round(100 * k.noWorkOrder / k.findings) : 0;
   const sample = Object.values(DATA.bridges).find(b => b.forecast);
   const work = sample && sample.forecast ? sample.forecast.workable7 : null;
+  const second = nbi
+    ? '<h2 style="margin-top:22px">Poor, posted, or scour</h2><p>' + k.watch + ' of ' + k.findings + ' NBI rows. This is not a work-order count. No public statewide work-order file was joined.</p><div class="bar"><i style="width:' + (k.findings ? Math.round(100 * k.watch / k.findings) : 0) + '%"></i></div>'
+    : '<h2 style="margin-top:22px">Findings with no work order</h2><p>' + k.noWorkOrder + ' of ' + k.findings + ' text findings. This snapshot, not a yearly trend.</p><div class="bar"><i style="width:' + gap + '%"></i></div>';
   return '<section class="panel"><h2>Budget burn</h2><p>' + money(cmt.total) + ' of ' + money(alloc) + ' scheduled (midpoint).</p><div class="bar"><i style="width:' + pct + '%"></i></div>'
-    + '<h2 style="margin-top:22px">Findings with no work order</h2><p>' + k.noWorkOrder + ' of ' + k.findings + ' text findings. This snapshot, not a yearly trend.</p><div class="bar"><i style="width:' + gap + '%"></i></div>'
+    + second
     + (work == null ? "" : '<p class="muted">' + work + ' of the next 7 forecast days look workable. Forecast ' + esc(String(sample.forecast.asOf || "").slice(0, 16).replace("T", " ")) + ' UTC.</p>')
     + '</section>';
 }
@@ -137,6 +141,7 @@ function renderDetail() {
   return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file) + " p." + esc(f.page) + "</p>"
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
     + "<p>" + esc(f.desc) + "</p>"
+    + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
     + "<p>Estimate " + rangeText(c.cost) + "</p>"
     + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + "> Words match the report " + hq(HELP.verify) + "</label>"
     + '<label class="field">Hours <input data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" style="width:72px"> ' + hq(HELP.hours) + "</label>"
