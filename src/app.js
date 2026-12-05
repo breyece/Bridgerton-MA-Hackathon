@@ -343,7 +343,7 @@ function render() {
   const detail = document.getElementById("detail");
   const pageTitle = S.role === "pm" ? "Program manager" : S.role === "engineer" ? "Engineer" : "Dispatcher";
   if (S.role === "pm") {
-    main.innerHTML = '<section class="panel"><p class="muted">' + pageTitle + " · " + esc(S.who || "") + '</p><p class="muted">At-risk bridges with no action ' + hq(HELP.atRisk) + '</p><p class="hero">' + atRiskCount() + '</p><p class="muted">Critical or Urgent, still Found. The dispatcher has not verified them.</p></section>' + renderBudget(cmt) + '<section class="panel">' + renderDone() + "</section>" + renderTable(queue());
+    main.innerHTML = '<section class="panel"><p class="muted">' + pageTitle + " · " + esc(S.who || "") + '</p><p class="muted">At-risk bridges with no action ' + hq(HELP.atRisk) + '</p><p class="hero">' + atRiskCount() + '</p><p class="muted">Critical or Urgent, still Found. The dispatcher has not verified them.</p></section>' + '<h2 style="margin:16px 0 8px">Budget</h2>' + renderBudget(cmt) + '<section class="panel">' + renderDone() + "</section>" + renderTable(queue());
     detail.innerHTML = renderDetail();
   }
   else if (S.role === "engineer") { main.innerHTML = '<section class="panel"><p class="muted">' + pageTitle + " · " + esc(S.who || "") + "</p>" + renderDone() + "</section>" + renderCrew() + renderTable(queue()); detail.innerHTML = renderDetail(); }
