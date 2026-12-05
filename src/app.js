@@ -199,8 +199,8 @@ function renderBudget(cmt) {
 }
 
 function renderTable(rows) {
-  const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Urgency</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
-  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td class=\"pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
+  const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Priority</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
+  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td><span class=\"pill pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</span></td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
   return '<section class="panel"><div class="tools"><input id="q" placeholder="Search bridge, town, finding" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div><table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " rows. Estimates. " + (rows.length > 400 ? "Showing 400." : "") + "</p></section>";
 }
 

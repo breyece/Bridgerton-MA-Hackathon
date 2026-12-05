@@ -95,6 +95,12 @@ tr.sel{background:rgba(123,149,255,.08)}
 .stepper{padding:0;display:flex}
 .stepper b{color:var(--ink);font-weight:650;margin-right:4px}
 .pri-crit{color:var(--crit)}.pri-urgent{color:var(--warn)}.pri-routine{color:var(--acc)}.pri-monitor{color:var(--mute)}.pri-review{color:var(--review)}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:650}
+.pill.pri-crit{background:rgba(255,107,107,.2)}
+.pill.pri-urgent{background:rgba(255,138,76,.2)}
+.pill.pri-routine{background:rgba(123,149,255,.2)}
+.pill.pri-monitor{background:rgba(154,164,181,.16)}
+.pill.pri-review{background:rgba(196,181,253,.28)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;z-index:60;box-shadow:none}
 tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,transform .18s ease}
 .chart{width:100%;height:auto;display:block;margin:8px 0}
@@ -1234,8 +1240,8 @@ function renderBudget(cmt) {
 }
 
 function renderTable(rows) {
-  const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Urgency</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
-  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td class=\"pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
+  const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Priority</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
+  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td><span class=\"pill pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</span></td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
   return '<section class="panel"><div class="tools"><input id="q" placeholder="Search bridge, town, finding" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div><table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " rows. Estimates. " + (rows.length > 400 ? "Showing 400." : "") + "</p></section>";
 }
 
