@@ -1,0 +1,207 @@
+{
+  "structure_number": "A130250FJMUNNBI",
+  "provenance": "PUBLIC",
+  "changes": [
+    {
+      "finding_id": "F001",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F002",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F003",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F004",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F005",
+      "change": "reported-repair-needs-confirmation",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F006",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F007",
+      "change": "reported-repair-needs-confirmation",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F008",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F009",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F010",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F011",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F012",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F013",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F014",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F015",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F016",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F017",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F018",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F019",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F020",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F021",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F022",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F023",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F024",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F025",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F026",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F027",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F028",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F029",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    }
+  ],
+  "not_mentioned": [],
+  "warnings": [
+    "No previous report was available; findings cannot be called new defects.",
+    "Public narrative extraction is a set of verbatim candidates, not an exhaustive engineering assessment. Severity, urgency and quantities require engineer interpretation.",
+    "Inventory owner code is 03, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew."
+  ],
+  "inventory": {
+    "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+    "TOWN": "Ashfield",
+    "FACILITY_CARRIED_007": "HWY   BURTON HLL R",
+    "HIGHWAY_DISTRICT_002": "01",
+    "BRIDGE_CONDITION": "F",
+    "LOWEST_RATING": "6",
+    "ADT_029": "120",
+    "DETOUR_KILOS_019": "2",
+    "OWNER_022": "03",
+    "MAINTENANCE_021": "03",
+    "DECK_COND_058": "7",
+    "SUPERSTRUCTURE_COND_059": "6",
+    "SUBSTRUCTURE_COND_060": "7"
+  },
+  "history": [
+    {
+      "NBI_YEAR": "2023",
+      "CURRENT_STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+      "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "7",
+      "SUPERSTRUCTURE_COND_059": "6",
+      "SUBSTRUCTURE_COND_060": "7",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2024",
+      "CURRENT_STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+      "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "7",
+      "SUPERSTRUCTURE_COND_059": "6",
+      "SUBSTRUCTURE_COND_060": "7",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2025",
+      "CURRENT_STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+      "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "7",
+      "SUPERSTRUCTURE_COND_059": "6",
+      "SUBSTRUCTURE_COND_060": "7",
+      "CULVERT_COND_062": "N"
+    }
+  ],
+  "open_work_orders": [],
+  "closed_work_order_count": 3,
+  "work_order_note": "SIMULATED. No defect-to-work-order identifier exists. Same-bridge orders are context only; closed orders do not prove a finding was repaired."
+}

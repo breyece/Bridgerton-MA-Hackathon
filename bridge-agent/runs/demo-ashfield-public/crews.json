@@ -1,0 +1,35 @@
+[
+  {
+    "CREW": "D1-BRG1",
+    "DISTRICT": "District 1 (Western MA)",
+    "CREW_SIZE": "3",
+    "HOURS_PER_WEEK_AVAILABLE": "80",
+    "CAN_DO": "Joints, deck patching, drains, railing, bearings cleaning, signs",
+    "CANNOT_DO": "Structural steel repair, bearing replacement, scour countermeasures (contract required)",
+    "WINTER_RESTRICTION": "No deck concrete or joint work Dec 1 - Mar 31",
+    "BOOKED_THROUGH": "2026-12-20",
+    "SOURCE": "SIMULATED"
+  },
+  {
+    "CREW": "D1-BRG2",
+    "DISTRICT": "District 1 (Western MA)",
+    "CREW_SIZE": "3",
+    "HOURS_PER_WEEK_AVAILABLE": "60",
+    "CAN_DO": "Joints, deck patching, drains, railing, bearings cleaning, signs",
+    "CANNOT_DO": "Structural steel repair, bearing replacement, scour countermeasures (contract required)",
+    "WINTER_RESTRICTION": "No deck concrete or joint work Dec 1 - Mar 31",
+    "BOOKED_THROUGH": "2026-12-20",
+    "SOURCE": "SIMULATED"
+  },
+  {
+    "CREW": "D1-CONTRACTOR",
+    "DISTRICT": "District 1 (Western MA)",
+    "CREW_SIZE": "6",
+    "HOURS_PER_WEEK_AVAILABLE": "120",
+    "CAN_DO": "On-call contract: structural repairs, emergency shoring, scour countermeasures",
+    "CANNOT_DO": "",
+    "WINTER_RESTRICTION": "Concrete placement only with cold-weather protection",
+    "BOOKED_THROUGH": "2027-02-28",
+    "SOURCE": "SIMULATED"
+  }
+]

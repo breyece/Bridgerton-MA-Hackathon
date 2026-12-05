@@ -1,0 +1,118 @@
+{
+  "structure_number": "B161294VMMBTNBI",
+  "provenance": "SIMULATED",
+  "changes": [
+    {
+      "finding_id": "F001",
+      "change": "repeated",
+      "prior_finding_id": "F001"
+    },
+    {
+      "finding_id": "F002",
+      "change": "newly-documented",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F003",
+      "change": "newly-documented",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F004",
+      "change": "newly-documented",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F005",
+      "change": "repeated",
+      "prior_finding_id": "F002"
+    }
+  ],
+  "not_mentioned": [],
+  "warnings": [
+    "Report is 2422 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
+    "Inspection findings are SIMULATED, not real conditions of this bridge.",
+    "Inventory owner code is 21, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew."
+  ],
+  "inventory": {
+    "STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+    "TOWN": "Boston",
+    "FACILITY_CARRIED_007": "HWY   DORCHSTR AVE",
+    "HIGHWAY_DISTRICT_002": "06",
+    "BRIDGE_CONDITION": "P",
+    "LOWEST_RATING": "3",
+    "ADT_029": "11800",
+    "DETOUR_KILOS_019": "2",
+    "OWNER_022": "21",
+    "MAINTENANCE_021": "21",
+    "DECK_COND_058": "6",
+    "SUPERSTRUCTURE_COND_059": "3",
+    "SUBSTRUCTURE_COND_060": "6"
+  },
+  "history": [
+    {
+      "NBI_YEAR": "2023",
+      "CURRENT_STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "6",
+      "SUPERSTRUCTURE_COND_059": "3",
+      "SUBSTRUCTURE_COND_060": "6",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2024",
+      "CURRENT_STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "6",
+      "SUPERSTRUCTURE_COND_059": "3",
+      "SUBSTRUCTURE_COND_060": "6",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2025",
+      "CURRENT_STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "6",
+      "SUPERSTRUCTURE_COND_059": "3",
+      "SUBSTRUCTURE_COND_060": "6",
+      "CULVERT_COND_062": "N"
+    }
+  ],
+  "open_work_orders": [
+    {
+      "WORK_ORDER_ID": "WO-B-000390",
+      "STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "BDEPT": "B-16-129",
+      "TOWN": "Boston",
+      "DATE_OPENED": "2025-07-22",
+      "WORK_TYPE": "Remove graffiti",
+      "CATEGORY": "Routine",
+      "CREW": "D6-BRG1",
+      "EST_HOURS": "3",
+      "STATUS": "Open",
+      "DATE_CLOSED": "",
+      "ACTUAL_HOURS": "",
+      "SOURCE": "SIMULATED"
+    },
+    {
+      "WORK_ORDER_ID": "WO-B-000395",
+      "STRUCTURE_NUMBER_008": "B161294VMMBTNBI",
+      "BDEPT": "B-16-129",
+      "TOWN": "Boston",
+      "DATE_OPENED": "2025-10-24",
+      "WORK_TYPE": "Repair guardrail / bridge railing after collision",
+      "CATEGORY": "Repair",
+      "CREW": "D6-CONTRACTOR",
+      "EST_HOURS": "12",
+      "STATUS": "Scheduled",
+      "DATE_CLOSED": "",
+      "ACTUAL_HOURS": "",
+      "SOURCE": "SIMULATED"
+    }
+  ],
+  "closed_work_order_count": 22,
+  "work_order_note": "SIMULATED. No defect-to-work-order identifier exists. Same-bridge orders are context only; closed orders do not prove a finding was repaired."
+}

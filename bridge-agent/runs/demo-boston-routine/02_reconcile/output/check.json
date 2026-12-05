@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "input.json": "62302b944e8d12f1112e8a97407c57bcebedb135f2999e9063164632df9d4238",
+    "../../_shared/rules.json": "c4e682c525bc716979c27cc365b8247c1e154f25165bb18c8e40d8970ae484f2",
+    "../../_tools/bridge.py": "7bbfd5d00c0f27dcbcf6aabbc3e4629b638ffe50bcd1a7661a94cabd42d0507d",
+    "../../_tools/extraction.py": "2e409d412c4777d32dd129f47ca4f2ffdbd559923b22057e349a0784f889dd5d",
+    "02_reconcile/CONTEXT.md": "f59baa85082333ceae416736b6af307bb437fa366cbc1d5518f1869affe86aca",
+    "../../_shared/rules.md": "158cbeb668f45dc1fe50be5e2f67ac65602285e5880e0fd77bea32100bcd74ec",
+    "../../_shared/schema.md": "a0d0945b2035bb83d2054973e0f06f221b064a3a4aef73ef55179bdb059ee247",
+    "inventory.json": "739eb5617f2b2f2cce6aa2317145456ec5bbf78f6b5b21be5e772f3c59bcf565",
+    "history.json": "b752c287805d475895361a5a6279c57b5a31920ea1df64fe2194dab5ac12a985",
+    "work-orders.json": "455109642567fc599f3035703991654f2717f2326b22101af9b3f86a3bf911a3",
+    "crews.json": "ecfd5f8c863a7832a2fcc0a40db8b04db9645e53094700d2dfc627450d16b8ed",
+    "01_extract/output/findings.json": "1c830fa59e75cc2856cdc5f22b2ba1c9be482118b26e7651a55f660c463e10f0",
+    "01_extract/output/check.json": "4c47c2e83ba0c3c3e04f477b1b6655e8a094cf1edf0cc96a79a4bf42beb86768",
+    "01_extract/output/check.md": "6ff9392177fd4de74b7bcccab6670cdba86e9802c9f2bc5aeb16669df297353c"
+  },
+  "artifact_sha256": "9ac9971531c512b17720c66602bc90a627085f5c82f47548d9b9d53f835f16e7",
+  "view_sha256": "38f838bc6f35b92511c41e9a951caee38fe41e99ffcc3a125eca98cd3b63e453",
+  "checked_at": "2026-12-05T15:07:31.438025+00:00"
+}

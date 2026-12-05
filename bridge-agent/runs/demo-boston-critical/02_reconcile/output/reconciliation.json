@@ -1,0 +1,87 @@
+{
+  "structure_number": "B160614RMDOTNBI",
+  "provenance": "SIMULATED",
+  "changes": [
+    {
+      "finding_id": "F001",
+      "change": "repeated",
+      "prior_finding_id": "F001"
+    },
+    {
+      "finding_id": "F002",
+      "change": "repeated",
+      "prior_finding_id": "F002"
+    },
+    {
+      "finding_id": "F003",
+      "change": "repeated",
+      "prior_finding_id": "F003"
+    },
+    {
+      "finding_id": "F004",
+      "change": "newly-documented",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F005",
+      "change": "newly-documented",
+      "prior_finding_id": null
+    }
+  ],
+  "not_mentioned": [],
+  "warnings": [
+    "Report contains a severe/critical local finding while the 2025 inventory is Fair/Good. Compare the source dates and component evidence; these rating scales are different and this does not establish a contradiction.",
+    "Report is 990 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
+    "Inspection findings are SIMULATED, not real conditions of this bridge."
+  ],
+  "inventory": {
+    "STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+    "TOWN": "Boston",
+    "FACILITY_CARRIED_007": "I  90 WB",
+    "HIGHWAY_DISTRICT_002": "06",
+    "BRIDGE_CONDITION": "F",
+    "LOWEST_RATING": "5",
+    "ADT_029": "66035",
+    "DETOUR_KILOS_019": "5",
+    "OWNER_022": "01",
+    "MAINTENANCE_021": "01",
+    "DECK_COND_058": "6",
+    "SUPERSTRUCTURE_COND_059": "5",
+    "SUBSTRUCTURE_COND_060": "6"
+  },
+  "history": [
+    {
+      "NBI_YEAR": "2023",
+      "CURRENT_STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+      "STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "6",
+      "SUPERSTRUCTURE_COND_059": "5",
+      "SUBSTRUCTURE_COND_060": "6",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2024",
+      "CURRENT_STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+      "STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "6",
+      "SUPERSTRUCTURE_COND_059": "5",
+      "SUBSTRUCTURE_COND_060": "6",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2025",
+      "CURRENT_STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+      "STRUCTURE_NUMBER_008": "B160614RMDOTNBI",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "6",
+      "SUPERSTRUCTURE_COND_059": "5",
+      "SUBSTRUCTURE_COND_060": "6",
+      "CULVERT_COND_062": "N"
+    }
+  ],
+  "open_work_orders": [],
+  "closed_work_order_count": 20,
+  "work_order_note": "SIMULATED. No defect-to-work-order identifier exists. Same-bridge orders are context only; closed orders do not prove a finding was repaired."
+}

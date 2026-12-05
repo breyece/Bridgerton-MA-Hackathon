@@ -1,0 +1,135 @@
+{
+  "status": "awaiting-engineer-review",
+  "structure_number": "A130140FNMUNNBI",
+  "provenance": "SIMULATED",
+  "as_of": "2026-12-05",
+  "actions": [
+    {
+      "finding_id": "F002",
+      "severity": "Moderate",
+      "urgency": "Prioritize",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Bearings frozen and tipped; masonry plate corroded",
+        "bbox": [
+          169.0,
+          408.615,
+          419.0,
+          423.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F003",
+      "severity": "Moderate",
+      "urgency": "Prioritize",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Section loss on bottom flanges near bearings",
+        "bbox": [
+          169.0,
+          423.615,
+          419.0,
+          438.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F005",
+      "severity": "Moderate",
+      "urgency": "Prioritize",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Undermining at abutment footing",
+        "bbox": [
+          169.0,
+          453.615,
+          419.0,
+          468.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F006",
+      "severity": "Moderate",
+      "urgency": "Prioritize",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Bank erosion near abutment",
+        "bbox": [
+          169.0,
+          468.615,
+          419.0,
+          486.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F001",
+      "severity": "Minor",
+      "urgency": "Schedule",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Joint seal torn; debris-filled; leaking onto bearings",
+        "bbox": [
+          169.0,
+          393.615,
+          419.0,
+          408.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F004",
+      "severity": "Minor",
+      "urgency": "Schedule",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Pier cap spalling with exposed rebar",
+        "bbox": [
+          169.0,
+          438.615,
+          419.0,
+          453.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    }
+  ],
+  "warnings": [
+    "Report is 1229 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
+    "Inspection findings are SIMULATED, not real conditions of this bridge.",
+    "Inventory owner code is 03, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew."
+  ],
+  "dispatch_permitted": false,
+  "estimated_cost": null
+}

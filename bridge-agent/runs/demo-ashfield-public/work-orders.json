@@ -1,0 +1,47 @@
+[
+  {
+    "WORK_ORDER_ID": "WO-B-002581",
+    "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+    "BDEPT": "A-13-025",
+    "TOWN": "Ashfield",
+    "DATE_OPENED": "2023-02-16",
+    "WORK_TYPE": "Clean deck drains and scuppers",
+    "CATEGORY": "Routine",
+    "CREW": "D1-BRG2",
+    "EST_HOURS": "4",
+    "STATUS": "Closed",
+    "DATE_CLOSED": "2023-02-28",
+    "ACTUAL_HOURS": "2.8",
+    "SOURCE": "SIMULATED"
+  },
+  {
+    "WORK_ORDER_ID": "WO-B-002582",
+    "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+    "BDEPT": "A-13-025",
+    "TOWN": "Ashfield",
+    "DATE_OPENED": "2024-08-20",
+    "WORK_TYPE": "Clean deck drains and scuppers",
+    "CATEGORY": "Routine",
+    "CREW": "D1-BRG3",
+    "EST_HOURS": "4",
+    "STATUS": "Closed",
+    "DATE_CLOSED": "2024-09-06",
+    "ACTUAL_HOURS": "2.4",
+    "SOURCE": "SIMULATED"
+  },
+  {
+    "WORK_ORDER_ID": "WO-B-002583",
+    "STRUCTURE_NUMBER_008": "A130250FJMUNNBI",
+    "BDEPT": "A-13-025",
+    "TOWN": "Ashfield",
+    "DATE_OPENED": "2025-09-25",
+    "WORK_TYPE": "Sweep deck and remove debris at joints",
+    "CATEGORY": "Routine",
+    "CREW": "D1-BRG3",
+    "EST_HOURS": "5",
+    "STATUS": "Closed",
+    "DATE_CLOSED": "2025-10-07",
+    "ACTUAL_HOURS": "6.1",
+    "SOURCE": "SIMULATED"
+  }
+]

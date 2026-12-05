@@ -1,0 +1,137 @@
+{
+  "status": "awaiting-engineer-review",
+  "structure_number": "B160614RMDOTNBI",
+  "provenance": "SIMULATED",
+  "as_of": "2026-12-05",
+  "actions": [
+    {
+      "finding_id": "F005",
+      "severity": "Critical",
+      "urgency": "ASAP",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+        "bbox": [
+          169.0,
+          453.615,
+          419.0,
+          480.615
+        ]
+      },
+      "route": "engineer-escalation",
+      "action": "Promptly present the cited finding to the responsible bridge engineer for evaluation and a decision on interim measures. Do not put it in the routine maintenance queue.",
+      "candidates": [],
+      "constraint": "Urgent review must not wait for a booked crew. No closure, load restriction or structural adequacy decision is made by this tool."
+    },
+    {
+      "finding_id": "F002",
+      "severity": "Moderate",
+      "urgency": "Prioritize",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Section loss on bottom flanges near bearings",
+        "bbox": [
+          169.0,
+          408.615,
+          419.0,
+          423.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F003",
+      "severity": "Moderate",
+      "urgency": "Prioritize",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Paint system failed; active corrosion at fascia beams",
+        "bbox": [
+          169.0,
+          423.615,
+          419.0,
+          438.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    },
+    {
+      "finding_id": "F001",
+      "severity": "Minor",
+      "urgency": "Schedule",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Railing posts loose; section collision-damaged",
+        "bbox": [
+          169.0,
+          393.615,
+          419.0,
+          408.615
+        ]
+      },
+      "route": "routine-scope-review",
+      "action": "Engineer to confirm a railing work scope before creating a work order.",
+      "candidates": [
+        {
+          "crew": "D6-BRG1",
+          "not_before": "2027-01-16",
+          "weekly_hours": 100.0,
+          "restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+          "source": "SIMULATED"
+        },
+        {
+          "crew": "D6-BRG2",
+          "not_before": "2027-01-16",
+          "weekly_hours": 100.0,
+          "restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+          "source": "SIMULATED"
+        },
+        {
+          "crew": "D6-BRG3",
+          "not_before": "2027-01-16",
+          "weekly_hours": 60.0,
+          "restriction": "No deck concrete or joint work Dec 1 - Mar 31",
+          "source": "SIMULATED"
+        }
+      ],
+      "constraint": "Dates are earliest eligibility bounds only, not appointments. No task duration, travel time, holiday calendar or competing-work allocation is known."
+    },
+    {
+      "finding_id": "F004",
+      "severity": "Minor",
+      "urgency": "Schedule",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Vertical cracks with efflorescence at abutment stem",
+        "bbox": [
+          169.0,
+          438.615,
+          419.0,
+          453.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    }
+  ],
+  "warnings": [
+    "Report contains a severe/critical local finding while the 2025 inventory is Fair/Good. Compare the source dates and component evidence; these rating scales are different and this does not establish a contradiction.",
+    "Report is 990 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
+    "Inspection findings are SIMULATED, not real conditions of this bridge."
+  ],
+  "dispatch_permitted": false,
+  "estimated_cost": null
+}

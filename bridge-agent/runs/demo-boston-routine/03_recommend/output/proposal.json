@@ -1,0 +1,115 @@
+{
+  "status": "awaiting-engineer-review",
+  "structure_number": "B161294VMMBTNBI",
+  "provenance": "SIMULATED",
+  "as_of": "2026-12-05",
+  "actions": [
+    {
+      "finding_id": "F002",
+      "severity": "Severe",
+      "urgency": "ASAP",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Diaphragm connections with rusted-through bolts",
+        "bbox": [
+          169.0,
+          417.615,
+          419.0,
+          432.615
+        ]
+      },
+      "route": "engineer-escalation",
+      "action": "Promptly present the cited finding to the responsible bridge engineer for evaluation and a decision on interim measures. Do not put it in the routine maintenance queue.",
+      "candidates": [],
+      "constraint": "Urgent review must not wait for a booked crew. No closure, load restriction or structural adequacy decision is made by this tool."
+    },
+    {
+      "finding_id": "F003",
+      "severity": "Severe",
+      "urgency": "ASAP",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Section loss on bottom flanges near bearings",
+        "bbox": [
+          169.0,
+          432.615,
+          419.0,
+          447.615
+        ]
+      },
+      "route": "engineer-escalation",
+      "action": "Promptly present the cited finding to the responsible bridge engineer for evaluation and a decision on interim measures. Do not put it in the routine maintenance queue.",
+      "candidates": [],
+      "constraint": "Urgent review must not wait for a booked crew. No closure, load restriction or structural adequacy decision is made by this tool."
+    },
+    {
+      "finding_id": "F004",
+      "severity": "Severe",
+      "urgency": "ASAP",
+      "change": "newly-documented",
+      "evidence": {
+        "page": 1,
+        "quote": "Paint system failed; active corrosion at fascia beams",
+        "bbox": [
+          169.0,
+          447.615,
+          419.0,
+          462.615
+        ]
+      },
+      "route": "engineer-escalation",
+      "action": "Promptly present the cited finding to the responsible bridge engineer for evaluation and a decision on interim measures. Do not put it in the routine maintenance queue.",
+      "candidates": [],
+      "constraint": "Urgent review must not wait for a booked crew. No closure, load restriction or structural adequacy decision is made by this tool."
+    },
+    {
+      "finding_id": "F001",
+      "severity": "Minor",
+      "urgency": "Schedule",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Railing posts loose; section collision-damaged",
+        "bbox": [
+          169.0,
+          402.615,
+          419.0,
+          417.615
+        ]
+      },
+      "route": "owner-scope-review",
+      "action": "Confirm the responsible owner and repair scope before proposing delivery resources.",
+      "candidates": [],
+      "constraint": "No verified routine capability/ownership match."
+    },
+    {
+      "finding_id": "F005",
+      "severity": "Minor",
+      "urgency": "Schedule",
+      "change": "repeated",
+      "evidence": {
+        "page": 1,
+        "quote": "Spalled bridge seat; bearing area reduced",
+        "bbox": [
+          169.0,
+          462.615,
+          419.0,
+          480.615
+        ]
+      },
+      "route": "specialist-scope",
+      "action": "Engineer to define the repair scope and determine specialist or contract requirements.",
+      "candidates": [],
+      "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
+    }
+  ],
+  "warnings": [
+    "Report is 2422 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
+    "Inspection findings are SIMULATED, not real conditions of this bridge.",
+    "Inventory owner code is 21, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew."
+  ],
+  "dispatch_permitted": false,
+  "estimated_cost": null
+}

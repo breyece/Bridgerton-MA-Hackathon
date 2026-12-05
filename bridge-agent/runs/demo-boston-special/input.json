@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "demo-boston-special",
+  "structure_number": "B161173HFDOT634",
+  "as_of": "2026-12-05",
+  "created_at": "2026-12-05T15:05:49.138223+00:00",
+  "report": {
+    "path": "../../../data/bridges/docs/SIMULATED_inspection_reports/B-16-117_3HF_Boston_special_2023-12-03.pdf",
+    "sha256": "90d1214ae6e77b82b2aeefd3ca8e87618295473ae6d4692e0d27a3994419ef8e"
+  },
+  "prior_report": {
+    "path": "../../../data/bridges/docs/SIMULATED_inspection_reports/B-16-117_3HF_Boston_routine_2023-10-15.pdf",
+    "sha256": "a5294ac2734ac95ca46305db4121fdb2f2a2b2a68459816f633d7041a579469e"
+  },
+  "sources": {
+    "DERIVED_bridges.csv": {
+      "path": "../../../data/bridges/DERIVED_bridges.csv",
+      "sha256": "caf48bcbc80f5af5a0bf3ee842c8e7d81304ef2c1b6bbf02e3be4865f02f963c"
+    },
+    "DERIVED_rating_history.csv": {
+      "path": "../../../data/bridges/DERIVED_rating_history.csv",
+      "sha256": "ee71a4f405e45c5a52a419ba8761e88eeede1dccbeddfaf9d3cb22ea9eceb3d7"
+    },
+    "SIMULATED_work_orders.csv": {
+      "path": "../../../data/bridges/SIMULATED_work_orders.csv",
+      "sha256": "63632c5407d9564a158ff2ec1a100eb6f99bced5f9e32c2c30ca3af87a43a90c"
+    },
+    "SIMULATED_crews_calendar.csv": {
+      "path": "../../../data/bridges/SIMULATED_crews_calendar.csv",
+      "sha256": "689100bfceacd1b05fc5bf5a65754469a5efb1f6be4220adc8e62c44bbf29065"
+    }
+  },
+  "input_digests": {
+    "inventory.json": "d195aa4282cf0b1f7a128319794de1527042d924a80228741b130e3ee01e4558",
+    "history.json": "5269f540998b1836e5c66dce95097292d860548547815ded879110a4144b8694",
+    "work-orders.json": "4572910f82f299bd7efe961f5df7624b4fd47bdf392a02dc909337b7384712b8",
+    "crews.json": "ecfd5f8c863a7832a2fcc0a40db8b04db9645e53094700d2dfc627450d16b8ed"
+  }
+}

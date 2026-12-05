@@ -1,0 +1,151 @@
+{
+  "current": {
+    "structure_number": "B161294VMMBTNBI",
+    "inspection_date": "2020-04-18",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Railing",
+        "description": "Railing posts loose; section collision-damaged",
+        "quantity": "154 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Railing posts loose; section collision-damaged",
+          "bbox": [
+            169.0,
+            402.615,
+            419.0,
+            417.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUPER / Diaphragms",
+        "description": "Diaphragm connections with rusted-through bolts",
+        "quantity": "11 EA",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Diaphragm connections with rusted-through bolts",
+          "bbox": [
+            169.0,
+            417.615,
+            419.0,
+            432.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUPER / Beams/girders",
+        "description": "Section loss on bottom flanges near bearings",
+        "quantity": "11 EA",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Section loss on bottom flanges near bearings",
+          "bbox": [
+            169.0,
+            432.615,
+            419.0,
+            447.615
+          ]
+        }
+      },
+      {
+        "id": "F004",
+        "component": "SUPER / Beams/girders",
+        "description": "Paint system failed; active corrosion at fascia beams",
+        "quantity": "86 LF",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Paint system failed; active corrosion at fascia beams",
+          "bbox": [
+            169.0,
+            447.615,
+            419.0,
+            462.615
+          ]
+        }
+      },
+      {
+        "id": "F005",
+        "component": "SUB / Abutments",
+        "description": "Spalled bridge seat; bearing area reduced",
+        "quantity": "195 SF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Spalled bridge seat; bearing area reduced",
+          "bbox": [
+            169.0,
+            462.615,
+            419.0,
+            480.615
+          ]
+        }
+      }
+    ]
+  },
+  "prior": {
+    "structure_number": "B161294VMMBTNBI",
+    "inspection_date": "2018-05-11",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Railing",
+        "description": "Railing posts loose; section collision-damaged",
+        "quantity": "154 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Railing posts loose; section collision-damaged",
+          "bbox": [
+            169.0,
+            402.615,
+            419.0,
+            417.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUB / Abutments",
+        "description": "Spalled bridge seat; bearing area reduced",
+        "quantity": "195 SF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Spalled bridge seat; bearing area reduced",
+          "bbox": [
+            169.0,
+            417.615,
+            419.0,
+            435.615
+          ]
+        }
+      }
+    ]
+  }
+}

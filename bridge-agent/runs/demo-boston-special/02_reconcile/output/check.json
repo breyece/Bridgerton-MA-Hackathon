@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "input.json": "bf38583818ac14079c31ac468e78a599c6def6c45e6f900fea50c85ce0f1598a",
+    "../../_shared/rules.json": "c4e682c525bc716979c27cc365b8247c1e154f25165bb18c8e40d8970ae484f2",
+    "../../_tools/bridge.py": "7bbfd5d00c0f27dcbcf6aabbc3e4629b638ffe50bcd1a7661a94cabd42d0507d",
+    "../../_tools/extraction.py": "2e409d412c4777d32dd129f47ca4f2ffdbd559923b22057e349a0784f889dd5d",
+    "02_reconcile/CONTEXT.md": "f59baa85082333ceae416736b6af307bb437fa366cbc1d5518f1869affe86aca",
+    "../../_shared/rules.md": "158cbeb668f45dc1fe50be5e2f67ac65602285e5880e0fd77bea32100bcd74ec",
+    "../../_shared/schema.md": "a0d0945b2035bb83d2054973e0f06f221b064a3a4aef73ef55179bdb059ee247",
+    "inventory.json": "d195aa4282cf0b1f7a128319794de1527042d924a80228741b130e3ee01e4558",
+    "history.json": "5269f540998b1836e5c66dce95097292d860548547815ded879110a4144b8694",
+    "work-orders.json": "4572910f82f299bd7efe961f5df7624b4fd47bdf392a02dc909337b7384712b8",
+    "crews.json": "ecfd5f8c863a7832a2fcc0a40db8b04db9645e53094700d2dfc627450d16b8ed",
+    "01_extract/output/findings.json": "ab1c20dbbd183350bddffe462501c91f78a06d00209d952dd5c6ed34dc087142",
+    "01_extract/output/check.json": "a08fdba1ce46a48541d0a004b73f0a888117511fc4ee6a62155807aef8d28440",
+    "01_extract/output/check.md": "6ff9392177fd4de74b7bcccab6670cdba86e9802c9f2bc5aeb16669df297353c"
+  },
+  "artifact_sha256": "76d1ba1867a61b870f4ae1526f2cb91463fe85cf0e2ac9969ab346442780c39b",
+  "view_sha256": "247f944a6db82a4987829c762d3105cf61da14cc1c7eac1a4dfe7781d95094ca",
+  "checked_at": "2026-12-05T15:07:31.042248+00:00"
+}

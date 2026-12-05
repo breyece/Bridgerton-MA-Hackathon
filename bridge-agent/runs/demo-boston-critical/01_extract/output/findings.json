@@ -1,0 +1,170 @@
+{
+  "current": {
+    "structure_number": "B160614RMDOTNBI",
+    "inspection_date": "2024-03-20",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Railing",
+        "description": "Railing posts loose; section collision-damaged",
+        "quantity": "596 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Railing posts loose; section collision-damaged",
+          "bbox": [
+            169.0,
+            393.615,
+            419.0,
+            408.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUPER / Beams/girders",
+        "description": "Section loss on bottom flanges near bearings",
+        "quantity": "5 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Section loss on bottom flanges near bearings",
+          "bbox": [
+            169.0,
+            408.615,
+            419.0,
+            423.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUPER / Beams/girders",
+        "description": "Paint system failed; active corrosion at fascia beams",
+        "quantity": "27 LF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Paint system failed; active corrosion at fascia beams",
+          "bbox": [
+            169.0,
+            423.615,
+            419.0,
+            438.615
+          ]
+        }
+      },
+      {
+        "id": "F004",
+        "component": "SUB / Abutments",
+        "description": "Vertical cracks with efflorescence at abutment stem",
+        "quantity": "243 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Vertical cracks with efflorescence at abutment stem",
+          "bbox": [
+            169.0,
+            438.615,
+            419.0,
+            453.615
+          ]
+        }
+      },
+      {
+        "id": "F005",
+        "component": "SUPER / Beams/girders",
+        "description": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+        "quantity": "1 EA",
+        "severity": "Critical",
+        "urgency": "ASAP",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Fascia beam 1: 100% section loss of bottom flange over 3 ft near south bearing; web perforated. Load path compromised.",
+          "bbox": [
+            169.0,
+            453.615,
+            419.0,
+            480.615
+          ]
+        }
+      }
+    ]
+  },
+  "prior": {
+    "structure_number": "B160614RMDOTNBI",
+    "inspection_date": "2022-04-20",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Railing",
+        "description": "Railing posts loose; section collision-damaged",
+        "quantity": "596 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Railing posts loose; section collision-damaged",
+          "bbox": [
+            169.0,
+            393.615,
+            419.0,
+            408.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUPER / Beams/girders",
+        "description": "Section loss on bottom flanges near bearings",
+        "quantity": "5 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Section loss on bottom flanges near bearings",
+          "bbox": [
+            169.0,
+            408.615,
+            419.0,
+            423.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUPER / Beams/girders",
+        "description": "Paint system failed; active corrosion at fascia beams",
+        "quantity": "27 LF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Paint system failed; active corrosion at fascia beams",
+          "bbox": [
+            169.0,
+            423.615,
+            419.0,
+            441.615
+          ]
+        }
+      }
+    ]
+  }
+}

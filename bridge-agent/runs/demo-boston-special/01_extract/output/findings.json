@@ -1,0 +1,132 @@
+{
+  "current": {
+    "structure_number": "B161173HFDOT634",
+    "inspection_date": "2023-12-03",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "findings": [
+      {
+        "id": "F001",
+        "component": "SUB / Piers",
+        "description": "Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating.",
+        "quantity": "45 SF",
+        "severity": "Severe",
+        "urgency": "ASAP",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Pier 1 cap: large spall with exposed and section-lost rebar; bearing seat cracked. Not consistent with routine report rating.",
+          "bbox": [
+            169.0,
+            393.615,
+            419.0,
+            420.615
+          ]
+        }
+      }
+    ]
+  },
+  "prior": {
+    "structure_number": "B161173HFDOT634",
+    "inspection_date": "2023-10-15",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Wearing surface",
+        "description": "Potholes and delaminated patches",
+        "quantity": "41 SF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Potholes and delaminated patches",
+          "bbox": [
+            169.0,
+            393.615,
+            419.0,
+            408.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "DECK / Deck",
+        "description": "Map cracking and efflorescence on underside",
+        "quantity": "300 SF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Map cracking and efflorescence on underside",
+          "bbox": [
+            169.0,
+            408.615,
+            419.0,
+            423.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUPER / Beams/girders",
+        "description": "Section loss on bottom flanges near bearings",
+        "quantity": "6 EA",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Section loss on bottom flanges near bearings",
+          "bbox": [
+            169.0,
+            423.615,
+            419.0,
+            438.615
+          ]
+        }
+      },
+      {
+        "id": "F004",
+        "component": "SUPER / Beams/girders",
+        "description": "Paint system failed; active corrosion at fascia beams",
+        "quantity": "141 LF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Paint system failed; active corrosion at fascia beams",
+          "bbox": [
+            169.0,
+            438.615,
+            419.0,
+            453.615
+          ]
+        }
+      },
+      {
+        "id": "F005",
+        "component": "SUB / Piers",
+        "description": "Pier cap spalling with exposed rebar",
+        "quantity": "208 SF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Pier cap spalling with exposed rebar",
+          "bbox": [
+            169.0,
+            453.615,
+            419.0,
+            471.615
+          ]
+        }
+      }
+    ]
+  }
+}
