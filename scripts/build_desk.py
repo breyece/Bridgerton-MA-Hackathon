@@ -1289,10 +1289,12 @@ def main():
     publish_stages(base, data, extracted, findings, current, prior, args.refresh_verify or not verify_path.exists())
 
     template = (ROOT / "src" / "template.html").read_text()
+    extract = (ROOT / "src" / "report_extract.js").read_text()
     engine = (ROOT / "src" / "engine.js").read_text()
     app = (ROOT / "src" / "app.js").read_text()
     payload = json.dumps(data, separators=(",", ":"))
     html_out = template.replace("/*__DATA__*/", payload)
+    html_out = html_out.replace("/*__EXTRACT__*/", extract)
     html_out = html_out.replace("/*__ENGINE__*/", engine)
     html_out = html_out.replace("/*__APP__*/", app)
     desk = ROOT / "app" / "index.html"
