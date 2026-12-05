@@ -1,10 +1,9 @@
 # Engineer
 
-Crew shows capacity and the slot someone already scheduled. You do not approve on this screen.
+Your page is only work that has already left the dispatcher or the program manager. Demo name: Keanu Reeves. The other demo engineers are Sandra Bullock, Idris Elba, and Meryl Streep, each tied to a simulated crew.
 
-1. Set your name and role to Engineer.
-2. Read **Engineer review** first. Those rows are Critical, Severe, Immediate, or ASAP. They have no crew date. The large date under that list is a slot someone already scheduled for other work. It is not sent anywhere.
-3. The bars under it are simulated crew calendars: hours of open and scheduled work against about four weeks of capacity, and the booked-through date. There is no public statewide crew file.
-4. A weather note such as “Past the 7-day forecast” means the slot is later than the National Weather Service snapshot embedded in the page.
-5. If the date is wrong, the dispatcher uses the menu... there is no undo on this screen. Go back to Queue only if the row is still open. Scheduled rows leave the queue.
-6. The CSV export is the handoff. It lists the request and the schedule as separate lines.
+1. Referrals are first. Accept keeps the ticket. Return to dispatcher sends it back. Resolve closes it.
+2. Approved and funded rows need a date. Keep the calendar day or take the suggested day. The crew name is a demo persona and the calendar is SIMULATED.
+3. Mark in progress, then mark done. Done today lists it.
+4. A Critical referral never waited on the program manager. A routine A-13-020 ticket did.
+5. Export the CSV. The ticket id is unchanged.
