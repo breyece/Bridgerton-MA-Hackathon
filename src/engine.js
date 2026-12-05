@@ -659,8 +659,14 @@
         next.hist.pop();
         return { ok: false, error: "Check that you reviewed the evidence. That check is separate from urgency.", state: next };
       }
+      const already = Object.keys(next.st || {}).find(id => id !== cmd.id && next.st[id] && next.st[id].linkedWoId === orderId);
+      if (already) {
+        next.hist.pop();
+        return { ok: false, error: "Order " + orderId + " is already linked to ticket " + already + ". The original id is kept.", state: next };
+      }
       st.stage = "linked";
       st.linkedWoId = orderId;
+      st.reason = reason;
       st.evidenceVerified = true;
       st.verified = true;
       label = "Linked " + orderId;
@@ -675,6 +681,7 @@
       }
       st.stage = "referred";
       st.referral = reason;
+      st.reason = reason;
       st.evidenceVerified = true;
       st.verified = true;
       label = "Sent to Keanu Reeves";
@@ -693,6 +700,7 @@
       }
       st.stage = "found";
       st.referral = st.referral || "";
+      st.reason = reason;
       label = "Sent to Denzel Washington";
     } else if (action === "resolve") {
       if (!reason) {
@@ -701,6 +709,7 @@
       }
       st.stage = "done";
       st.doneOn = next.asOf;
+      st.reason = reason;
       label = "Resolved";
     } else if (action === "verify") {
       if (!st.verified && !cmd.verified) {
@@ -712,8 +721,10 @@
         return { ok: false, error: "A rationale is required.", state: next };
       }
       st.verified = true;
+      st.evidenceVerified = true;
       st.stage = "verified";
       st.verifiedBy = who;
+      st.reason = reason;
       label = "Sent to Viola Davis";
     } else if (action === "fund") {
       if ((st.stage || "found") !== "verified") {
@@ -727,6 +738,7 @@
       st.stage = "approved";
       st.decision = "approve";
       st.funded = true;
+      st.reason = reason;
       st.approvedBy = who;
       st.approvedAt = new Date().toISOString();
       label = "Sent to Keanu Reeves";

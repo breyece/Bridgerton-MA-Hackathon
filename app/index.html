@@ -35,6 +35,19 @@ html[data-theme="day"] body{
     var(--bg);
 }
 button,input,select,textarea{font:inherit;color:inherit;border-radius:12px}
+input,select,textarea{
+  color:#1c2140;
+  background:#f4f1e8;
+  caret-color:#1c2140;
+  border:1px solid rgba(28,33,64,.28);
+}
+input::placeholder,textarea::placeholder{color:#5c6478;opacity:1}
+input:focus,select:focus,textarea:focus{color:#1c2140;background:#fff}
+input:disabled,select:disabled,textarea:disabled{color:#1c2140;background:#e7e2d6}
+input:-webkit-autofill,textarea:-webkit-autofill{
+  -webkit-text-fill-color:#1c2140;
+  box-shadow:0 0 0 1000px #f4f1e8 inset;
+}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .app{max-width:1240px;margin:0 auto;padding:16px 20px 40px}
@@ -49,7 +62,7 @@ button{cursor:pointer}
 .seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;color:var(--ink2)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .field{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}
-.field input,.field select{background:var(--card);border:1px solid var(--line);padding:6px 8px;min-height:32px}
+.field input,.field select,.txt{color:#1c2140;background:#f4f1e8;border:1px solid rgba(28,33,64,.28);padding:6px 8px;min-height:32px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 12px}
 .btn.p{border:0;color:var(--onacc);background:linear-gradient(180deg,#8ea6ff,#6d86f0)}
 html[data-theme="day"] .btn.p{background:linear-gradient(180deg,#ffc94d,#f5a20f);color:#1c2140}
@@ -78,7 +91,7 @@ tr.sel{background:rgba(123,149,255,.08)}
 .hq .tipb{display:none;position:absolute;z-index:40;top:24px;left:0;width:max-content;max-width:340px;padding:10px 12px;border-radius:10px;background:var(--pop);border:1px solid var(--gline);color:var(--ink);font:400 13px/1.45 var(--font);white-space:normal;text-align:left}
 .hq:hover .tipb,.hq:focus .tipb,.hq:focus-visible .tipb,.hq.on .tipb{display:block}
 .tools{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-.tools input{flex:1;background:transparent;border:1px solid var(--line);padding:8px 10px}
+.tools input{flex:1;color:#1c2140;background:#f4f1e8;border:1px solid rgba(28,33,64,.28);padding:8px 10px}
 .check{display:flex;gap:8px;align-items:center;margin:8px 0}
 .steps{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .muted{color:var(--mute);font-size:12px}
@@ -816,8 +829,14 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
         next.hist.pop();
         return { ok: false, error: "Check that you reviewed the evidence. That check is separate from urgency.", state: next };
       }
+      const already = Object.keys(next.st || {}).find(id => id !== cmd.id && next.st[id] && next.st[id].linkedWoId === orderId);
+      if (already) {
+        next.hist.pop();
+        return { ok: false, error: "Order " + orderId + " is already linked to ticket " + already + ". The original id is kept.", state: next };
+      }
       st.stage = "linked";
       st.linkedWoId = orderId;
+      st.reason = reason;
       st.evidenceVerified = true;
       st.verified = true;
       label = "Linked " + orderId;
@@ -832,6 +851,7 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
       }
       st.stage = "referred";
       st.referral = reason;
+      st.reason = reason;
       st.evidenceVerified = true;
       st.verified = true;
       label = "Sent to Keanu Reeves";
@@ -850,6 +870,7 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
       }
       st.stage = "found";
       st.referral = st.referral || "";
+      st.reason = reason;
       label = "Sent to Denzel Washington";
     } else if (action === "resolve") {
       if (!reason) {
@@ -858,6 +879,7 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
       }
       st.stage = "done";
       st.doneOn = next.asOf;
+      st.reason = reason;
       label = "Resolved";
     } else if (action === "verify") {
       if (!st.verified && !cmd.verified) {
@@ -869,8 +891,10 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
         return { ok: false, error: "A rationale is required.", state: next };
       }
       st.verified = true;
+      st.evidenceVerified = true;
       st.stage = "verified";
       st.verifiedBy = who;
+      st.reason = reason;
       label = "Sent to Viola Davis";
     } else if (action === "fund") {
       if ((st.stage || "found") !== "verified") {
@@ -884,6 +908,7 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
       st.stage = "approved";
       st.decision = "approve";
       st.funded = true;
+      st.reason = reason;
       st.approvedBy = who;
       st.approvedAt = new Date().toISOString();
       label = "Sent to Keanu Reeves";
@@ -1307,8 +1332,11 @@ function roleActions(c, st, slot, suggest) {
   const stage = stageOf(c);
   const rank = c.rank || { name: "", key: "monitor", needsReview: false };
   const head = '<p class="pri-' + esc(rank.key) + '">Priority ' + esc(rank.name) + (rank.needsReview && rank.key !== "review" ? " · Needs review" : "") + " " + hq(HELP.pri) + "</p>";
-  const reason = '<input class="txt" data-reason placeholder="Rationale" aria-label="Rationale"> ' + hq(HELP.rationale);
-  const ticket = '<p class="muted">Ticket ' + esc(c.id) + "</p>";
+  const draft = (S.drafts && S.drafts[c.id]) || "";
+  const reason = (st.reason ? '<p class="muted">Saved rationale: ' + esc(st.reason) + "</p>" : "")
+    + '<input class="txt" data-reason placeholder="Rationale" aria-label="Rationale" value="' + esc(draft) + '"> ' + hq(HELP.rationale);
+  const ticket = '<p class="muted">Ticket ' + esc(c.id) + " · " + esc(ownerLine(stage)) + "</p>"
+    + (c.finding.simulated ? "<p>" + prov("SIMULATED") + "Simulated finding. A crew date uses a simulated calendar.</p>" : "");
   let body = "";
   if (S.role === "dispatcher" && stage === "found") {
     const routine = rank.key === "crit"
@@ -1317,7 +1345,7 @@ function roleActions(c, st, slot, suggest) {
     const direct = rank.key === "crit" ? '<p class="muted">Critical referrals go to the engineer. They do not wait for a funding step.</p>' : "";
     body = direct + routine
       + '<button type="button" class="btn" data-a="route">Route to engineer</button> ' + hq(HELP.route)
-      + '<label class="field">Order id <input data-order placeholder="Existing order" aria-label="Existing work order"></label>'
+      + '<label class="field">Order id <input data-order placeholder="Existing order" aria-label="Existing work order" value="' + esc((S.orderDrafts && S.orderDrafts[c.id]) || "") + '"></label>'
       + '<button type="button" class="btn" data-a="link">Link existing work order</button> ' + hq(HELP.link);
   } else if (S.role === "pm" && stage === "verified") {
     body = '<button type="button" class="btn p" data-a="fund">Approve and fund</button> ' + hq(HELP.approve);
@@ -1338,7 +1366,18 @@ function roleActions(c, st, slot, suggest) {
     const who = stage === "found" ? "Dispatcher" : stage === "verified" ? "Program manager" : stage === "done" ? "no one" : "Engineer";
     body = "<p class=\"muted\">This ticket is with the " + who + ". It is " + esc(E.stageLabel(stage)) + ".</p>";
   }
-  return head + '<div class="steps">' + reason + body + "</div>";
+  return head + ticket + '<div class="steps">' + reason + body + '<p class="muted">Evidence reviewed is separate from priority. A rationale is required before the ticket moves.</p></div>';
+}
+function ownerLine(stage) {
+  if (stage === "found") return "Owner: Dispatcher. Next: verify, route to the engineer, or link an existing order.";
+  if (stage === "verified") return "Owner: Program manager. Next: approve and fund.";
+  if (stage === "referred") return "Owner: Engineer. Next: accept, return to the dispatcher, or resolve.";
+  if (stage === "accepted" || stage === "approved") return "Owner: Engineer. Next: set a crew date. The calendar is simulated.";
+  if (stage === "scheduled") return "Owner: Engineer. Next: mark in progress.";
+  if (stage === "progress") return "Owner: Engineer. Next: mark done.";
+  if (stage === "linked") return "Owner: none. The existing order id is kept. This ticket is out of the active queues.";
+  if (stage === "done") return "Owner: none. Next: none. It is done.";
+  return "Owner: Dispatcher.";
 }
 function atRiskCount() {
   const ids = new Set();
@@ -1426,6 +1465,7 @@ function doAnswer(id, action, host, extra) {
   }, extra || {}));
   if (!res.ok) { alert(res.error); return; }
   S = res.state;
+  if (S.drafts) delete S.drafts[id];
   save();
   const last = S.log[S.log.length - 1];
   toast(last && last.action);
@@ -1497,17 +1537,43 @@ document.addEventListener("change", e => {
   if (t.id === "personRole") { S.personRole = t.value; save(); }
   if (t.id === "rate") { S.rate = t.value === "" ? null : +t.value; save(); render(); }
   if (t.id === "q") { S.query = t.value; }
+  if (t.matches && t.matches("[data-reason]")) {
+    S.drafts = S.drafts || {};
+    if (S.selected) S.drafts[S.selected] = t.value;
+    save();
+  }
+  if (t.matches && t.matches("[data-order]")) {
+    S.orderDrafts = S.orderDrafts || {};
+    if (S.selected) S.orderDrafts[S.selected] = t.value;
+    save();
+  }
   if (t.matches && t.matches("[data-verify]")) {
     const st = S.st[S.selected] = Object.assign({}, S.st[S.selected]);
     st.verified = t.checked; save();
   }
   if (t.matches && t.matches("[data-hours]")) {
     const st = S.st[S.selected] = Object.assign({}, S.st[S.selected]);
-    st.hours = t.value === "" ? "" : +t.value; save(); render();
+    st.hours = t.value === "" ? "" : +t.value;
+    save();
+    clearTimeout(window._hoursPaint);
+    window._hoursPaint = setTimeout(() => {
+      const reason = document.querySelector("#detail [data-reason]");
+      if (reason && S.selected) {
+        S.drafts = S.drafts || {};
+        S.drafts[S.selected] = reason.value;
+      }
+      render();
+    }, 0);
   }
 });
 document.getElementById("q") && document.getElementById("q").addEventListener("input", e => { S.query = e.target.value; render(); });
-document.addEventListener("input", e => { if (e.target.id === "q") { S.query = e.target.value; const sel = document.getElementById("main"); const pos = e.target.selectionStart; render(); const again = document.getElementById("q"); if (again) { again.focus(); again.setSelectionRange(pos, pos); } } });
+document.addEventListener("input", e => {
+  if (e.target.id === "q") { S.query = e.target.value; const pos = e.target.selectionStart; render(); const again = document.getElementById("q"); if (again) { again.focus(); again.setSelectionRange(pos, pos); } }
+  if (e.target.matches && e.target.matches("[data-reason]") && S.selected) {
+    S.drafts = S.drafts || {};
+    S.drafts[S.selected] = e.target.value;
+  }
+});
 render();
 }
 </script>
