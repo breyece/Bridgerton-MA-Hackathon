@@ -58,7 +58,9 @@ class WorkbenchTests(unittest.TestCase):
             self.assertEqual(self.request(asset)[0], 200)
         code, _, body = self.request("/api/reports")
         self.assertEqual(code, 200)
-        self.assertEqual(len(json.loads(body)["reports"]), 70)
+        reports = json.loads(body)["reports"]
+        self.assertEqual(len(reports), 109)
+        self.assertEqual(sum(r["id"].startswith("SIMULATED_scanned/") for r in reports), 10)
 
     def test_bootstrap_and_verified_review(self):
         code, _, body = self.request("/api/bootstrap")

@@ -13,14 +13,16 @@ from functools import lru_cache
 from pathlib import Path
 
 from extraction import ReviewError, normalize
+from pdf_source import read_pdf
 
 
 @lru_cache(maxsize=128)
 def page_words(path, source_sha256, page_number):
     """The source hash forms part of the cache key; callers validate source bytes."""
     try:
+        text_path = read_pdf(path)[0]
         output = subprocess.run(
-            ["pdftotext", "-bbox-layout", "-f", str(page_number), "-l", str(page_number), str(path), "-"],
+            ["pdftotext", "-bbox-layout", "-f", str(page_number), "-l", str(page_number), str(text_path), "-"],
             capture_output=True, check=True, text=True, timeout=30,
         )
         root = ET.fromstring(output.stdout)

@@ -50,6 +50,22 @@ test("queue search and urgent/completed filters use actual review data", () => {
   assert.equal(node("#queue-empty").hidden,false);
 });
 
+test("public code citations and OCR quotes stay visible and escaped", () => {
+  const {ui,node} = harness();
+  ui.state.detail=detailFixture(); ui.state.finding="F005";
+  const finding=ui.state.detail.extraction.current.findings.find(f => f.id === "F005");
+  finding.evidence.text_method="ocr";
+  finding.classification_evidence=[{item:"58.8",code:"S-A",page:1,quote:"Railing S-A <script>bad()</script>"}];
+  ui.renderDetail();
+  const markup=node("#finding-detail").innerHTML;
+  assert.match(markup,/Report classification: S-A/);
+  assert.match(markup,/Item 58.8, page 1/);
+  assert.match(markup,/report\?source=current#page=1/);
+  assert.match(markup,/OCR text — verify against original image/);
+  assert.match(markup,/&lt;script&gt;/);
+  assert.doesNotMatch(markup,/<script>bad/);
+});
+
 test("finding view shows critical evidence with an exact on-page highlight", async () => {
   const {ui,node,network} = harness();
   ui.state.detail=detailFixture(); ui.state.finding="F005";

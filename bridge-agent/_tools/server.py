@@ -37,10 +37,14 @@ class ReviewApp:
 
     def reports(self):
         reports = []
-        for folder, provenance in (("SIMULATED_inspection_reports", "SIMULATED"), ("PUBLIC_inspection_reports", "PUBLIC")):
+        for folder, provenance in (("SIMULATED_inspection_reports", "SIMULATED"),
+                                   ("SIMULATED_inspection_reports_prior", "SIMULATED"),
+                                   ("SIMULATED_scanned", "SIMULATED"),
+                                   ("PUBLIC_inspection_reports", "PUBLIC")):
             for path in sorted((bridge.DATA / "docs" / folder).glob("*.pdf")):
                 reports.append({"id": path.relative_to(bridge.DATA / "docs").as_posix(),
-                                "name": path.stem.replace("_", " "), "provenance": provenance})
+                                "name": path.stem.replace("_", " ") + (" (previous cycle)" if folder.endswith("_prior") else ""),
+                                "provenance": provenance})
         return reports
 
     def source(self, run_id, source="current"):
@@ -63,6 +67,7 @@ class ReviewApp:
             raise FileNotFoundError("This finding is not present in the source report.")
         location = locate_quote(path, ref["sha256"], finding["evidence"])
         return {**location, "finding_id": finding_id, "source": source,
+                "text_method": record.get("text_extraction", {}).get("method", "native-text"),
                 "filename": path.name, "source_sha256": ref["sha256"], "provenance": record["provenance"],
                 "image_url": f"/api/reviews/{run_id}/page/{location['page']}.png?source={source}",
                 "pdf_url": f"/api/reviews/{run_id}/report?source={source}#page={location['page']}"}

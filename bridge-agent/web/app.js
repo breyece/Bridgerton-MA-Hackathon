@@ -204,9 +204,12 @@ function renderFinding() {
 function reportCitationMarkup(finding, reportDate, source="current", showControl=true) {
   const buttonId = source === "prior" ? `toggle-prior-${finding.id}` : "toggle-preview";
   const viewerId = source === "prior" ? `prior-preview-${finding.id}` : "source-preview";
+  const codeSources = finding.classification_evidence || [];
+  const reportUrl = state.detail ? `/api/reviews/${encodeURIComponent(state.detail.review.id)}/report?source=${source}` : "";
   return `<blockquote class="quote comparison-quote">${h(finding.evidence.quote)}</blockquote>
     <dl class="citation-metadata"><div><dt>Report date</dt><dd>${dateLabel(reportDate)}</dd></div><div><dt>Quantity</dt><dd>${h(finding.quantity || "Not extracted")}</dd></div><div><dt>Severity</dt><dd>${h(finding.severity)}</dd></div></dl>
-    <div class="source-meta comparison-citation"><span>Page ${finding.evidence.page}</span>${showControl ? `<button class="text-button" id="${h(buttonId)}" aria-expanded="false" aria-controls="${h(viewerId)}">Show on report</button>` : ""}</div>`;
+    <div class="source-meta comparison-citation"><span>Page ${finding.evidence.page}${finding.evidence.text_method === "ocr" ? " · OCR text — verify against original image" : ""}</span>${showControl ? `<button class="text-button" id="${h(buttonId)}" aria-expanded="false" aria-controls="${h(viewerId)}">Show on report</button>` : ""}
+    ${codeSources.length ? `<details class="classification-evidence"><summary>Report classification: ${h([...new Set(codeSources.map(s => s.code))].join(", "))}</summary><p>Codes apply to the cited component. Verify the report's classification alongside the finding.</p>${codeSources.map(s => `<p><a href="${h(reportUrl)}#page=${s.page}" target="_blank" rel="noopener">Item ${h(s.item)}, page ${s.page}</a> · ${h(s.code)}</p><blockquote>${h(s.quote)}</blockquote>`).join("")}${finding.classification_note ? `<p>${h(finding.classification_note)}</p>` : ""}</details>` : ""}</div>`;
 }
 
 function priorFindingMarkup(finding, reportDate) {
@@ -257,14 +260,16 @@ function renderEvidence(location, viewerId="source-preview") {
   const viewer = $(`#${viewerId}`);
   const controlId = name => viewerId === "source-preview" ? name : `${viewerId}-${name}`;
   const control = name => $(`#${controlId(name)}`);
+  const ocr = location.text_method === "macos-vision-ocr";
+  const highlightLabel = ocr ? "OCR passage highlighted" : "Exact passage highlighted";
   const boxes = location.boxes.map(([x0,y0,x1,y1]) => `<rect x="${x0 - 1}" y="${y0 - 1}" width="${x1 - x0 + 2}" height="${y1 - y0 + 2}" rx="1"/>`).join("");
   viewer.innerHTML = `
     <div class="evidence-toolbar"><div><strong>${location.source === "prior" ? "Previous report" : "Report"} page ${location.page}</strong><span class="evidence-filename" title="${h(location.filename)}">${h(location.filename)}</span></div><a href="${h(location.pdf_url)}" target="_blank" rel="noopener">Original PDF</a></div>
-    <div class="evidence-controls"><span class="highlight-legend ${location.located ? "" : "unlocated"}">${location.located ? "Exact passage highlighted" : "No exact highlight available"}</span><div><button class="evidence-control" id="${controlId("focus-passage")}" ${location.located ? "" : "disabled"} aria-pressed="false">Focus passage</button><button class="evidence-control active" id="${controlId("fit-page")}" aria-pressed="true">Full page</button><label class="sr-only" for="${controlId("evidence-zoom")}">Report zoom</label><select id="${controlId("evidence-zoom")}" aria-label="Report zoom"><option value="1" selected>100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></div></div>
+    <div class="evidence-controls"><span class="highlight-legend ${location.located ? "" : "unlocated"}">${location.located ? highlightLabel : "No exact highlight available"}</span><div><button class="evidence-control" id="${controlId("focus-passage")}" ${location.located ? "" : "disabled"} aria-pressed="false">Focus passage</button><button class="evidence-control active" id="${controlId("fit-page")}" aria-pressed="true">Full page</button><label class="sr-only" for="${controlId("evidence-zoom")}">Report zoom</label><select id="${controlId("evidence-zoom")}" aria-label="Report zoom"><option value="1" selected>100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></div></div>
     ${location.reason ? `<p class="evidence-notice" role="status">${h(location.reason)}</p>` : ""}
     <div class="evidence-viewport fit-page" id="${controlId("evidence-viewport")}" tabindex="0" aria-label="Report page with highlighted source text; scroll to explore">
       <div class="evidence-paper" id="${controlId("evidence-paper")}"><img id="${controlId("evidence-image")}" src="${h(location.image_url)}" alt="Original report page ${location.page}${location.located ? ` with the source passage for ${h(location.finding_id)} highlighted` : ""}"><svg class="evidence-overlay" viewBox="0 0 ${location.page_width} ${location.page_height}" aria-hidden="true" preserveAspectRatio="none">${boxes}</svg></div>
-    </div><p class="evidence-caption">${location.located ? "Highlight follows the source text coordinates on the original page." : "The page is shown without a highlight."} ${location.provenance === "SIMULATED" ? "This inspection is simulated." : "Original public inspection report."}</p>`;
+    </div><p class="evidence-caption">${ocr ? "OCR text can contain recognition errors. Verify this region against the original scanned image." : location.located ? "Highlight follows the source text coordinates on the original page." : "The page is shown without a highlight."} ${location.provenance === "SIMULATED" ? "This inspection is simulated." : "Original public inspection report."}</p>`;
   const viewport = control("evidence-viewport");
   const image = control("evidence-image");
   let mode = "page";

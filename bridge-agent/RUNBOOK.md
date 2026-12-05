@@ -58,7 +58,7 @@ The checked-in demo packets already exist. To create an additional batch, use
 - Boston B-16-117: a simulated special inspection compared with its routine report.
 - Boston B-16-129: an older report with availability/seasonality constraints.
 - Ashfield A-13-014: simulated findings on a town-owned bridge.
-- Ashfield A-13-025: a real public report, with verbatim unclassified excerpts.
+- Ashfield A-13-025: a real public report, with cited M-P and S-A classifications.
 
 The reports, inventory, history, work orders, crews and historical NOAA flood events are used locally. Public
 finding evidence stays public; simulated operational context stays labeled.
@@ -143,17 +143,22 @@ Approval never dispatches a crew or changes an official work order.
 
 - Supported simulated PDF tables: exact component, description, quantity,
   severity and urgency, with page and bounding-box evidence.
-- Public MassDOT remarks: verbatim candidate paragraphs, page citations and
-  unknown classifications. These require engineer interpretation and are not
-  an exhaustive assessment. No severity is inferred from words such as “crack.”
+- Public MassDOT routine and special-member reports: cited remarks and explicit
+  component deficiency codes, with separate classification citations. Blank or
+  conflicting codes remain Unclassified. No severity is inferred from adjectives.
+  These are candidates for engineer review, not an exhaustive assessment.
 - Exact repeated findings, changed fields, newly documented findings, and prior
   findings absent from the current report whose resolution remains unknown.
 - Same-bridge work-order context; no unsupported defect-to-ticket join.
 - Engineer escalation for source-stated urgent findings; skill/owner checks and
   winter/booked-through lower bounds for routine crew candidates.
 
-Image-only PDFs deliberately stop with an OCR-required message. There is no OCR
-engine bundled. Other report formats may need an extraction adapter. Scoring
+Image-only PDFs use local macOS Vision OCR when swiftc is available. The original
+PDF stays unchanged; derived text PDFs are cached by source/helper hash under
+`.cache/ocr`. OCR warnings stay visible and highlights use the original image.
+Unreadable dates, bridge IDs or table cells stop for reviewed extraction. On
+other platforms, supply an OCR text layer before review. Other report formats
+may need an extraction adapter or a verified inventory match. Scoring
 orders the review queue; it is not an engineering risk or safety model. There
 is no repair-cost estimate or schedule allocation because scope/duration and
 pay-item mappings are not established.
@@ -164,6 +169,7 @@ pay-item mappings are not established.
 python3 -m unittest discover -s tests -v
 node --test tests/frontend.test.cjs
 python3 -I _tools/links.py
+python3 _tools/audit.py --output .cache/pdf-coverage.json
 ```
 
 Tests exercise evidence tampering, public-report extraction, stage gates,
@@ -174,6 +180,15 @@ HTTP tests start a temporary localhost server; allow local socket access in a
 sandboxed environment. They verify persisted decisions without modifying demos.
 The Node tests check rendering, search/filter behavior, source previews and form
 payloads in an isolated DOM stub; they are not a substitute for visual browser QA.
+
+The catalog includes all 109 inspection PDFs (current, prior-cycle and scanned).
+The audit checks all 118 bridge PDFs individually and identifies the nine
+reference PDFs separately. A supported result means adapter/source checks passed,
+not that every possible observation was extracted. The nine public records are
+covered by cross-report tests; files outside the verified bridge inventory stop
+with an identity explanation. Scan tests compare counts, dates, quantities and
+severity/urgency with the independently supplied digital versions; unreadable OCR
+fields remain explicitly blocked.
 
 The skill's [MIT license](../.agents/skills/icm-architect/LICENSE) applies to the
 copied link checker and adapted contract templates.

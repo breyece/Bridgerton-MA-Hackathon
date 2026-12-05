@@ -186,6 +186,7 @@ def initialize(report, run_id, as_of, prior=None, runs_dir=None):
 def dependencies(run, index):
     paths = [run / "input.json", ROOT / "_shared" / "rules.json", ROOT / "_tools" / "bridge.py", ROOT / "_tools" / "extraction.py", run / STAGES[index] / "CONTEXT.md"]
     paths += [ROOT / "_shared" / name for name in ("rules.md", "schema.md")]
+    paths += [ROOT / "_tools" / name for name in ("pdf_source.py", "ocr.swift")]
     paths += [run / name for name in ("inventory.json", "history.json", "work-orders.json", "crews.json")]
     if index == 2:
         paths += [ROOT / "_tools" / "weather.py", DATA / "PUBLIC_storm_events.csv", DATA / "SOURCES.csv"]
@@ -265,6 +266,8 @@ def extract_stage(run):
         text += f"## {finding['id']} - {finding['component']}\n\n{finding['description']}\n\n"
         text += f"Severity: **{finding['severity']}**. Urgency: **{finding['urgency']}**. Quantity: {finding['quantity'] or 'not extracted'}.\n\n"
         text += f"Evidence: {citation(run, output, 'report', finding['evidence']['page'])}.\n\n"
+        for code in finding.get("classification_evidence", []):
+            text += f"Report deficiency code **{code['code']}**, item {code['item']} ({code['source']}): {citation(run, output, 'report', code['page'])}.\n\n"
     save_stage(run, 0, {"current": current, "prior": prior}, text)
 
 
@@ -304,7 +307,9 @@ def reconcile_record(extracted, inventory, history, work_orders, as_of, rules):
     if current["provenance"] == "SIMULATED":
         warnings.append("Inspection findings are SIMULATED, not real conditions of this bridge.")
     else:
-        warnings.append("Public narrative extraction is a set of verbatim candidates, not an exhaustive engineering assessment. Severity, urgency and quantities require engineer interpretation.")
+        warnings.append("Public extraction is a set of cited candidates, not an exhaustive engineering assessment. Explicit deficiency codes apply to the cited component; absent or conflicting codes remain Unclassified. Quantities and current repair status require engineer review.")
+    if current.get("text_extraction", {}).get("method") == "macos-vision-ocr":
+        warnings.append("This report was read with local OCR. Recognized text and classifications may contain errors; compare the highlighted regions with the original scanned image before deciding.")
     if inventory["OWNER_022"] != "01":
         warnings.append(f"Inventory owner code is {inventory['OWNER_022']}, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew.")
     open_orders = [r for r in work_orders if r["STATUS"] != "Closed"]
@@ -427,6 +432,8 @@ def recommend_stage(run):
         text += f"\n## {action['finding_id']} - {finding['component']}\n\n"
         text += f"**{action['severity']} / {action['urgency']}** - {action['change']}.\n\n{finding['description']}\n\n"
         text += f"Evidence: {citation(run, output, 'report', action['evidence']['page'])}.\n\n"
+        for code in finding.get("classification_evidence", []):
+            text += f"Report deficiency code **{code['code']}**, item {code['item']} ({code['source']}): {citation(run, output, 'report', code['page'])}.\n\n"
         text += f"Proposed next step: {action['action']}\n\nConstraint: {action['constraint']}\n\n"
         for candidate in action["candidates"]:
             text += f"- Candidate {candidate['crew']} (SIMULATED): eligible no earlier than **{candidate['not_before']}**; {candidate['weekly_hours']:g} crew-calendar hours/week. {candidate['restriction']}.\n"
@@ -544,7 +551,7 @@ def write_index(runs_dir=None):
             urgent = sum(a["route"] == "engineer-escalation" for a in proposal["actions"])
             unknown = sum(a["route"] == "engineer-classification" for a in proposal["actions"])
             attention = f"{urgent} urgent; {unknown} to classify"
-            rank = min((rules["attention_order"].index(a["severity"]), rules["urgency_order"].index(a["urgency"])) for a in proposal["actions"])
+            rank = min(((rules["attention_order"].index(a["severity"]), rules["urgency_order"].index(a["urgency"])) for a in proposal["actions"]), default=(9, 9))
             link = f"[Open proposal]({run.name}/03_recommend/output/proposal.md)"
         entries.append((rank, run.name, f"| [{run.name}]({run.name}/CONTEXT.md) | {provenance} | {manifest['structure_number']} | {attention} | {state.replace('|', '/')} | {link} |\n"))
     text += "".join(entry[2] for entry in sorted(entries))

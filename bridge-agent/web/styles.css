@@ -140,4 +140,7 @@
 .weather-recommendation p{margin:6px 0;font-size:14px}
 .weather-event{padding:18px 0;border-top:1px solid var(--line);font-size:14px}
 .weather-event .source-meta{display:flex;flex-wrap:wrap;gap:12px;overflow-wrap:anywhere}
+.classification-evidence{flex-basis:100%;min-width:0;line-height:1.7;overflow-wrap:anywhere}
+.classification-evidence summary{cursor:pointer;color:var(--green)}
+.classification-evidence blockquote{margin:8px 0;padding:10px 14px;background:var(--canvas);border-left:3px solid var(--line)}
 @media(max-width:700px){.report-toggle-bar{padding:13px 21px}}

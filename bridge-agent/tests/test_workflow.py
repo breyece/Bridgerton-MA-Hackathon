@@ -62,16 +62,20 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(ReviewError, "Unverifiable"):
             verify_evidence(extraction, self.report)
 
-    def test_public_report_retains_unclassified_evidence(self):
+    def test_public_report_preserves_cited_component_codes_and_urgent_routing(self):
         report = bridge.DATA / "docs" / bridge.DEMO_REPORTS[-1][1]
         run = self.new(report=report)
         proposal = self.complete(run)
         extraction = bridge.require_stage(run, 0)["current"]
         self.assertEqual(extraction["provenance"], "PUBLIC")
         self.assertGreater(len(extraction["findings"]), 10)
-        self.assertTrue(all(f["severity"] == "Unclassified" for f in extraction["findings"]))
+        railing = [f for f in extraction["findings"] if f["component"] == "Item 58.8 - Railing"]
+        self.assertEqual(len(railing), 4)
+        self.assertTrue(all((f["severity"], f["urgency"]) == ("Severe", "ASAP") for f in railing))
+        self.assertTrue(all(f["classification_evidence"][0]["code"] == "S-A" for f in railing))
         self.assertTrue(all(f["quantity"] is None for f in extraction["findings"]))
-        self.assertTrue(all(a["route"] == "engineer-classification" for a in proposal["actions"]))
+        self.assertEqual(sum(a["route"] == "engineer-escalation" for a in proposal["actions"]), 4)
+        self.assertTrue(any(f["severity"] == "Unclassified" for f in extraction["findings"]))
         verify_evidence(extraction, report)
 
     def test_missing_predecessor_blocks_pipeline_and_records_failure(self):
@@ -170,10 +174,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(town_action["candidates"], [])
         self.assertEqual(town_action["route"], "owner-scope-review")
 
-    def test_scanned_pdf_stops_without_inventing_findings(self):
+    def test_ocr_failure_stops_without_initializing_a_review(self):
         scanned = bridge.DATA / "docs/SIMULATED_scanned/B-16-061_4RM_Boston_routine_2024-03-20_SCANNED.pdf"
-        with self.assertRaisesRegex(ReviewError, "OCR"):
-            self.new(report=scanned)
+        with patch("extraction.read_pdf", side_effect=ReviewError("OCR could not read this PDF")):
+            with self.assertRaisesRegex(ReviewError, "OCR"):
+                self.new(report=scanned)
+        self.assertEqual(list(self.runs.iterdir()), [])
 
     def test_existing_run_and_path_traversal_rejected(self):
         self.new()

@@ -27,8 +27,14 @@ History joins on CURRENT_STRUCTURE_NUMBER_008, never the historical ID.
 ## Attention and delivery
 
 Severity and urgency order live in rules.json; they prioritize review, not safety
-or failure probability. Public narrative candidates keep Unclassified severity,
-urgency and quantity. Critical/Severe or Immediate/ASAP findings go directly to
+or failure probability. Public findings use only explicit, item-matched MassDOT
+deficiency codes (M=Minor, S=Severe, C-S/C-H=Critical; I=Immediate, A=ASAP,
+P=Prioritize). Code evidence retains its own page, quote and table region.
+Codes apply to the cited component, not a newly inferred defect rating. Absent
+or conflicting codes remain Unclassified; narrative quantities remain unknown.
+OCR text is recognized evidence, requires comparison with the original image,
+and may be incomplete. Unreadable identity, dates or table cells stop extraction.
+Critical/Severe or Immediate/ASAP findings go directly to
 engineer review and never wait for a booked maintenance crew. Inventory ratings
 and local finding severity have different scales; juxtaposition is a review
 prompt, not proof that either source is wrong. Source dates remain visible.
