@@ -1061,7 +1061,7 @@ document.addEventListener("click", e => {
   }
   if (t.id === "settingsBtn") { openSettings(); document.querySelector(".menu").open = false; return; }
   if (t.dataset && t.dataset.role) { S.role = t.dataset.role; save(); render(); return; }
-  if (t.dataset && t.dataset.open) {
+  if (t.matches && t.matches("[data-open]")) {
     const id = t.closest("[data-id]").dataset.id;
     const c = CARDS.find(x => x.id === id);
     document.getElementById("shBody").innerHTML = sheetHTML(c);
@@ -1088,8 +1088,12 @@ document.addEventListener("change", e => {
     S.budgets.chapter90[t.dataset.c90] = t.value === "" ? null : +t.value;
     save();
   }
-  if (t.dataset && t.dataset.verify) {
+  if (t.matches && t.matches("[data-verify]")) {
     const host = t.closest("[data-id]");
+    const id = host.dataset.id;
+    const st = S.st[id] = Object.assign({}, S.st[id]);
+    st.verified = t.checked;
+    save();
     const btn = host.querySelector('[data-a="approve"]');
     if (btn) btn.disabled = !t.checked;
   }
