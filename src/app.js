@@ -35,7 +35,7 @@ function queue() {
   let rows = CARDS.filter(c => c.state === "Raised" || c.status === "Requested");
   if (S.tableFilter === "nowo") rows = rows.filter(c => !(c.finding.matchedWoIds || []).length);
   const q = (S.query || "").toLowerCase();
-  if (q) rows = rows.filter(c => (c.finding.bdept + " " + (c.bridge.town || "") + " " + c.finding.desc).toLowerCase().includes(q));
+  if (q) rows = rows.filter(c => (c.finding.bdept + " " + (c.finding.structure || "") + " " + (c.bridge.town || "") + " " + c.finding.desc).toLowerCase().includes(q));
   if (S.tableFilter === "cost") rows = rows.slice().sort((a, b) => (b.cost.high || 0) - (a.cost.high || 0));
   return rows;
 }
