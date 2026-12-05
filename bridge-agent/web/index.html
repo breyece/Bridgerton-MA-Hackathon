@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163c42">
+  <meta name="description" content="Review Massachusetts bridge inspection evidence and record a human decision.">
+  <title>Bridge desk · Inspection review</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#/" aria-label="Bridge desk home">
+      <svg viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M4 29h36M11 29V10m22 19V10M11 13c7 15 15 15 22 0M18 22v7m8-7v7M6 29v5m32-5v5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>Bridge desk<span class="brand-sub">Massachusetts</span></span>
+    </a>
+    <div class="nav-label">Workspace</div>
+    <nav>
+      <a class="nav-item active" href="#/" id="queue-nav" title="Review queue"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>Review queue<span id="nav-count" class="nav-count">—</span></a>
+      <button class="nav-item" id="workflow-help" title="How reviews work"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8a2 2 0 0 0 2 2h8M8 6h8a2 2 0 0 1 2 2v8"/></svg>How reviews work</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-indicator"><span></span>Local workspace</div>
+      <p>Hackathon data<br>Snapshot: Dec 5, 2026</p>
+      <p class="sidebar-note">Public evidence.<br>Simulated operations.</p>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="workspace-name">Infrastructure <span>/</span> Inspection review</div>
+      <button class="button button-primary" id="new-review"><span aria-hidden="true">＋</span> New review</button>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading-state"><span class="spinner"></span>Opening your review queue…</div></main>
+    <footer class="app-footer"><span>Bridge desk</span><span>Evidence first. Human decisions.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="new-dialog" class="modal">
+    <form id="new-form">
+      <div class="modal-heading"><div><p class="section-label">Inspection intake</p><h2>Create a review</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close new review">×</button></div>
+      <p class="muted">Choose a report from the data pack. We’ll extract its findings, compare earlier evidence and prepare an action proposal.</p>
+      <label for="report-select">Inspection report</label>
+      <select id="report-select" name="report_id" required><option value="">Loading reports…</option></select>
+      <label for="as-of">Review as of</label>
+      <input id="as-of" name="as_of" type="date" min="2026-12-05" value="2026-12-05" required>
+      <p class="field-note">The supplied records are a December 5, 2026 snapshot. Later dates don’t refresh the source data.</p>
+      <div id="new-error" class="form-error" role="alert" hidden></div>
+      <div id="new-progress" class="processing-note" role="status" hidden><span class="spinner"></span>Reading the report and preparing your review…</div>
+      <div class="modal-footer"><button type="button" class="button button-secondary close-dialog">Cancel</button><button type="submit" class="button button-primary" id="create-button">Prepare review</button></div>
+    </form>
+  </dialog>
+  <dialog id="decision-dialog" class="modal">
+    <form id="decision-form">
+      <div class="modal-heading"><div><p class="section-label" id="decision-bridge"></p><h2>Record your decision</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close decision">×</button></div>
+      <p class="muted">Your decision will be saved with this exact review packet. It records your review and does not dispatch work.</p>
+      <label for="reviewer">Your name</label><input id="reviewer" name="reviewer" autocomplete="name" maxlength="120" placeholder="Reviewer name" required>
+      <fieldset class="decision-options"><legend>Decision</legend>
+        <label><input type="radio" name="decision" value="approved" required><span><strong>Approve proposal</strong><small>The proposed next steps are acceptable.</small></span></label>
+        <label><input type="radio" name="decision" value="changes-requested"><span><strong>Request changes</strong><small>Describe corrections or missing information.</small></span></label>
+        <label><input type="radio" name="decision" value="rejected"><span><strong>Reject proposal</strong><small>The proposal should not proceed.</small></span></label>
+      </fieldset>
+      <label for="rationale">Reason for your decision</label><textarea id="rationale" name="rationale" rows="3" maxlength="6000" placeholder="What supports your decision? What needs to change?" required></textarea>
+      <label class="checkbox-label"><input id="acknowledged" type="checkbox" required><span>I reviewed the report evidence and proposed actions.</span></label>
+      <p class="field-note">Saving locks this review. Revisions require a new review. Reviewer identity is self-attested.</p>
+      <div id="decision-error" class="form-error" role="alert" hidden></div>
+      <div class="modal-footer"><button type="button" class="button button-secondary close-dialog">Cancel</button><button type="submit" class="button button-primary" id="save-decision">Save decision</button></div>
+    </form>
+  </dialog>
+  <dialog id="help-dialog" class="modal help-modal">
+    <div class="modal-heading"><h2>From report to review</h2><button type="button" class="icon-button close-dialog" aria-label="Close workflow guide">×</button></div>
+    <ol class="help-steps"><li><strong>Read the evidence</strong><p>Findings link to the original PDF page. Public report excerpts retain unknown classifications; simulated findings are labeled.</p></li><li><strong>Check what changed</strong><p>Compare earlier reports, inventory history and work-order context. Missing findings don’t establish that a repair happened.</p></li><li><strong>Review the next steps</strong><p>Check responsibility, scope, crew capabilities and seasonal restrictions. Technical checks validate data, not structural adequacy.</p></li><li><strong>Record a human decision</strong><p>Provide your name, decision and rationale. The saved decision is bound to the exact packet. No work is dispatched.</p></li></ol>
+  </dialog>
+  <noscript><p>This local workbench needs JavaScript enabled to load and save reviews.</p></noscript>
+</body>
+</html>

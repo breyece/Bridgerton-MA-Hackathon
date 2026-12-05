@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "snapshot_date": "2026-12-05",
+  "attention_order": ["Critical", "Severe", "Unclassified", "Moderate", "Minor"],
+  "urgency_order": ["Immediate", "ASAP", "Unclassified", "Prioritize", "Schedule"],
+  "routine_tasks": [
+    {"name": "drains", "keywords": ["drain", "scupper"], "winter_blocked": false},
+    {"name": "joints", "keywords": ["joint"], "winter_blocked": true},
+    {"name": "deck patching", "keywords": ["deck patch", "pothole"], "winter_blocked": true},
+    {"name": "railing", "keywords": ["railing", "guardrail"], "winter_blocked": false},
+    {"name": "signs", "keywords": ["sign", "marker"], "winter_blocked": false}
+  ],
+  "specialist_keywords": ["beam", "girder", "pier", "abutment", "scour", "undermin", "bearing", "section loss", "weld", "structural", "rebar"],
+  "winter_start_month": 12,
+  "winter_end_month": 3,
+  "report_age_warning_days": 730
+}
