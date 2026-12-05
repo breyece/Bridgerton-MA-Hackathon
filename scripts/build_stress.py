@@ -224,6 +224,7 @@ def main():
             "mappedTypes": [],
             "matchedWoIds": [],
             "repeated": False,
+            "reconcile": "prior resolution unknown",
             "sourceUrl": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/MA25.txt",
             "note": "Real NBI codes, not an inspection sentence. No public work-order file was joined.",
         })

@@ -94,6 +94,7 @@ const HELP = {
   kpiCost: "Low-to-high estimate for the rows in the queue. Click to sort by the high end.",
   spark: "Lowest of deck, superstructure, substructure, and culvert for each year in the rating history. Joined on the current structure number. A repeated rating is not a new inspection.",
   quote: "The quote is the extract from that page. The link opens the source PDF. This page does not host the file and does not upload anything. Read the quote before you check the box.",
+  reconcile: "Repeated: same component and same words as the prior report, with the same quantity, severity, and urgency. Changed: one of those three differs. Newly documented: this report has no matching prior line. Prior resolution unknown: there is no prior report, so a missing line is not called fixed.",
   search: "Filters the table by bridge number, town, or finding words. It stays on this device.",
   theme: "Switches night and day. Night is the default."
 };
@@ -137,7 +138,7 @@ function renderBudget(cmt) {
 
 function renderTable(rows) {
   const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Urgency</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
-  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "</td><td>" + esc(c.finding.urgency || "") + "</td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
+  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td>" + esc(c.finding.urgency || "") + "</td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
   return '<section class="panel"><div class="tools"><input id="q" placeholder="Search bridge, town, finding" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div><table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " rows. Estimates. " + (rows.length > 400 ? "Showing 400." : "") + "</p></section>";
 }
 

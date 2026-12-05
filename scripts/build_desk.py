@@ -915,13 +915,32 @@ def main():
 
     current = [r for r in reports if r["kind"] == "current" and r.get("findings") is not None]
     prior = [r for r in reports if r["kind"] == "prior"]
-    prior_desc = defaultdict(set)
+    def _norm(value):
+        return re.sub(r"\s+", " ", str(value or "").lower()).strip()
+
+    prior_items = defaultdict(list)
+    prior_bridges = set()
     for rep in prior:
         bridge = attach(rep)
         if not bridge:
             continue
+        sn = bridge["STRUCTURE_NUMBER_008"]
+        prior_bridges.add(sn)
         for f in rep["findings"]:
-            prior_desc[bridge["STRUCTURE_NUMBER_008"]].add(re.sub(r"\s+", " ", f["desc"].lower()).strip())
+            prior_items[sn].append(f)
+
+    def reconcile_label(sn, finding):
+        if sn not in prior_bridges:
+            return "prior resolution unknown"
+        comp, desc = _norm(finding.get("component")), _norm(finding.get("desc"))
+        same = [p for p in prior_items[sn] if _norm(p.get("component")) == comp and _norm(p.get("desc")) == desc]
+        if not same:
+            return "newly documented"
+        prior = same[0]
+        same_qty = (prior.get("qty") or None) == (finding.get("qty") or None)
+        if same_qty and _norm(prior.get("severity")) == _norm(finding.get("severity")) and _norm(prior.get("urgency")) == _norm(finding.get("urgency")):
+            return "repeated"
+        return "changed"
 
     findings = []
     unmatched_bridges = []
@@ -943,8 +962,8 @@ def main():
             within90 = []
             if insp and typed:
                 within90 = [w for w in typed if 0 <= days_between(insp, w["DATE_OPENED"]) <= 90]
-            norm = re.sub(r"\s+", " ", f["desc"].lower()).strip()
-            repeated = norm in prior_desc.get(sn, set())
+            f_reconcile = reconcile_label(sn, f)
+            repeated = f_reconcile == "repeated"
             fid = f"{rep['bdept']}#{f['item']}"
             findings.append({
                 "id": fid,
@@ -971,6 +990,7 @@ def main():
                 "matchedWithin90": bool(within90),
                 "anyWoAfter": bool(later),
                 "repeated": repeated,
+                "reconcile": f_reconcile,
                 "recs": rep["recs"],
                 "sourceUrl": "https://github.com/Enlaye/Grokathon/blob/main/data/bridges/docs/SIMULATED_inspection_reports/" + rep["file"],
             })
@@ -1138,7 +1158,7 @@ def main():
             "hours": num(w["EST_HOURS"]),
         } for w in wo_by.get(sn, [])]
 
-    on_prior_bridge = [f for f in findings if f["structure"] in prior_desc and prior_desc[f["structure"]]]
+    on_prior_bridge = [f for f in findings if f["structure"] in prior_bridges]
     repeats = [f for f in on_prior_bridge if f["repeated"]]
 
     # Top ranked preview uses the same formula as the engine (kept in sync in engine.js).
@@ -1182,6 +1202,8 @@ def main():
     for f in findings:
         if not f.get("quote"):
             f["quote"] = f.get("desc") or ""
+        if not f.get("reconcile"):
+            f["reconcile"] = reconcile_label(f.get("structure") or "", f)
     kpis["ocrFindings"] = len(ocr_rows)
     kpis["ocrNoWorkOrder"] = sum(1 for f in ocr_rows if not f.get("matchedWoIds"))
     print(f"OCR findings {len(ocr_rows)} no-WO {kpis['ocrNoWorkOrder']}")
