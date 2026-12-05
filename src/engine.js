@@ -659,10 +659,9 @@
         next.hist.pop();
         return { ok: false, error: "Check that you reviewed the evidence. That check is separate from urgency.", state: next };
       }
-      const already = Object.keys(next.st || {}).find(id => id !== cmd.id && next.st[id] && next.st[id].linkedWoId === orderId);
-      if (already) {
+      if (st.linkedWoId === orderId) {
         next.hist.pop();
-        return { ok: false, error: "Order " + orderId + " is already linked to ticket " + already + ". The original id is kept.", state: next };
+        return { ok: false, error: "Ticket " + cmd.id + " is already linked to " + orderId + ". That pair is not duplicated.", state: next };
       }
       st.stage = "linked";
       st.linkedWoId = orderId;

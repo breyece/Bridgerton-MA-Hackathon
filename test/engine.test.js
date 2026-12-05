@@ -91,6 +91,12 @@ const linked = E.answer(data, st, { id: scour.id, action: "link", who: "Denzel W
 assert.equal(linked.ok, true);
 assert.equal(linked.state.st[scour.id].stage, "linked");
 assert.equal(linked.state.st[scour.id].linkedWoId, "WO-42");
+const again = E.answer(data, linked.state, { id: scour.id, action: "link", who: "Denzel Washington", role: "Dispatcher", verified: true, reason: "Retry.", orderId: "WO-42" });
+assert.equal(again.ok, false);
+const other = Object.assign({}, data, { findings: [scour, { id: "OTHER", structure: "X", desc: "Another sentence", severity: "Minor", urgency: "Prioritize", mappedTypes: [], matchedWoIds: [] }] });
+const shared = E.answer(other, linked.state, { id: "OTHER", action: "link", who: "Denzel Washington", role: "Dispatcher", verified: true, reason: "Same order covers this too.", orderId: "WO-42" });
+assert.equal(shared.ok, true);
+assert.equal(shared.state.st.OTHER.linkedWoId, "WO-42");
 const jointFinding = {
   id: "J1", structure: "X", component: "DECK", element: "Joints",
   desc: "Joints Joint seal torn", severity: "Minor", urgency: "Schedule",

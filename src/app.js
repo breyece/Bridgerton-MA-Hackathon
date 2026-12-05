@@ -2,7 +2,8 @@
 let DATA = JSON.parse(document.getElementById("data").textContent);
 const SAMPLE_DATA = DATA;
 const E = BridgeEngine;
-const KEY = "bridgeFollowUpDesk.v4";
+const DEMO = new URLSearchParams(location.search).get("demo") === "1";
+const KEY = DEMO ? "bridgeFollowUpDesk.demo" : "bridgeFollowUpDesk.v4";
 const PERSONA = {
   pm: { who: "Viola Davis", role: "Program manager" },
   dispatcher: { who: "Denzel Washington", role: "Dispatcher" },
@@ -48,7 +49,7 @@ function queue() {
     return s === want;
   });
   const q = (S.query || "").toLowerCase();
-  if (q) rows = rows.filter(c => (c.finding.bdept + " " + (c.finding.structure || "") + " " + (c.bridge.town || "") + " " + (c.finding.desc || "")).toLowerCase().includes(q));
+  if (q) rows = rows.filter(c => (c.finding.bdept + " " + (c.finding.structure || "") + " " + (c.bridge.town || "") + " " + (c.finding.desc || "") + " " + (c.finding.quote || "")).toLowerCase().includes(q));
   rows.sort((a, b) => ((a.rank && a.rank.level) || 9) - ((b.rank && b.rank.level) || 9) || String(a.finding.bdept).localeCompare(String(b.finding.bdept)));
   if (S.tableFilter === "cost") rows.sort((a, b) => (b.cost.high || 0) - (a.cost.high || 0));
   return rows;
@@ -204,8 +205,14 @@ function renderBudget(cmt) {
 
 function renderTable(rows) {
   const head = "<tr><th>Bridge</th><th>Town</th><th>Finding</th><th>Priority</th><th>Est. cost</th><th>Hours</th><th>Weather window</th><th>Last action</th><th>Status</th></tr>";
-  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.finding.reconcile || "") + " " + hq(HELP.reconcile) + "</span></td><td><span class=\"pill pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</span></td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
-  return '<section class="panel"><div class="tools"><input id="q" placeholder="Search bridge, town, finding" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div><table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " rows. Estimates. " + (rows.length > 400 ? "Showing 400." : "") + "</p></section>";
+  const body = rows.slice(0, 400).map(c => '<tr data-pick="' + esc(c.id) + '"' + (S.selected === c.id ? ' class="sel"' : "") + "><td>" + esc(c.finding.bdept) + "</td><td>" + esc(c.bridge.town || "") + "</td><td>" + esc((c.finding.quote || c.finding.desc || "").slice(0, 80)) + "<br><span class=\"muted\">" + esc(c.id) + "</span></td><td><span class=\"pill pri-" + esc((c.rank && c.rank.key) || "monitor") + "\">" + esc((c.rank && c.rank.name) || "") + "</span></td><td>" + rangeText(c.cost) + '</td><td>' + (c.hours == null ? "—" : c.hours) + "</td><td>" + weatherCell(c) + "</td><td>" + lastShort(c) + "</td><td>" + esc(c.status) + "</td></tr>").join("");
+  const empty = {
+    pm: "No verified tickets are waiting for funding. The dispatcher reviews new findings first.",
+    dispatcher: "No new findings are waiting for review.",
+    engineer: "No funded or referred tickets are waiting. The dispatcher reviews findings, and the program manager funds routine work."
+  };
+  const none = rows.length ? "" : "<p>" + esc(empty[S.role] || empty.dispatcher) + "</p>";
+  return '<section class="panel"><h2>What needs my decision?</h2><div class="tools"><input id="q" placeholder="Search bridge, town, or words from the quote" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div>" + none + "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " in this queue." + (rows.length > 400 ? " Showing 400." : "") + "</p></section>";
 }
 
 function renderCrew() {
@@ -229,7 +236,7 @@ function renderDetail() {
     ? (slot.weather || "Poor weather") + ". Suggest " + fmtDay(slot.suggestedDate) + (slot.suggestTemp != null ? ", " + slot.suggestTemp + "F" : "") + (slot.suggestText ? ", " + slot.suggestText : "")
     : "";
   const cite = f.page ? ("Page " + f.page) : "No report page";
-  const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the source PDF</a>' : esc(f.file || "");
+  const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the report at this page</a>' : esc(f.file || "");
   const sim = f.simulated ? prov("SIMULATED") + "Simulated finding. " : "";
   return '<p class="muted">' + sim + (f.ocr ? "OCR, lower confidence. " : "") + esc(f.file || "") + "</p>"
     + "<p class=\"muted\">Ticket " + esc(c.id) + " · " + esc(woStatus(c)) + "</p>"
@@ -339,16 +346,19 @@ function render() {
   if (!S.who) { S.who = PERSONA.pm.who; S.personRole = PERSONA.pm.role; }
   const mine = queue();
   if (!mine.some(c => c.id === S.selected)) {
-    const footing = mine.find(c => c.finding.bdept === "A-13-020" && /undermin/i.test(c.finding.quote || ""));
-    S.selected = (footing || mine[0] || {}).id || null;
+    const demo = mine.find(c => c.id === "PUB-A-13-020#11");
+    S.selected = (demo || mine[0] || {}).id || null;
   }
   document.querySelectorAll("#sets button").forEach(bt => bt.setAttribute("aria-pressed", (S.dataset || "sample") === bt.dataset.set || ((S.dataset || "sample") === "sample" && bt.dataset.set === "sample") ? "true" : "false"));
   document.documentElement.setAttribute("data-theme", S.theme || "night");
   document.getElementById("theme").textContent = (S.theme || "night") === "night" ? "Day" : "Night";
-  document.querySelectorAll("#roles button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.role === S.role ? "true" : "false"));
+  const reset = document.getElementById("resetDemo");
+  if (reset) reset.hidden = !DEMO;
+  const view = document.getElementById("viewAs");
+  if (view) view.value = S.role || "pm";
+  const whoLine = document.getElementById("personaLine");
+  if (whoLine) whoLine.textContent = "Demo persona " + (S.who || "");
   document.getElementById("asof").value = S.asOf;
-  document.getElementById("who").value = S.who || "";
-  document.getElementById("personRole").value = S.personRole || "Program manager";
   document.getElementById("rate").value = S.rate == null ? "" : S.rate;
   renderStepper();
   renderKpis();
@@ -402,7 +412,9 @@ function doAnswer(id, action, host, extra) {
   if (S.drafts) delete S.drafts[id];
   save();
   const last = S.log[S.log.length - 1];
-  toast(last && last.action);
+  const stage = id && S.st[id] ? S.st[id].stage : "";
+  const owner = stage === "verified" ? "Viola Davis" : stage === "found" ? "Denzel Washington" : (stage === "linked" || stage === "done") ? "no one" : "Keanu Reeves";
+  toast((last && (last.ticket || last.findingId) ? (last.ticket || last.findingId) + " " : "") + (last && last.action ? last.action : "Saved") + ". Owner now: " + owner + ".");
   render();
 }
 
@@ -413,8 +425,9 @@ document.addEventListener("click", e => {
   if (qmark && (t === qmark || t.parentElement === qmark)) { qmark.classList.toggle("on"); return; }
   if (t.id === "theme") { S.theme = (S.theme || "night") === "night" ? "day" : "night"; save(); render(); return; }
   if (t.id === "copy") {
-    const header = "logged_at,as_of,role,who,ticket,bridge,action,reason,order_id";
-    const lines = S.log.map(l => [l.at, l.asOf, l.role, l.who, l.ticket || l.findingId, l.bdept, l.action, '"' + String(l.reason || "").replace(/"/g, '""') + '"', l.orderId || ""].join(","));
+    const cell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const header = ["logged_at", "role", "who", "ticket", "bridge_id", "action", "rationale", "order_id"].join(",");
+    const lines = S.log.map(l => [l.at, l.role, l.who, l.ticket || l.findingId, l.structure, l.action, l.reason, l.orderId || ""].map(cell).join(","));
     const csv = [header].concat(lines).join("\n");
     const out = document.getElementById("out");
     out.value = csv; out.style.display = "block";
@@ -422,11 +435,10 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset && t.dataset.set) { switchSet(t.dataset.set); return; }
-  if (t.dataset && t.dataset.role) {
-    S.role = t.dataset.role;
-    const persona = PERSONA[S.role];
-    if (persona && (!S.who || DEMO_NAMES.includes(S.who))) { S.who = persona.who; S.personRole = persona.role; }
-    save(); render(); return;
+  if (t.id === "resetDemo") {
+    localStorage.removeItem("bridgeFollowUpDesk.demo");
+    location.href = location.pathname + "?demo=1";
+    return;
   }
   if (t.dataset && t.dataset.kpi) {
     if (t.dataset.kpi === "budget" || t.dataset.kpi === "burn") S.role = "pm";
@@ -456,19 +468,24 @@ document.addEventListener("click", e => {
   }
 });
 function readIdentity() {
-  const who = document.getElementById("who");
-  const role = document.getElementById("personRole");
+  const persona = PERSONA[S.role] || PERSONA.pm;
+  S.who = persona.who;
+  S.personRole = persona.role;
   const rate = document.getElementById("rate");
-  if (who) S.who = who.value;
-  if (role) S.personRole = role.value;
   if (rate && document.activeElement === rate) S.rate = rate.value === "" ? null : +rate.value;
   save();
 }
 document.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "asof" && t.value) { S.asOf = t.value; save(); render(); }
-  if (t.id === "who") { S.who = t.value; save(); }
-  if (t.id === "personRole") { S.personRole = t.value; save(); }
+  if (t.id === "viewAs") {
+    S.role = t.value;
+    const persona = PERSONA[S.role] || PERSONA.pm;
+    S.who = persona.who;
+    S.personRole = persona.role;
+    S.selected = null;
+    save(); render();
+  }
   if (t.id === "rate") { S.rate = t.value === "" ? null : +t.value; save(); render(); }
   if (t.id === "q") { S.query = t.value; }
   if (t.matches && t.matches("[data-reason]")) {

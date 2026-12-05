@@ -129,11 +129,14 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
 <div class="app">
 <header class="top">
   <div class="name">Bridge desk</div>
-  <nav class="seg" id="roles" aria-label="Role">
-    <button type="button" data-role="pm">Program manager</button>
-    <button type="button" data-role="dispatcher">Dispatcher</button>
-    <button type="button" data-role="engineer">Engineer</button>
-  </nav>
+  <label class="field">View as
+    <select id="viewAs" aria-label="View as">
+      <option value="pm">Program manager - Overview &amp; funding</option>
+      <option value="dispatcher">Dispatcher - Inspection review</option>
+      <option value="engineer">Engineer - Technical review &amp; scheduling</option>
+    </select>
+  </label>
+  <span id="personaLine" class="muted"></span>
   <nav class="seg" id="sets" aria-label="Dataset">
     <button type="button" data-set="sample">Sample</button>
     <button type="button" data-set="nbi">Statewide</button>
@@ -142,19 +145,11 @@ tr.leave{opacity:0;transform:translateX(16px);transition:opacity .18s ease,trans
   <span class="hq" tabindex="0">?<span class="tipb">The date used for the winter ban and the forecast. Demo day is 5 Dec 2026. Nothing is sent.</span></span>
   <button type="button" class="btn" id="theme">Day</button>
   <span class="hq" tabindex="0">?<span class="tipb">Switches night and day. Night is the default.</span></span>
-  <label class="field">Name <input id="who" placeholder="Your name" autocomplete="name"></label>
-  <span class="hq" tabindex="0">?<span class="tipb">Your name is stored on this browser and written on every audit line. Enter it before you request or schedule.</span></span>
-  <label class="field">Role
-    <select id="personRole">
-      <option>Program manager</option>
-      <option>Dispatcher</option>
-      <option>Engineer</option>
-    </select>
-  </label>
-  <span class="hq" tabindex="0">?<span class="tipb">Program manager, Dispatcher, or Engineer. Remembered with your name. Every audit row stores both.</span></span>
+  <span class="hq" tabindex="0">?<span class="tipb">View as is a demo switch. It sets the workspace, the queue, the buttons, and the name written on the audit line together. It is not a sign-in.</span></span>
   <label class="field">Rate <input id="rate" inputmode="decimal" style="width:72px"></label>
   <span class="hq" tabindex="0">?<span class="tipb">Crew dollars per hour. Default $43.05 is the BLS wage times 1.50. Low and high cost move when you change it.</span></span>
   <button type="button" class="btn" id="copy">Export</button>
+  <button type="button" class="btn" id="resetDemo" hidden>Reset demo</button>
   <span class="hq" tabindex="0">?<span class="tipb">Copies the audit log as CSV: time, as-of date, role, name, finding, action, and reason. Nothing is uploaded.</span></span>
 </header>
 <ol class="stepper" id="stepper" aria-label="Ticket stages"></ol>

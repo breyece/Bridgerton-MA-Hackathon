@@ -1216,6 +1216,9 @@ def main():
                 row["reconcile"] = "prior resolution unknown"
                 if not row.get("quote"):
                     row["quote"] = row.get("desc") or ""
+                page = row.get("page") or 1
+                if row.get("file") == "ashfield_apple_valley_upper_clesson_brook_2025.pdf":
+                    row["sourceUrl"] = "reports/ashfield_apple_valley_upper_clesson_brook_2025.pdf#page=" + str(page)
                 findings.append(row)
         print("Public report findings", sum(1 for f in findings if f.get("publicReport")))
     for f in findings:
