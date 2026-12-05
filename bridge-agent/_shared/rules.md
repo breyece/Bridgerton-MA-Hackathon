@@ -40,6 +40,29 @@ restrictions, not allocations. No duration, cost, capacity consumption, dispatch
 bridge closure or load restriction is inferred. Real bid prices remain unused
 until a defensible repair scope and pay-item mapping exist.
 
+## Historical weather context
+
+Recommendation-stage screening uses PUBLIC_storm_events.csv and its SOURCES.csv
+entry, with both files bound in the technical check. Bridge coordinates, crossing
+and scour code come from the already source-verified inventory CSV. The proposal
+saves the exact cited CSV rows, data-record numbers, source hashes, event links,
+match method and distance. This derived output does not change run input snapshots.
+
+Flood, Flash Flood and Coastal Flood events must begin strictly after the selected
+report date and end by the review date. NBI DMS coordinates are converted to decimal
+degrees; a 10 km great-circle radius applies to NOAA event start points. This is a
+screening parameter, not a flood footprint or engineering threshold. Missing usable
+coordinates permit only a same-county match for county-coded events, never weather
+zones. County matches request location verification. Nearby events prompt review
+of possible follow-up coverage: channel/foundations/scour for water crossings,
+drainage/approaches for other crossings. Later inspections may exist.
+
+Weather context never changes source-stated severity or delays urgent escalation.
+No flood record proves bridge damage; no match proves absence of flooding. This
+is the historical supplied pack, not live weather or a forecast. Display the latest
+recorded event date and download date without implying complete coverage. Cite up
+to five most recent events per match type and report the total matches.
+
 ## Checks and human sign-off
 
 Each stage stops when its predecessor's source/artifact bindings fail. Re-running

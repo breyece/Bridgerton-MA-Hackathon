@@ -83,6 +83,17 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.request("/api/reviews/http-fixture/report?source=secret")[0], 404)
         self.assertEqual(self.request("/api/reviews/http-fixture/report", extra={"Range": "bytes=999999999-"})[0], 416)
 
+    def test_weather_source_row_is_exact_and_only_cited_events_are_available(self):
+        weather = bridge.require_stage(self.fixture_run, 2)["weather"]
+        event = weather["events"][0]
+        code, _, body = self.request(f"/api/reviews/http-fixture/weather/{event['event_id']}")
+        self.assertEqual(code, 200)
+        evidence = json.loads(body)
+        source_rows = bridge.rows("PUBLIC_storm_events.csv")
+        self.assertEqual(evidence["event"]["source_row"], source_rows[event["record_number"] - 1])
+        self.assertEqual(evidence["source"]["sha256"], bridge.digest(bridge.DATA / "PUBLIC_storm_events.csv"))
+        self.assertEqual(self.request("/api/reviews/http-fixture/weather/999999999")[0], 404)
+
     def test_exact_source_location_and_rendered_page(self):
         code, _, body = self.request("/api/reviews/http-fixture/evidence/F005")
         self.assertEqual(code, 200)

@@ -96,6 +96,7 @@ function renderDetail() {
     ${detail.error ? `<div class="error-panel"><h3>This review needs attention</h3><p>${h(detail.error)}</p><button class="button button-secondary" id="reload-review">Reload review</button></div>` : `
     <div class="workflow-strip" aria-label="Review progress"><div class="workflow-step"><span class="step-icon">✓</span>Evidence checked</div><div class="workflow-step"><span class="step-icon">✓</span>Comparison complete</div><div class="workflow-step"><span class="step-icon">✓</span>Proposal ready</div><div class="workflow-step ${completed ? "" : "pending"}"><span class="step-icon">${completed ? "✓" : "4"}</span>${completed ? "Decision recorded" : "Human review"}</div></div>
     ${completed ? `<div class="decision-banner"><strong>${h(labels[detail.decision.decision])} by ${h(detail.decision.reviewer)}</strong><p>${h(detail.decision.rationale)}</p><p class="field-note">Recorded ${dateLabel(detail.decision.recorded_at)}. This review is locked; revisions need a new review. No work dispatched.</p></div>` : ""}
+    ${weatherMarkup(detail)}
     <div class="detail-tabs" role="tablist" aria-label="Review information">${[["findings","Findings",r.finding_count],["history","Rating history",detail.history.length],["orders","Work orders",detail.work_orders.length]].map(([key,label,count]) => `<button class="tab ${state.tab === key ? "active" : ""}" role="tab" id="tab-${key}" aria-selected="${state.tab === key}" aria-controls="review-content" data-tab="${key}">${label}<span class="count-pill">${count}</span></button>`).join("")}</div>
     <div id="review-content" role="tabpanel" aria-labelledby="tab-${state.tab}"></div>`}`;
   $("#review-source").addEventListener("click", () => window.open(`/api/reviews/${encodeURIComponent(r.id)}/report#page=1`, "_blank", "noopener"));
@@ -111,6 +112,25 @@ function renderDetail() {
     renderDetail(); $(`#tab-${state.tab}`).focus();
   });
   renderTab();
+}
+
+function weatherMarkup(detail) {
+  const weather = detail.proposal?.weather;
+  if (!weather) return "";
+  const location = weather.bridge_location;
+  return `<section class="weather-panel" aria-label="Weather-informed recommendations">
+    <div class="section-title"><h3>Weather-informed follow-up</h3>${badge("Public NOAA data")}</div>
+    <p class="field-note">Flood records after the selected report (${dateLabel(weather.inspection_date)}), through ${dateLabel(weather.as_of)}. Search radius: ${h(weather.radius_km)} km; county-only matches are identified separately.</p>
+    ${weather.recommendations.length ? weather.recommendations.map(r => `<div class="weather-recommendation"><strong>${h(r.action)}</strong><p>${h(r.reason)}</p><p class="field-note">Evidence: NOAA events ${r.event_ids.map(h).join(", ")}</p></div>`).join("") : '<p>No matching post-report flood events were found in the supplied records.</p>'}
+    <details><summary>Weather evidence and sources · ${weather.matched_count} matching events${weather.events.length < weather.matched_count ? ` · ${weather.events.length} cited` : ""}</summary>
+      <p class="field-note">Source: NOAA NCEI Storm Events Database · PUBLIC_storm_events.csv · downloaded ${dateLabel(weather.source.downloaded)}. Latest recorded event in this file: ${dateLabel(weather.latest_recorded_event_date)}. <a href="${h(weather.source.url)}" target="_blank" rel="noopener">NOAA source archive</a></p>
+      <p class="field-note">Bridge location and crossing: DERIVED_bridges.csv · ${h(detail.review.structure_number || detail.extraction.current.structure_number)} · ${h(location.latitude ?? "unknown")}, ${h(location.longitude ?? "unknown")} · ${h(location.feature_crossed)} · scour code ${h(location.scour_code)}.</p>
+      ${weather.events.map(e => `<article class="weather-event"><strong>${h(e.event_type)} · ${dateLabel(e.date)}</strong><p>${h(e.area)} · ${e.distance_km === null ? "County-only match; distance unknown" : `${h(e.distance_km)} km to reported event point`}</p>
+        <blockquote class="quote">${h(e.source_row.EVENT_NARRATIVE || "No event narrative supplied.")}</blockquote>
+        <div class="source-meta"><span>EVENT_ID ${h(e.event_id)} · CSV data record ${h(e.record_number)}</span><a href="${h(e.noaa_url)}" target="_blank" rel="noopener">NOAA event</a><a href="/api/reviews/${encodeURIComponent(detail.review.id)}/weather/${encodeURIComponent(e.event_id)}" target="_blank" rel="noopener">View exact source row</a></div></article>`).join("")}
+      <p class="field-note">${h(weather.limitation)}</p>
+    </details>
+  </section>`;
 }
 
 function renderTab() {

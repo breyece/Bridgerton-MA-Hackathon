@@ -60,10 +60,31 @@ The checked-in demo packets already exist. To create an additional batch, use
 - Ashfield A-13-014: simulated findings on a town-owned bridge.
 - Ashfield A-13-025: a real public report, with verbatim unclassified excerpts.
 
-The reports, inventory, history, work orders and crews are used locally. Public
+The reports, inventory, history, work orders, crews and historical NOAA flood events are used locally. Public
 finding evidence stays public; simulated operational context stays labeled.
 The provided datasets are a December 5, 2026 snapshot; earlier as-of dates are
 rejected to avoid future knowledge. Later dates do not refresh source records.
+
+## Weather-informed recommendations
+
+The Weather-informed follow-up panel appears above the findings. It screens
+Flood, Flash Flood and Coastal Flood events after the selected inspection and
+ending by the review date. Nearby matches use a 10 km radius to NOAA event start
+points; missing coordinates allow explicitly labeled county-only matches.
+Recommendations ask an engineer to verify whether later inspection covered
+potential flood exposure. Water crossings receive channel/foundation/scour review
+context; other crossings receive drainage/approach context. Report severity and
+urgent routing are preserved.
+
+Expand Weather evidence and sources for verbatim narratives, dates, distances,
+NOAA event links and View exact source row. The latter opens the saved CSV row,
+record number, bridge location and source hashes from the validated packet.
+Generated proposal.md contains the same recommendations and citations.
+
+The storm file was downloaded December 3, 2026; its latest recorded event is
+August 13, 2026. It is historical data with incomplete temporal/spatial coverage,
+not live weather or a forecast. Matching does not establish damage or inundation;
+absence of a match does not establish that flooding never occurred.
 
 ## Review a report
 

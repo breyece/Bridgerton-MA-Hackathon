@@ -12,7 +12,7 @@ All run IDs use lowercase kebab-case. All dates are ISO 8601; report pages are
 | crews.json | same-district simulated crew rows |
 | findings.json | current and optional prior extraction records |
 | reconciliation.json | one comparison per finding, missing prior findings, warnings and work-order context |
-| proposal.json | awaiting-engineer-review, sorted actions, warnings, dispatch_permitted false, estimated_cost null |
+| proposal.json | awaiting-engineer-review, sorted actions, warnings, dispatch_permitted false, estimated_cost null; weather screening with recommendations, cited exact storm rows, location matching, source hashes and coverage caveats |
 | check.json | dependencies and canonical artifact hashes, checked_at |
 | decision.json | reviewer, decision, rationale, recorded_at, packet_sha256, dispatch_permitted false |
 

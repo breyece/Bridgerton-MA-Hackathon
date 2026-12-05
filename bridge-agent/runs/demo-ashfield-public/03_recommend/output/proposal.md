@@ -13,6 +13,18 @@ Generated view of the JSON beside this file; edit the implementation and rerun t
 - Public narrative extraction is a set of verbatim candidates, not an exhaustive engineering assessment. Severity, urgency and quantities require engineer interpretation.
 - Inventory owner code is 03, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew.
 
+## Weather-informed follow-up
+
+Screened floods after the selected report (2025-03-31) through 2026-12-05, within 10 km or county-only where coordinates are unavailable.
+
+Source: [PUBLIC_storm_events.csv](../../../../../data/bridges/PUBLIC_storm_events.csv), NOAA NCEI (PUBLIC), downloaded 2026-12-03; latest recorded event date in this file: 2026-08-13. [NOAA source archive](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/).
+
+Bridge coordinates, crossing and scour code: [DERIVED_bridges.csv](../../../../../data/bridges/DERIVED_bridges.csv), structure `A130250FJMUNNBI`.
+
+No matching post-report flood events were found in the supplied records.
+
+Historical NOAA data from the supplied pack, not a live feed or forecast. Event points and county matches do not establish bridge inundation or damage. No matching record does not establish that no flooding occurred. Later inspections may exist outside this review.
+
 ## F001 - Item 58.2 - Deck Condition
 
 **Unclassified / Unclassified** - no-prior-report.

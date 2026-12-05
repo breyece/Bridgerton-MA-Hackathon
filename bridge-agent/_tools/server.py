@@ -81,6 +81,15 @@ class ReviewApp:
                 "image_url": f"/api/reviews/{run_id}/page/1.png?source={source}",
                 "pdf_url": f"/api/reviews/{run_id}/report?source={source}#page=1"}
 
+    def weather_evidence(self, run_id, event_id):
+        proposal = bridge.require_stage(self.run(run_id), 2)
+        weather = proposal["weather"]
+        event = next((e for e in weather["events"] if e["event_id"] == event_id), None)
+        if event is None:
+            raise FileNotFoundError("This weather event is not cited in the review.")
+        return {"source": weather["source"], "inventory_source": weather["inventory_source"],
+                "bridge_location": weather["bridge_location"], "event": event, "limitation": weather["limitation"]}
+
     def summary(self, run):
         manifest = bridge.read_json(run / "input.json")
         inventory = bridge.read_json(run / "inventory.json")
@@ -234,6 +243,8 @@ def handler_for(app):
                     elif match := re.fullmatch(r"/api/reviews/([a-z0-9-]+)/report-context", parsed.path):
                         source = parse_qs(parsed.query).get("source", ["prior"])[0]
                         self.reply(200, app.report_context(match[1], source))
+                    elif match := re.fullmatch(r"/api/reviews/([a-z0-9-]+)/weather/([0-9]+)", parsed.path):
+                        self.reply(200, app.weather_evidence(match[1], match[2]))
                     elif match := re.fullmatch(r"/api/reviews/([a-z0-9-]+)/evidence/(F\d+)", parsed.path):
                         source = parse_qs(parsed.query).get("source", ["current"])[0]
                         self.reply(200, app.evidence(match[1], match[2], source))

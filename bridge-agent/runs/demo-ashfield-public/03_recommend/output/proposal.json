@@ -411,6 +411,40 @@
       "constraint": "Urgency and severity were not inferred from narrative text."
     }
   ],
+  "weather": {
+    "inspection_date": "2025-03-31",
+    "as_of": "2026-12-05",
+    "radius_km": 10,
+    "event_types": [
+      "Flood",
+      "Flash Flood",
+      "Coastal Flood"
+    ],
+    "matched_count": 0,
+    "latest_recorded_event_date": "2026-08-13",
+    "bridge_location": {
+      "latitude": 42.51048611111111,
+      "longitude": -72.77385,
+      "county_code": "011",
+      "feature_crossed": "WATER SOUTH RIVER",
+      "scour_code": "4"
+    },
+    "events": [],
+    "recommendations": [],
+    "limitation": "Historical NOAA data from the supplied pack, not a live feed or forecast. Event points and county matches do not establish bridge inundation or damage. No matching record does not establish that no flooding occurred. Later inspections may exist outside this review.",
+    "source": {
+      "path": "../../../data/bridges/PUBLIC_storm_events.csv",
+      "sha256": "50882c3fc0af0a2c08d075438ce38218d1251796369e138eb2cb58291e96bf50",
+      "provenance": "PUBLIC",
+      "publisher": "NOAA NCEI Storm Events Database, Massachusetts, 2015-2026",
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+      "downloaded": "2026-12-03"
+    },
+    "inventory_source": {
+      "path": "../../../data/bridges/DERIVED_bridges.csv",
+      "sha256": "caf48bcbc80f5af5a0bf3ee842c8e7d81304ef2c1b6bbf02e3be4865f02f963c"
+    }
+  },
   "warnings": [
     "No previous report was available; findings cannot be called new defects.",
     "Public narrative extraction is a set of verbatim candidates, not an exhaustive engineering assessment. Severity, urgency and quantities require engineer interpretation.",

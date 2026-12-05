@@ -20,7 +20,8 @@ are served. Canonical artifacts remain owned by the Python workflow.
    independent. Ambiguous matches remain unhighlighted. If no earlier finding
    matches, the previous report's first page is shown as unhighlighted context.
    Other earlier findings retain their individual source controls.
-3. Create another review from the report catalog or record a named decision,
+3. Inspect Weather-informed follow-up above the findings: flood events after the selected report, location matching, source narratives, NOAA links and exact CSV rows.
+4. Create another review from the report catalog or record a named decision,
    rationale and evidence-review acknowledgement against the displayed packet.
 
 ## Outputs

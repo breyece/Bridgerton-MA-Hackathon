@@ -15,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from extraction import ReviewError, extract, normalize, verify_evidence
+from weather import screen_weather
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent
@@ -186,6 +187,8 @@ def dependencies(run, index):
     paths = [run / "input.json", ROOT / "_shared" / "rules.json", ROOT / "_tools" / "bridge.py", ROOT / "_tools" / "extraction.py", run / STAGES[index] / "CONTEXT.md"]
     paths += [ROOT / "_shared" / name for name in ("rules.md", "schema.md")]
     paths += [run / name for name in ("inventory.json", "history.json", "work-orders.json", "crews.json")]
+    if index == 2:
+        paths += [ROOT / "_tools" / "weather.py", DATA / "PUBLIC_storm_events.csv", DATA / "SOURCES.csv"]
     for earlier in range(index):
         paths += [run / STAGES[earlier] / "output" / name for name in (ARTIFACTS[earlier], "check.json", "check.md")]
     return {relative(path, run): digest(path) for path in paths}
@@ -378,13 +381,18 @@ def recommend_stage(run):
     rules = read_json(ROOT / "_shared" / "rules.json")
     crews = read_json(run / "crews.json")
     current = extracted["current"]
+    inventory = next(r for r in rows("DERIVED_bridges.csv") if r["STRUCTURE_NUMBER_008"] == manifest["structure_number"])
+    weather = screen_weather(inventory, current["inspection_date"], manifest["as_of"], rows("PUBLIC_storm_events.csv"), rules)
+    catalog = next(r for r in rows("SOURCES.csv") if r["FILE"] == "PUBLIC_storm_events.csv")
+    weather["source"] = {**source_ref(DATA / "PUBLIC_storm_events.csv", run), "provenance": "PUBLIC", "publisher": catalog["SOURCE"], "url": catalog["URL"], "downloaded": catalog["DOWNLOADED"]}
+    weather["inventory_source"] = manifest["sources"]["DERIVED_bridges.csv"]
     changes = {c["finding_id"]: c for c in reconciled["changes"]}
     actions = []
     for finding in current["findings"]:
         action = recommend_action(finding, crews, manifest["as_of"], rules, reconciled["inventory"]["OWNER_022"] == "01")
         actions.append({"finding_id": finding["id"], "severity": finding["severity"], "urgency": finding["urgency"], "change": changes[finding["id"]]["change"], "evidence": finding["evidence"], **action})
     actions.sort(key=lambda a: (rules["attention_order"].index(a["severity"]), rules["urgency_order"].index(a["urgency"]), a["finding_id"]))
-    record = {"status": "awaiting-engineer-review", "structure_number": current["structure_number"], "provenance": current["provenance"], "as_of": manifest["as_of"], "actions": actions, "warnings": reconciled["warnings"], "dispatch_permitted": False, "estimated_cost": None}
+    record = {"status": "awaiting-engineer-review", "structure_number": current["structure_number"], "provenance": current["provenance"], "as_of": manifest["as_of"], "actions": actions, "weather": weather, "warnings": reconciled["warnings"], "dispatch_permitted": False, "estimated_cost": None}
     if len(actions) != len(current["findings"]) or len({a["finding_id"] for a in actions}) != len(actions):
         raise ReviewError("Action proposal lost or duplicated a finding.")
     for action in actions:
@@ -401,6 +409,19 @@ def recommend_stage(run):
     text += f"**Awaiting engineer review. No work dispatched.** Review as of {manifest['as_of']}.\n\n"
     for warning in record["warnings"]:
         text += f"- {warning}\n"
+    text += "\n## Weather-informed follow-up\n\n"
+    text += f"Screened floods after the selected report ({current['inspection_date']}) through {manifest['as_of']}, within {weather['radius_km']:g} km or county-only where coordinates are unavailable.\n\n"
+    text += f"Source: [PUBLIC_storm_events.csv]({relative(DATA / 'PUBLIC_storm_events.csv', output)}), NOAA NCEI (PUBLIC), downloaded {catalog['DOWNLOADED']}; latest recorded event date in this file: {weather['latest_recorded_event_date'] or 'unknown'}. [NOAA source archive]({catalog['URL']}).\n\n"
+    text += f"Bridge coordinates, crossing and scour code: [DERIVED_bridges.csv]({relative(DATA / 'DERIVED_bridges.csv', output)}), structure `{manifest['structure_number']}`.\n\n"
+    for recommendation in weather["recommendations"]:
+        text += f"- **{recommendation['action']}** {recommendation['reason']} Evidence: NOAA events {', '.join(recommendation['event_ids'])}.\n"
+    if not weather["recommendations"]:
+        text += "No matching post-report flood events were found in the supplied records.\n"
+    for event in weather["events"]:
+        match = f"{event['distance_km']:g} km from bridge to reported event point" if event["distance_km"] is not None else "county-only match; distance unknown"
+        text += f"\n### [NOAA event {event['event_id']}]({event['noaa_url']}) — {event['event_type']}, {event['date']}\n\n{event['area']}; {match}. CSV data record {event['record_number']} (excluding header), EVENT_ID={event['event_id']}.\n\n"
+        text += "Event narrative (verbatim):\n\n" + "\n".join("> " + line for line in (event["source_row"].get("EVENT_NARRATIVE") or "No event narrative supplied.").splitlines()) + "\n"
+    text += f"\n{weather['limitation']}\n"
     for action in actions:
         finding = findings[action["finding_id"]]
         text += f"\n## {action['finding_id']} - {finding['component']}\n\n"
@@ -476,6 +497,7 @@ def finding_context(run, finding_id):
     if (run / STAGES[2] / "output" / ARTIFACTS[2]).exists():
         proposal = require_stage(run, 2)
         record["action"] = next(a for a in proposal["actions"] if a["finding_id"] == finding_id)
+        record["weather"] = {k: proposal["weather"][k] for k in ("recommendations", "source", "limitation")}
     rendered = json.dumps(record, indent=2, ensure_ascii=False)
     if len(rendered.encode("utf-8")) > 24000:
         raise ReviewError("Finding context exceeds 24,000 bytes. Split the narrative extraction before loading it into a model.")

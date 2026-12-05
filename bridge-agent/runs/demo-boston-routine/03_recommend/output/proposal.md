@@ -13,6 +13,58 @@ Generated view of the JSON beside this file; edit the implementation and rerun t
 - Inspection findings are SIMULATED, not real conditions of this bridge.
 - Inventory owner code is 21, not State Highway Agency (01). Confirm owner and delivery responsibility before using a MassDOT crew.
 
+## Weather-informed follow-up
+
+Screened floods after the selected report (2020-04-18) through 2026-12-05, within 10 km or county-only where coordinates are unavailable.
+
+Source: [PUBLIC_storm_events.csv](../../../../../data/bridges/PUBLIC_storm_events.csv), NOAA NCEI (PUBLIC), downloaded 2026-12-03; latest recorded event date in this file: 2026-08-13. [NOAA source archive](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/).
+
+Bridge coordinates, crossing and scour code: [DERIVED_bridges.csv](../../../../../data/bridges/DERIVED_bridges.csv), structure `B161294VMMBTNBI`.
+
+- **Ask the responsible engineer whether flood-related drainage and approach-road exposure needs a follow-up inspection.** 33 flood event point(s) within 10 km occurred after the selected report. Verify any later inspection or repairs before deciding. Evidence: NOAA events 1261888, 1261886, 1261883, 1261877, 1179746.
+
+### [NOAA event 1261888](https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=1261888) — Flash Flood, 2025-07-10
+
+NORFOLK; 8.63 km from bridge to reported event point. CSV data record 6582 (excluding header), EVENT_ID=1261888.
+
+Event narrative (verbatim):
+
+> In Quincy, I-93 northbound was closed due to flooding in the Furnace Brook area.
+
+### [NOAA event 1261886](https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=1261886) — Flash Flood, 2025-07-10
+
+NORFOLK; 6.32 km from bridge to reported event point. CSV data record 6568 (excluding header), EVENT_ID=1261886.
+
+Event narrative (verbatim):
+
+> In Milton, flooding on I-93 southbound was up to the guardrail.
+
+### [NOAA event 1261883](https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=1261883) — Flash Flood, 2025-07-10
+
+NORFOLK; 7.89 km from bridge to reported event point. CSV data record 6496 (excluding header), EVENT_ID=1261883.
+
+Event narrative (verbatim):
+
+> In Milton, Lincoln St was flooded and impassable.
+
+### [NOAA event 1261877](https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=1261877) — Flash Flood, 2025-07-10
+
+NORFOLK; 8.63 km from bridge to reported event point. CSV data record 6504 (excluding header), EVENT_ID=1261877.
+
+Event narrative (verbatim):
+
+> In Quincy, significant flooding was occurring on the southeast Expressway.
+
+### [NOAA event 1179746](https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=1179746) — Flash Flood, 2024-06-26
+
+SUFFOLK; 2.31 km from bridge to reported event point. CSV data record 6302 (excluding header), EVENT_ID=1179746.
+
+Event narrative (verbatim):
+
+> In Boston, an underpass was flooded at Columbia Rd and Ceylon St.
+
+Historical NOAA data from the supplied pack, not a live feed or forecast. Event points and county matches do not establish bridge inundation or damage. No matching record does not establish that no flooding occurred. Later inspections may exist outside this review.
+
 ## F002 - SUPER / Diaphragms
 
 **Severe / ASAP** - newly-documented.

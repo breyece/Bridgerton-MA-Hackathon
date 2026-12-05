@@ -125,6 +125,40 @@
       "constraint": "Routine crews are not assigned to structural repair, bearing replacement or scour countermeasures."
     }
   ],
+  "weather": {
+    "inspection_date": "2023-07-25",
+    "as_of": "2026-12-05",
+    "radius_km": 10,
+    "event_types": [
+      "Flood",
+      "Flash Flood",
+      "Coastal Flood"
+    ],
+    "matched_count": 0,
+    "latest_recorded_event_date": "2026-08-13",
+    "bridge_location": {
+      "latitude": 42.55475,
+      "longitude": -72.80761111111111,
+      "county_code": "011",
+      "feature_crossed": "WATER UPPR BR CLESSON BK",
+      "scour_code": "8"
+    },
+    "events": [],
+    "recommendations": [],
+    "limitation": "Historical NOAA data from the supplied pack, not a live feed or forecast. Event points and county matches do not establish bridge inundation or damage. No matching record does not establish that no flooding occurred. Later inspections may exist outside this review.",
+    "source": {
+      "path": "../../../data/bridges/PUBLIC_storm_events.csv",
+      "sha256": "50882c3fc0af0a2c08d075438ce38218d1251796369e138eb2cb58291e96bf50",
+      "provenance": "PUBLIC",
+      "publisher": "NOAA NCEI Storm Events Database, Massachusetts, 2015-2026",
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+      "downloaded": "2026-12-03"
+    },
+    "inventory_source": {
+      "path": "../../../data/bridges/DERIVED_bridges.csv",
+      "sha256": "caf48bcbc80f5af5a0bf3ee842c8e7d81304ef2c1b6bbf02e3be4865f02f963c"
+    }
+  },
   "warnings": [
     "Report is 1229 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
     "Inspection findings are SIMULATED, not real conditions of this bridge.",

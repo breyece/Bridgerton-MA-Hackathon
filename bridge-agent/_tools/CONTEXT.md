@@ -1,6 +1,7 @@
 # Tools - local execution and validation
 
 - [bridge.py](bridge.py): initialization, the three stages, decisions and queue.
+- [weather.py](weather.py): historical flood screening and exact event evidence.
 - [extraction.py](extraction.py): structured-table and public-remarks adapters.
 - [server.py](server.py): localhost-only frontend/API, serving the saved reviews
   and recording human decisions through the existing workflow.

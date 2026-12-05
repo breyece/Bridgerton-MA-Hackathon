@@ -13,5 +13,10 @@
   "specialist_keywords": ["beam", "girder", "pier", "abutment", "scour", "undermin", "bearing", "section loss", "weld", "structural", "rebar"],
   "winter_start_month": 12,
   "winter_end_month": 3,
-  "report_age_warning_days": 730
+  "report_age_warning_days": 730,
+  "weather": {
+    "event_types": ["Flood", "Flash Flood", "Coastal Flood"],
+    "radius_km": 10,
+    "max_events": 5
+  }
 }

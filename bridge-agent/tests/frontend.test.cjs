@@ -82,6 +82,24 @@ test("finding view shows critical evidence with an exact on-page highlight", asy
   assert.equal(node("#evidence-viewport").scrollTop,0);
 });
 
+test("weather recommendations expose NOAA and exact-row evidence without rendering source HTML", () => {
+  const {ui,node} = harness();
+  ui.state.detail=detailFixture();
+  const weather=ui.state.detail.proposal.weather;
+  assert.ok(weather.events.length);
+  weather.events[0].source_row.EVENT_NARRATIVE='<script>alert("weather")</script>';
+  ui.renderDetail();
+  const markup=node("#main").innerHTML;
+  assert.match(markup,/Weather-informed follow-up/);
+  assert.match(markup,/drainage and approach-road/);
+  assert.match(markup,/PUBLIC_storm_events.csv/);
+  assert.match(markup,/View exact source row/);
+  assert.match(markup,new RegExp(`/weather/${weather.events[0].event_id}`));
+  assert.match(markup,/eventdetails.jsp\?id=/);
+  assert.match(markup,/&lt;script&gt;/);
+  assert.doesNotMatch(markup,/<script>alert/);
+});
+
 test("an unlocated quote displays its limitation instead of a guessed region", async () => {
   const {ui,node,network}=harness();
   ui.state.detail=detailFixture(); ui.state.finding="F005"; ui.renderFinding();

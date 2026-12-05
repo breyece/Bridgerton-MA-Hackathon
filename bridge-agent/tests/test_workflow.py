@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "_tools"))
@@ -48,6 +49,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(proposal["provenance"], "SIMULATED")
         self.assertEqual(bridge.status(run), "awaiting-engineer-review")
         self.assertIsNone(proposal["estimated_cost"])
+        weather = proposal["weather"]
+        self.assertEqual(weather["source"]["sha256"], bridge.digest(bridge.DATA / "PUBLIC_storm_events.csv"))
+        self.assertEqual(weather["source"]["provenance"], "PUBLIC")
+        self.assertGreater(weather["matched_count"], 0)
+        proof = bridge.read_json(run / "03_recommend/output/check.json")
+        self.assertTrue(any(k.endswith("PUBLIC_storm_events.csv") for k in proof["dependencies"]))
 
     def test_fabricated_quote_rejected(self):
         extraction, _ = extract(self.report, bridge.rows("DERIVED_bridges.csv"))
@@ -103,6 +110,20 @@ class WorkflowTests(unittest.TestCase):
         report.write_bytes(report.read_bytes() + b"\nchanged\n")
         with self.assertRaisesRegex(ReviewError, "Source changed"):
             bridge.require_stage(run, 2)
+
+    def test_changed_weather_source_invalidates_recommendation(self):
+        data = self.runs / "data"
+        data.mkdir()
+        for name in ("DERIVED_bridges.csv", "DERIVED_rating_history.csv", "SIMULATED_work_orders.csv",
+                     "SIMULATED_crews_calendar.csv", "PUBLIC_storm_events.csv", "SOURCES.csv"):
+            shutil.copyfile(bridge.DATA / name, data / name)
+        with patch.object(bridge, "DATA", data):
+            run = self.new()
+            self.complete(run)
+            storms = data / "PUBLIC_storm_events.csv"
+            storms.write_bytes(storms.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ReviewError, "stale"):
+                bridge.require_stage(run, 2)
 
     def test_review_bound_to_packet_and_cannot_be_overwritten(self):
         run = self.new()
