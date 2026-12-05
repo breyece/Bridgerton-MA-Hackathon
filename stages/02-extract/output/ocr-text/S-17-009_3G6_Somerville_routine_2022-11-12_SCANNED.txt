@@ -1,0 +1,79 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED
+FORMAT)
+
+ROUTINE INSPECTION
+BR. DEPT. NO. ‘BAN. CITY/TOWN: 8 - STRUCTURE NO. INSPECTION DATE ‘2-DIST
+$:17-009 306 SOMERVILLE $170083G600T634 NOV 12, 2022 of
+7 - FACILITY CARRIED 06 - FEATURES INTERSECTED 27-YR BUILT 106 - YA REBUIL¥3 - STRUCTURE TYPE
+HWY SYCAMORE ST RR MBTAEMAR 1902 2006 Prestressed conerete Box beam or girders
+= multiple
+22- OWNER 29-ADT 109 - % TRUCKS | 19-DETOUR (km) | 41-STATUS 113 - SCOUR CRIT.
+State Highway Agency 1160 " 2 A N
+TEAM LEADER INSPECTOR ‘CONSULTANT / UNIT WEATHER: TEMP (air)
+Byrne ‘A Castollanos, P.. | Pioneer Valley Structures LLG (fictional) Overcast 76
+CONDITION RATINGS (NBI 0-9)
+‘Tem COMPONENT RATING CONDITION:
+58 DECK 7 ‘000
+59 ‘SUPERSTRUCTURE 7 00D
+6 ‘SUBSTRUCTURE 5 FAR
+a CHANNEL & CHANNEL PROTECTION N NOT APPLICABLE
+2 ‘CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT / ELEMENT DESCRIPTION arty SEVERITY | URGENCY
+1 | DECK Deck Spall with exposed rebar in wheel paths 3208F | Minor Schedule
+2 | SUPER /Beamsiorders Paint system falod; active corrosion at fascia beams 4SLF Minor Schedule
+3. | SUB /Abuments Spalied bridge seat; bearing area reduced 4078F | Moderate | Prioritize
+4 [/SuB/Piers Pier cap spaling with exposed rebar 4535F | Moderate _| Priontize
+
+‘Severity: Minor / Moderate / Severe / Critical. Urgency: Immediate (!) - act now, notify District Bridge Engineer; ASAP (A) - within weeks; Priaiize (P) - next
+maintenance cycie; Schedule (S) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Spalls
+with exposed rebar in wheel paths (approximately 320 SF).
+
+SUPERSTRUCTURE: Overall the superstructure is in good condition. Beams/girders: Paint system tailed; active corrosion at fascia
+beams (approximately 43 LF).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in fair condition.
+Abutments: Spalled bridge seat; bearing area reduced (approximately 407 SF). Piers: Pier cap spalling with exposed rebar
+(approximately 453 SF).
+
+RECOMMENDATIONS
+
++ Continue inspections at the current frequency of 24 months.
+
+PHOTO LOG
+
+[Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of hwy sycamore st looking north
+
+[Photo 2 - image not included in hackathon dataset)
+
+Photo 2: Elevation view from the upstream side,
+
+[Photo 3 - image not included in hackathon dataset)
+
+Photo 3: Deck: Spalis with exposed rebar in wheel paths
+
+[Photo 4 - image not included in hackathon dataset}
+
+Photo 4: Beamsigirders: Paint system falled: active corrosion at fascia beams
+
+[Photo 5 - image not included in hackathon dataset)
+
+Photo 5: Abutments: Spalled bridge seat; bearing area reduced
+
+[Photo 6 - image not included in hackathon dataset)
+
+Photo 6: Piers: Pier cap spalling with exposed rebar
+
+SKETCHES
+
+Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by K. Byrne for the District Bridge Inspection Engineer. Reviewed: Date:
+
+SIMULATED report forthe Agents for Owners hackathon (Ose §, 2028). Bridge identity and NB ralings ate red: ndings and narrative are synthe PAGES

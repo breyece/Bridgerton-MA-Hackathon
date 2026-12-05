@@ -76,8 +76,9 @@ Slots never start before the day after `BOOKED_THROUGH`, never exceed weekly hou
 
 ## What is not in this build
 
-- OCR of the 10 scanned reports. They are on the ingest manifest and out of the 307. The next pass should compare engines and label any rows OCR, lower confidence, for the dispatcher.
 - The 9 real public inspection reports. Different form. Not mixed into the simulated work-order test.
+
+Scanned reports are in the queue. The bake-off is `docs/ocr-eval.md`. OCRmyPDF’s sidecar text won. Those cards are labeled OCR, lower confidence, and they are not part of the 235.
 - The desk does not write `stages/07-dispatch/output/approved.csv`. Export the log if you want that queue on disk.
 
 ## Three-minute path

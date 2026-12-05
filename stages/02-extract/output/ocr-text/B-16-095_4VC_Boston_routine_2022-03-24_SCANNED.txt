@@ -1,0 +1,85 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED
+
+FORMAT)
+
+ROUTINE INSPECTION
+BR.DEPT.NO. | B..N. | CITYTOWN 8. STRUCTURE NO. INSPECTION DATE. 2- DIST
+816-095 ave BOSTON B160954VCMBTNBI ‘MAR 24, 2022 06
+
+07 - FACILITY CARRIED
+
+06 - FEATURES INTERSECTED
+
+27-YR BULLY
+
+106 - YR REBUJL¥3 - STRUCTURE TYPE
+
+HWY CENTRE ST COME! AMTRAK/MBTA & ORNG 1982 : Concrete continuous Frame
+22- OWNER 29- ADT 109 -% TRUCKS | 19-DETOUR (km) | 41-StaTUS | 113- SCOUR CRIT,
+Other State Agencies 5400 13 0 A N
+‘TEAM LEADER INSPECTOR CONSULTANT / UNIT WEATHER TEMP (air)
+R. Thibodeau, P.E. ‘A Castellanos, P.E. | Pioneer Valley Structures LLC (fictional) Light rain 90 F
+CONDITION RATINGS (NBI 0-9)
+tem | COMPONENT RATING _ | CONDITION
+58 DECK 6 SATISFACTORY
+58 ‘SUPERSTRUCTURE 6 SATISFACTORY
+60 ‘SUBSTRUCTURE 7 ‘00D
+6 CHANNEL & CHANNEL PROTECTION N NOT APPLICABLE
+2 CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT / ELEMENT | DESCRIPTION ary Severity | URGENCY
+1. | DECK / Deck ‘Spalls with exposed rebar in wheel paths 548 SF Minor ‘Schedule
+2. | SUPER / Diaphragms Diaphragm connections with rusted through bolts 14 EA Minor Schedule
+3 | SUB/ Abutments Spalled bridge seat; bearing area reduced 511 SF Minor ‘Schedule
+
+Severity: Minor / Moderate / Severe / Critical. Urgency: Immediate () - act now, notify District Bridge Engineer; ASAP (A) - within weeks; Prioritize (P) - next
+maintenance cycle: Schedule (S) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reintorced concrete deck with a bituminous wearing surface. Overall the deck is in satistactory condition. Deck:
+Spalls with exposed rebar in wheel paths (approximately 548 SF).
+
+SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with
+tusted-through bolts (approximately 14 EA).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good
+condition. Abutments: Spallled bridge seat; bearing area reduced (approximately 511 SF).
+
+RECOMMENDATIONS
+
+* Continue inspections at the current frequency of 24 months.
+
+PHOTO LOG
+
+[Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of hwy centre st looking west.
+
+[Photo 2 - image not included in hackathon dataset)
+
+Photo 2: Elevation view from the upstream side,
+
+[Photo 3 - image not included in hackathon dataset)
+
+Photo 3: Deck: Spalis with exposed rebar in whee! paths
+
+[Photo 4 - image not included in hackathon dataset)
+
+Photo 4: Diaphragms: Diaphragm connections with rusted-through bolts
+
+[Photo 5 - image not included in hackathon datase)
+
+Photo §: Abutments: Spalled bridge seat; bearing area reduced
+
+SKETCHES
+
+Sketch 1. Bridge orientation and span fayout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by R. Thibodeau, P.E. for the District Bridge Inspection Engineer. Reviewed: Date:
+
+SIMULATED report for the Agants for Gwners hackathon (Dee 5
+
+028), Bridge i
+
+PAGE4

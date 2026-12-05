@@ -1,0 +1,85 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED.
+
+FORMAT)
+ROUTINE INSPECTION
+
+BR.DEPT.NO. | BN. | CiTYTOWN &- STRUCTURE NO. INSPECTION DATE, 2- DIST
+816.586 58K BOSTON B1658658KMPANBI MAR 13, 2023 06
+07- FACILITY CARRIED 06 - FEATURES INTERSECTED 27-YR BUILT] 106 - YR REBUIL¥3 - STRUCTURE TYPE
+1 90 EB & RPIANB, HWY SR-14 2003 Prestressed concrete continvous Box
+beam or gitders - single or spread.
+22- OWNER 29-ADT 109-% TRUCKS | 19-DETOUR (km) | 41-sTaTus __| 113-ScouR cArT.|
+State Highway Agency 0 0 0 A N
+TEAM LEADER: INSPECTOR CONSULTANT UNIT WEATHER TEMP (air)
+R. Thibodeau, P.E ‘A.Castellanos, P-E._| Pioneer Valley Structures LLC (fictional) Overcast 46F
+CONDITION RATINGS (NBI 0-9)
+tem | COMPONENT RATING | CONDITION
+58 DECK 7 ‘oop
+59 SUPERSTRUCTURE 7 GOOD
+60 ‘SUBSTRUCTURE 7 ‘GOOD
+6 CHANNEL & CHANNEL PROTECTION N NOT APPLICABLE
+@ CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT/ELEMENT | DESCRIPTION ary severity | URGENCY
+1 | DECK? Deck Map cracking and etfiorescence on underside 258SF | Minor Schedule
+2 | SUPER / Bearings Bearings frozen and tipped; masonry plate corroded 26 EA Minor ‘Schedule
+3 | SUB / Abuiments Vertical cracks with efflorescence at abutment stem aur Minor ‘Schedule
+4 | DECK? Signs Gratfiti on east parapet; object marker sign faded. 2EA Minor immediate
+
+Severity: Minor / Moderate / Severe / Critical. Urgency: Immediate (I) - act now, notify District Bridge Engineer; ASAP (A) - within weeks: Prioritize (P) - next
+‘maintenance cycle: Schedule (S) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reinforced conerete deck with a bituminous wearing surface. Overall the deck is in good condition. Deck: Map
+cracking and efflorescence on underside (approximately 258 SF). Signs: Graffiti on east parapet; object marker sign faded.
+(approximately 2 EA).
+
+‘SUPERSTRUCTURE: Overall the superstructure is in good condition. Bearings: Bearings frozen and tipped; masonry plate corroded
+(approximately 26 EA).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good
+condition. Abutments: Vertical cracks with efflorescence at abutment stem (approximately 43 LF).
+
+RECOMMENDATIONS
+
++ Immediate: address signs - Graffiti on east parapet; object marker sign faded.
++ Continue inspections at the current frequency of 24 months.
+
+SIMULATED report for the Agents for Ownors hackathon (Dee §, 2026), Bridge Went and NBI ratings are real: ncings and rartative ate synthet PAGE?
+PHOTO LOG
+
+{Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of | 90 eb & rptanb looking south,
+
+{Photo 2 - image not included in hackathon dataset}
+
+Photo 2: Elevation view from the upstream side.
+
+{Photo 3 -image not included in hackathon dataset
+
+Photo 3: Deck: Map cracking and attlorescence on underside:
+
+[Photo 4 - image not included in hackathon dataset)
+
+Photo 4: Bearings: Bearings frozen and tipped; masonry plate corroded
+
+[Photo 5 - image not included in hackathon dataset]
+
+Photo 5: Abutments: Vertical cracks with efflorescence at abutment stem
+
+[Photo 6 - image not included in hackathon dataset)
+
+Photo 6: Signs: Graff on east parapet; object marker sign faded.
+
+SKETCHES
+
+Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by R. Thibodeau, P.E. for the District Bridge Inspection Engineer. Reviewed: Date:
+
+SIMULATED report forthe Agonts for Owners hackathon (0
+
+Bridge identity ard NB rat real: findings and narrative are synthebe PAGES
+

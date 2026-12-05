@@ -1,0 +1,83 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED.
+
+FORMAT)
+ROUTINE INSPECTION
+BR.DEPT.NO. | BLN. crryTowN 8 - STRUCTURE NO. INSPECTIONDATE | 2-DIST |
+816-649 316 BOSTON 181664991GD0TNI DEG 14, 2024 6
+07 - FACILITY CARRIED 06 - FEATURES INTERSECTED 27-YR BUILT, 106- YR REBU|L¥S - STRUCTURE TYPE
+HWY MASS AV GONN ‘OTHER RELIEF 2000 Prestressed concrete continuous
+‘Stringer/mult-beam or gicder
+22- OWNER 29- ADT 409-% TRUCKS | 19- DETOUR (km) | 41-STATUS | 113-SCOUR AIT,
+‘State Highoray Agency 42300 5 3 A N
+TEAM LEADER INSPECTOR ‘CONSULTANT / UNIT WEATHER TEMP (air)
+R. Thibodeau, PE. D. Ferreira Pioneer Valley Structures LLC (fictional) Clear oF
+CONDITION RATINGS (NBI 0-9)
+Tem | COMPONENT RATING | CONDITION
+8 DECK é ‘SATISFACTORY
+59 ‘SUPERSTRUCTURE 6 ‘SATISFACTORY
+60 SUBSTRUCTURE 7 ‘008
+a (CHANNEL & CHANNEL PROTECTION w NOT APPLICABLE
+62 CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# [COMPONENT/ELEMENT | DESCRIPTION ary severity | URGENCY
+1. | DECK Railing Raling posts loose; section colision-damaged 34UF Minor ‘Schedule
+2 | SUPER / Diaphragms Diaphragm connections with rusted-through bolts 28EA Winor ‘Schedule
+3 | SUB/Piers Pier cap spalling with exposed rebar 98 SF Minor Schedule
+
+Severity: Minor / Moderate / Severe / Critical. Urgency: immediate (I) - act now, notify District Bridge Engineer: ASAP (A) - within weeks; Priotiize (P) - next
+‘maintenance cycie; Schedule (S) - routine maintenance.
+
+SIMULATED report forthe Agents for Owne
+
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satistactory condition.
+Railing: Railing posts loose; section collision-damaged (approximately 34 LF).
+
+SUPERSTRUCTURE: Overall the superstructure is in satisfactory condition. Diaphragms: Diaphragm connections with
+rusted-through bolts (approximately 24 EA).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overalll the substructure is in good
+condition. Piers: Pier cap spalling with exposed rebar (approximately 98 SF).
+
+RECOMMENDATIONS
+
+* Continue inspections at the current frequency of 24 months.
+
+SIMULATED rope d NEI ratings ave real: findings and navratve are synthat PAGE 2
+
+PHOTO LOG
+
+{Photo 1 - image not included in hackathon dataset}
+
+Photo 1: General view of hay mass av conn looking north.
+
+[Photo 2 - image not included in hackathon dataset)
+
+Photo 2: Elevation view trom the upstream side,
+
+[Photo 3 - image not included in hackathon dataset]
+
+Photo 3: Railing: Railing posts loose: section collision-damaged
+
+[Photo 4 - image not included in hackathon dataset}
+
+Photo 4: Diaphragms: Diaphragm connections with rusted through bolts
+
+{Photo 5 - image not included in hackathon dataset)
+
+Photo 5: Piers: Pier cap spalling with exposed rebar
+
+IMULATED ropor forthe Agents for Owners hackathon (Dee 5, 2028). Bri
+
+SKETCHES
+
+Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by R. Thibodeau, P.E. for the District Bridge Inspection Engineer. Reviewed: Date:
+
+SIMULATED report for the Agents tor Own
+
+5, 2026). Bridge idetty and NBI range are rel: findings and narrative
+
+ynthete PAC

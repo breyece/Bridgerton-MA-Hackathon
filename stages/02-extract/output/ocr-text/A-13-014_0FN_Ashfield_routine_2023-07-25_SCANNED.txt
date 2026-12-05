@@ -1,0 +1,94 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED.
+
+FORMAT)
+ROUTINE INSPECTION
+BR.DEPT.NO. | BLN. | CITYTOWN ‘8 - STRUCTURE NO. INSPECTION DATE 2-DIsT
+A13-014 OFN ‘ASHFIELD ‘A130140FNMUNNBI JUL 25, 2028 ot
+07- FACILITY CARRIED 06 - FEATURES INTERSECTED 27-YR BUILT] 106 - YR REBUIL¥S - STRUCTURE TYPE
+HWY APPLE VALLEY WATER UPPR BR CLESSON BK 1938 Stee! Stringerimutt-beam or girder
+22- OWNER 29--ADT 109-% TRUCKS | 19- DETOUR (km) | 41-STATUS | 113-SCOUR CATT,
+Town or Township Highway Agency | 388 6 8 P 8
+TEAM LEADER INSPECTOR CONSULTANT UNIT WEATHER TEMP (air)
+J. Okator, PLE R. Thibodeau, P.E ‘Northgate Bridge Engineers (fictional) Overcast Gad
+CONDITION RATINGS (NBI 0-9)
+ieM | COMPONENT RATING | CONDITION
+58 DECK 6 ‘SATISFACTORY.
+59 ‘SUPERSTRUCTURE 5 FAIR
+60 ‘SUBSTRUCTURE 7 ‘00D
+6 CHANNEL & CHANNEL PROTECTION 5 FAIR
+2 CULVERT N NOT APPLICABLE.
+DEFICIENCY SUMMARY
+# | COMPONENT) ELEMENT | DESCRIPTION ary Severity | URGENCY
+1 [ DECK / Joints ‘Joint seal tom: debris filed; leaking onto bearings 554 LF Minor Schedule
+2 | SUPER Bearings Bearings frozen and tipped: masonry plate corroded 19EA Moderate | Prioritize
+3. | SUPER Beamsigirders ‘Section loss on bottom flanges near bearings S1EA Moderate | Prioritize
+4 | SUB/Piers Pier cap spalling with exposed rebar 217SF | Minor Schedule
+5. | CHANNEL / Scour Undermining at abutment footing 279 LF Moderate | Prioritize
+6 | CHANNEL /Channol Bank erosion near abutment 294 UF Moderate | Prioritize
+
+‘Severity: Minor / Moderate / Severe / Critical. Urgency: immediate (!) - act now, notify District Bridge Engineer; ASAP (A) - within wooks: Prioritize (P) - next
+
+‘maintenance cycle; Schedule (S) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in satisfactory condition. Joints:
+Joint seal torn; debris-filled; leaking onto bearings (approximately 554 LF).
+
+‘SUPERSTRUCTURE: Overall the superstructure is in fair condition. Bearings: Bearings frozen and tipped; masonry plate corroded
+(approximately 19 EA). Beams/girders: Section loss on bottom flanges near bearings (approximately 31 EA).
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in good
+condition. Piers: Pier cap spalling with exposed rebar (approximately 217 SF).
+
+CHANNEL: Overall the channel is in fair condition. Scour: Undermining at abutment footing (approximately 279 LF). Channel: Bank
+erosion near abutment (approximately 294 LF).
+
+RECOMMENDATIONS
+
++ Continue inspections at the current frequency of 24 months.
+
+PHOTO LOG
+
+[Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of hy apple valey looking east.
+
+[Photo 2 - image not included in hackathon dataset]
+
+Photo 2: Elevation view from the upstream side.
+
+[Photo - image not included in hackathon dataset]
+
+Photo 3: Joints: Joint seal tom; debris-filed: leaking onto bearings
+
+[Photo 4 - image not included in hackathon dataset)
+
+Photo 4: Bearings: Bearings trozen and tipped; masonry plate corroded
+
+[Photo 5 - image not included in hackathon dataset)
+
+Photo 5: Beamsigirders: Section loss on bottom flanges near bearings
+
+{Photo 6 - image not included in hackathon dataset)
+
+Phato 6: Piers: Pier cap spalling with exposed rebar
+
+[Photo 7 - mage not included in hackathon dataset)
+
+Photo 7: Scour: Undermining at abutment footing
+
+[Phato 8 - image not included in hackathon dataset)
+
+Photo 8: Channel: Bank erosion near abutment
+
+ngs and narrative a
+
+SKETCHES
+
+Sketch 1: Bridge orientation and span layout (not included). Sketch 2: Location of deficiencies (not included).
+
+Report prepared by J. Okafor, P.E. for the District Bridge Inspection Engineer. Reviewed: __ Date:
+
+LATED report for he Agents for Owrers hackathon (Dee 5, 2026). ridge Kentty and NBI ratings ate real; fincings and nar
+

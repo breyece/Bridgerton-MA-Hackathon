@@ -87,7 +87,8 @@ function renderPm(commit) {
   const crewRows = DATA.crews.map(c => "<tr><td>" + esc(c.id) + (c.bookable ? "" : " · no calendar") + "</td><td>" + esc(c.backlogHours) + " h</td><td>" + (c.hoursPerWeek == null ? "—" : c.hoursPerWeek) + "</td><td>" + esc(c.bookedThrough || "—") + "</td><td>" + (c.size == null ? "—" : c.size) + "</td></tr>").join("");
   const poorRows = DATA.poorStuck.slice(0, 8).map(p => "<tr><td>" + esc(p.bdept) + "</td><td>" + esc(p.town) + "</td><td>" + p.years + "</td><td>" + (p.lowest == null ? "—" : p.lowest) + "</td><td>" + (p.adt == null ? "—" : p.adt.toLocaleString()) + "</td></tr>").join("");
   const b = S.budgets;
-  return '<section><h2>This sitting</h2><div class="kpis"><div class="tile"><div class="l">Budget committed by approvals</div><div class="n">' + money(commit.total) + '</div><div class="l">Drawn from the pots below. Partial costs (hours without a rate, or a unit that does not match the pay item) are omitted from that line, not invented.</div></div><div class="tile"><div class="l">Crew rate</div><div class="n">' + (rate ? "$" + rate : "—") + '</div><div class="l">' + esc(DATA.budgets.laborLabel) + ". " + esc(DATA.budgets.laborBasis) + '</div></div></div></section>'
+  const value = "235 findings never became a work order. Where a match exists, the median wait is " + k.medianDaysFindingToWorkOrder + " days. A closed order in this log takes " + k.medianDaysWorkOrderToClose + " days. This sitting has committed " + money(commit.total) + ".";
+  return '<section><h2>This sitting</h2><p class="q">' + esc(value) + '</p><div class="kpis"><div class="tile"><div class="l">Budget committed by approvals</div><div class="n">' + money(commit.total) + '</div><div class="l">Allocation minus approved task cost. A line with no unit match is left out, not guessed.</div><div class="trace">Pots in reference/budgets.md. Task dollars from DERIVED_unit_costs.csv and the crew rate.</div></div><div class="tile"><div class="l">Crew rate</div><div class="n">' + (rate ? "$" + rate : "—") + '</div><div class="l">' + esc(DATA.budgets.laborLabel) + ". " + esc(DATA.budgets.laborBasis) + '</div></div></div></section>'
     + '<section><h2>The gap</h2><div class="kpis">' + tiles.map(t => '<article class="tile"><div class="l">' + esc(t[0]) + '</div><div class="n">' + esc(t[1]) + '</div><div class="l">' + esc(t[2]) + '</div><div class="trace">' + esc(t[3]) + '</div></article>').join("") + "</div></section>"
     + '<section><h2>Yearly budget remaining</h2><p class="subsum">Editable allocations. Remaining = allocation minus estimated cost of findings you approved. State bridges draw on the district maintenance line unless you switch them to the statewide program average.</p>'
     + budgetField("district01", "District 1 FY2026 systematic bridge maintenance (STIP 612069)", b.district01, DATA.budgets.districtMaintenanceUrl)
@@ -120,6 +121,17 @@ function chapterFields() {
   return "<h2>Chapter 90 by town</h2><table><thead><tr><th>Town</th><th>FY27 allocation</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>";
 }
 
+function whyFirst(c) {
+  const bits = [];
+  if ((c.triggers || []).includes("SCOUR")) bits.push("the report describes scour or undermining, and a NOAA flood matches that inspection by county or zone name");
+  if ((c.triggers || []).includes("NOWO")) bits.push("no work order of the mapped type was opened on or after the inspection");
+  if ((c.triggers || []).includes("DROP")) bits.push("the lowest NBI rating fell on the latest consecutive years");
+  if ((c.triggers || []).includes("CONTRACT")) bits.push("district crews have no work type for it, so it needs the contractor");
+  if ((c.triggers || []).includes("WINTER")) bits.push("deck concrete or joint work is inside the winter ban");
+  if (!bits.length) bits.push("it is the next raised finding by score");
+  return "This card is first because " + bits.join(", and ") + ". Score " + c.priority + " is health " + c.parts.health + " (finding severity and LOWEST_RATING), exposure " + c.parts.exposure + " (storm and scour), impact " + c.parts.impact + " (ADT_029 and DETOUR_KILOS_019), age " + c.parts.age + " (YEAR_BUILT_027).";
+}
+
 function fieldInputs(c) {
   const f = c.finding;
   const dis = c.state === "Active" || c.state === "Closed" ? "disabled" : "";
@@ -129,7 +141,7 @@ function fieldInputs(c) {
     + '<label class="fact">Qty<input class="txt" data-corr="qty" ' + dis + ' value="' + esc(f.qty) + '"></label>'
     + '<label class="fact">Unit<input class="txt" data-corr="unit" ' + dis + ' value="' + esc(f.unit) + '"></label>'
     + '<label class="fact">Urgency<select class="txt" data-corr="urgency" ' + dis + ">" + ["Immediate", "ASAP", "Prioritize", "Schedule"].map(s => "<option" + (f.urgency === s ? " selected" : "") + ">" + s + "</option>").join("") + "</select></label>"
-    + '<label class="fact">Crew hours<input class="txt" data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" placeholder="' + (c.finding.mappedTypes.length ? "from work-order median" : "no log median") + '"></label></div>';
+    + "</div>";
 }
 
 function factGrid(c, commit) {
@@ -161,25 +173,31 @@ function cardArticle(c, i, commit) {
     + '<button class="btn" type="button" data-a="escalate">Escalate</button>'
     + '<button class="btn" type="button" data-a="reject">Not a finding</button>'
   ) : '<span class="flag">' + esc(c.state) + (S.st[c.id] && S.st[c.id].woId ? " · " + esc(S.st[c.id].woId) : "") + "</span>";
+  const rem = remainingFor(c, commit);
+  const la = lastAction(c);
+  const slot = c.slot || {};
+  const crewShort = slot.ok ? esc(slot.crew) + " · " + fmtDay(slot.date) : "Hours needed before a slot";
   return '<article class="raised' + (i === 0 ? " first" : "") + '" data-id="' + esc(c.id) + '">'
-    + '<p class="why' + (hot ? " hot" : "") + '">' + esc(why) + "</p>"
+    + '<p class="why' + (hot ? " hot" : "") + '">' + esc(why) + (f.ocr ? " · OCR, lower confidence" : "") + "</p>"
     + "<h3 class=\"ttl\">" + esc((f.element ? f.element + " · " : "") + f.desc) + "</h3>"
-    + "<p class=\"by\">" + esc(f.bdept) + " · " + esc(b.town) + " · " + esc(b.facility) + " over " + esc(b.feature) + "</p>"
-    + "<p class=\"q\">" + (c.state === "Raised" ? "Verify the extraction, then approve a work order, defer, or escalate." : esc(c.state)) + "</p>"
-    + '<p class="by"><span class="flag sim">' + (f.ocr ? "OCR · lower confidence · SIMULATED" : "SIMULATED finding") + "</span> "
-    + esc(f.file) + " · page " + esc(f.page) + " · " + esc(f.severity) + " · " + esc(f.urgency)
-    + " · " + (f.mappedTypes.length ? esc(f.mappedTypes.join("; ")) : "No work type in the log (contract)") + "</p>"
-    + fieldInputs(c)
-    + factGrid(c, commit)
-    + '<div class="meta"><span>Score <b>' + c.priority + "</b> · health " + c.parts.health + " exposure " + c.parts.exposure + " impact " + c.parts.impact + " age " + c.parts.age + "</span>"
-    + "<span>" + (b.adt == null ? "" : "<b>" + b.adt.toLocaleString() + "</b> ADT") + "</span>"
-    + "<span>" + (b.detourKm == null ? "" : "detour <b>" + b.detourKm + "</b> km") + "</span>"
-    + '<button class="btn" type="button" data-open>Details</button></div>'
-    + '<div class="acts" style="margin-top:10px">' + controls + "</div></article>";
+    + "<p class=\"by\">" + esc(f.bdept) + " · " + esc(b.town) + " · " + (b.adt == null ? "" : b.adt.toLocaleString() + " daily crossings") + (b.detourKm == null ? "" : " · detour " + b.detourKm + " km") + "</p>"
+    + "<p class=\"q\">" + (c.state === "Raised" ? "Does this match the report?" : esc(c.state)) + "</p>"
+    + (i === 0 && c.state === "Raised" ? "<p class=\"by\">" + esc(whyFirst(c)) + "</p>" : "")
+    + '<p class="by"><span class="flag sim">' + (f.ocr ? "OCR · lower confidence · SIMULATED" : "SIMULATED") + "</span> "
+    + esc(f.file) + " p." + esc(f.page) + " · " + esc(f.severity) + " · " + esc(f.urgency) + "</p>"
+    + (c.state === "Raised" ? '<label class="fact">Crew hours<input class="txt" data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" placeholder="' + (f.mappedTypes.length ? "median from the work-order log" : "no median in the log") + '"></label>' : "")
+    + '<div class="meta"><span>Budget left <b>' + (rem.left == null ? "—" : money(rem.left)) + "</b></span>"
+    + "<span>Cost <b>" + (c.cost.total ? money(c.cost.total) : "partial") + "</b></span>"
+    + "<span>Crew <b>" + crewShort + "</b></span>"
+    + "<span>Last <b>" + (la.latest ? fmtDay(la.latest.date) : "—") + "</b></span>"
+    + '<button class="btn" type="button" data-open>Why and source</button></div>'
+    + '<div class="acts" style="margin-top:12px">' + controls + "</div></article>";
 }
 
 function renderDispatcher(commit) {
-  const raised = STACK.filter(c => c.state === "Raised");
+  const raisedAll = STACK.filter(c => c.state === "Raised");
+  const raised = raisedAll.filter(c => !c.finding.ocr);
+  const ocrRaised = raisedAll.filter(c => c.finding.ocr);
   const key = (S.asOf || "") + "|" + (S.filter || "all");
   if (S.batchKey !== key || !S.batchIds) {
     S.batchIds = E.dayBatch(raised).map(c => c.id);
@@ -198,7 +216,13 @@ function renderDispatcher(commit) {
     html += still.map((c, i) => cardArticle(c, i, commit)).join("");
     html += '<p class="trace">' + still.length + " in this batch · " + raised.length + " still raised in this filter. The day stops at this bridge group.</p>";
   }
-  const rest = STACK.filter(c => c.state !== "Raised");
+  if (ocrRaised.length) {
+    html += "<section><h2>Scanned reports · OCR · lower confidence</h2><p class=\"subsum\">Read from the page image. Check the sentence before you approve. These do not lead the day.</p>";
+    html += ocrRaised.slice(0, 4).map(c => cardArticle(c, 1, commit)).join("");
+    if (ocrRaised.length > 4) html += '<p class="trace">' + (ocrRaised.length - 4) + " more scanned findings are in the stack. Open the next ones from the list below as you clear the day.</p>";
+    html += "</section>";
+  }
+  const rest = STACK.filter(c => c.state !== "Raised" && !c.finding.ocr);
   html += "</section>";
   if (rest.length) {
     html += "<section><h2>Decided</h2><div class=\"list\">" + rest.slice(0, 12).map(c => '<button class="item" type="button" data-id="' + esc(c.id) + '" data-open><div class="tx"><div class="ttl">' + esc(c.finding.bdept) + " · " + esc(c.finding.desc.slice(0, 80)) + '</div><div class="by">' + esc(c.state) + "</div></div><span class=\"pri\">" + c.priority + "</span></button>").join("") + "</div></section>";
@@ -236,7 +260,9 @@ function sheetHTML(c) {
   ].map(([l, v, m]) => '<div class="bar"><span>' + l + '</span><span class="track"><i style="width:' + (v / m * 100) + '%"></i></span><b>' + v + "/" + m + "</b></div>").join("");
   const flood = c.flood ? (c.flood.type + " · " + c.flood.name + " (" + c.flood.czType + ") · " + c.flood.date + (c.flood.where ? " · " + c.flood.where : "")) : "No NOAA flood matched by county name or NWS zone name near this inspection.";
   const la = lastAction(c);
-  return '<p class="why">' + esc(c.top || c.state) + '</p><h2 id="shTitle">' + esc(f.bdept) + " " + esc(b.town) + "</h2>"
+  return '<div data-id="' + esc(c.id) + '"><p class="why">' + esc(c.top || c.state) + '</p><h2 id="shTitle">' + esc(f.bdept) + " " + esc(b.town) + "</h2>"
+    + "<p class=\"q\">" + esc(whyFirst(c)) + "</p>"
+    + "<h2>Extracted text</h2>" + fieldInputs(c)
     + "<p>" + esc(f.desc) + "</p>"
     + "<p class=\"trace\">" + (f.simulated || !f.ocr ? "SIMULATED. " : "") + (f.ocr ? "OCR, lower confidence. " : "") + "Source " + esc(f.folder || "") + "/" + esc(f.file) + " page " + esc(f.page) + ". <a href=\"" + esc(f.sourceUrl || "#") + "\">Report file</a></p>"
     + "<h2>Score " + c.priority + " of 10</h2>" + bars
@@ -248,16 +274,16 @@ function sheetHTML(c) {
     + "<p>NBI Item 96 owner improvement estimate: " + money(b.impCost) + " (TOTAL_IMP_COST_096, thousands × 1,000). That is not the task cost.</p>"
     + "<h2>Last actions</h2><ul>" + la.events.map(e => "<li>" + fmtDay(e.date) + " · " + esc(e.text) + " <span class=\"trace\">" + esc(e.file) + "</span></li>").join("") + "</ul>"
     + (b.grantEligible ? "<p>Small Bridge Program: town-owned and span " + b.spanFt + " ft (10–20). Cap on this desk: " + money(S.budgets.smallBridgeCap) + ".</p>" : "")
-    + "<p><button type=\"button\" class=\"btn\" id=\"closeSheet\">Close</button></p>";
+    + factGrid(c, E.commitments(CARDS, S))
+    + "<p><button type=\"button\" class=\"btn\" id=\"closeSheet\">Close</button></p></div>";
 }
 
 function render() {
   recompute();
   const commit = E.commitments(CARDS, S);
   const k = DATA.kpis;
-  const liveGap = E.noWorkOrderCount(STACK.length === CARDS.length ? CARDS : E.stack(CARDS, "all"));
-  document.getElementById("sum").innerHTML = "<b>" + liveGap + "</b> of <b>" + CARDS.length + "</b> findings have no matching work order.";
-  document.getElementById("subsum").textContent = "Parsed " + k.reportsParsed + " simulated text reports. " + (k.pctNoWorkOrder) + "% at the default map. Real NBI ratings: " + k.rating.pctSame + "% of year-to-year pairs unchanged. This page sends nothing.";
+  document.getElementById("sum").innerHTML = "<b>" + k.noWorkOrder + "</b> of <b>" + k.findings + "</b> text findings have no matching work order.";
+  document.getElementById("subsum").textContent = (k.ocrFindings ? k.ocrFindings + " more findings were read from scanned pages (OCR, lower confidence). " : "") + "Real NBI ratings: " + k.rating.pctSame + "% of year-to-year pairs unchanged. This page sends nothing.";
   document.getElementById("banner").innerHTML = "<b>SIMULATED</b> findings, work orders, and crews. <b>PUBLIC</b> NBI ratings, NOAA storms, bid prices. Human sign-off on every action. " + esc(DATA.budgets.laborLabel) + " crew rate.";
   document.querySelectorAll("#roles button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.role === S.role ? "true" : "false"));
   document.getElementById("asof").value = S.asOf;
@@ -269,7 +295,7 @@ function render() {
   if (S.role === "pm") pm.innerHTML = renderPm(commit);
   if (S.role === "dispatcher") d.innerHTML = renderDispatcher(commit);
   if (S.role === "engineer") g.innerHTML = renderEngineer(commit);
-  document.getElementById("foot").textContent = "Decisions stay in this browser. Export the CSV for the audit file. Scanned reports are not in the queue until OCR is run. Nine public town reports use a different form and are not in the  " + k.findings + ".";
+  document.getElementById("foot").textContent = "Decisions stay in this browser. Export the CSV for the audit file. Scanned findings are OCR and marked lower confidence. Nine public town reports use a different form and are not in the " + k.findings + " text findings.";
 }
 
 function correctionsFrom(host) {
@@ -329,6 +355,14 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.id === "settingsBtn") { openSettings(); document.querySelector(".menu").open = false; return; }
+  if (t.id === "theme") {
+    const root = document.documentElement;
+    const cur = root.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : cur === "light" ? "" : "dark";
+    if (next) root.setAttribute("data-theme", next); else root.removeAttribute("data-theme");
+    document.querySelector(".menu").open = false;
+    return;
+  }
   if (t.dataset && t.dataset.role) { S.role = t.dataset.role; save(); render(); return; }
   if (t.matches && t.matches("[data-open]")) {
     const id = t.closest("[data-id]").dataset.id;

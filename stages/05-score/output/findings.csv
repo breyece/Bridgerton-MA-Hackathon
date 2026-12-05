@@ -306,3 +306,39 @@ W-09-009#2,W09009BU0MUNNBI,Washington,Minor,Schedule,yes,
 W-09-009#3,W09009BU0MUNNBI,Washington,Critical,ASAP,yes,
 W-22-007#1,W22007AUHDOTNBI,West Stockbridge,Minor,Schedule,yes,Patch potholes on bridge deck
 W-22-007#2,W22007AUHDOTNBI,West Stockbridge,Minor,Schedule,yes,
+OCR-A-13-014#1,A130140FNMUNNBI,Ashfield,Minor,Schedule,yes,Reseal deck joint
+OCR-A-13-014#2,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,Clean and lubricate bearings
+OCR-A-13-014#3,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,
+OCR-A-13-014#4,A130140FNMUNNBI,Ashfield,Minor,Schedule,yes,
+OCR-A-13-014#5,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,
+OCR-A-13-014#6,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,
+OCR-B-16-061#1,B160614RMDOTNBI,Boston,Minor,Schedule,no,Repair guardrail / bridge railing after collision
+OCR-B-16-061#2,B160614RMDOTNBI,Boston,Moderate,Prioritize,yes,
+OCR-B-16-061#3,B160614RMDOTNBI,Boston,Moderate,Prioritize,yes,Spot-paint corroded steel
+OCR-B-16-061#4,B160614RMDOTNBI,Boston,Critical,ASAP,yes,
+OCR-B-16-061#5,B160614RMDOTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-095#1,B160954VCMBTNBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+OCR-B-16-095#2,B160954VCMBTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-095#3,B160954VCMBTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-129#1,B161294VMMBTNBI,Boston,Minor,Schedule,no,Repair guardrail / bridge railing after collision
+OCR-B-16-129#2,B161294VMMBTNBI,Boston,Severe,ASAP,yes,
+OCR-B-16-129#3,B161294VMMBTNBI,Boston,Severe,ASAP,yes,
+OCR-B-16-129#4,B161294VMMBTNBI,Boston,Severe,ASAP,yes,Spot-paint corroded steel
+OCR-B-16-129#5,B161294VMMBTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-385#1,B163854VWMBTNBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+OCR-B-16-385#2,B163854VWMBTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-385#3,B163854VWMBTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-586#1,B1658658KMPANBI,Boston,Minor,Schedule,yes,Seal deck cracks
+OCR-B-16-586#2,B1658658KMPANBI,Boston,Minor,Immediate,no,"Install / replace signs (clearance, posting, object markers)"
+OCR-B-16-586#3,B1658658KMPANBI,Boston,Minor,Schedule,no,Clean and lubricate bearings
+OCR-B-16-586#4,B1658658KMPANBI,Boston,Minor,Immediate,yes,
+OCR-B-16-649#1,B1664991GDOTNBI,Boston,Minor,Schedule,yes,Repair guardrail / bridge railing after collision
+OCR-B-16-649#2,B1664991GDOTNBI,Boston,Minor,Schedule,yes,
+OCR-B-16-649#3,B1664991GDOTNBI,Boston,Minor,Schedule,yes,
+OCR-P-10-060#1,P10060079MUNNBI,Pittsfield,Minor,Schedule,yes,
+OCR-S-17-009#1,S170093G6DOT634,Somerville,Minor,Schedule,no,Patch potholes on bridge deck
+OCR-S-17-009#2,S170093G6DOT634,Somerville,Minor,Schedule,yes,Spot-paint corroded steel
+OCR-S-17-009#3,S170093G6DOT634,Somerville,Moderate,Prioritize,yes,
+OCR-S-17-009#4,S170093G6DOT634,Somerville,Moderate,Prioritize,yes,
+OCR-W-22-007#1,W22007AUHDOTNBI,West Stockbridge,Minor,Schedule,yes,Patch potholes on bridge deck
+OCR-W-22-007#2,W22007AUHDOTNBI,West Stockbridge,Minor,Schedule,yes,

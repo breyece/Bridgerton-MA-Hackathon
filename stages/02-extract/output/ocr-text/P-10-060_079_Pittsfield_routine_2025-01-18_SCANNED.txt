@@ -1,0 +1,67 @@
+MASSACHUSETTS DEPARTMENT OF TRANSPORTATION - STRUCTURES INSPECTION FIELD REPORT (SIMULATED
+FORMAT)
+
+ROUTINE INSPECTION
+BR.DEPT.NO. | BIN. | CITY/TOWN ‘8 STRUCTURE NO. INSPECTION DATE 2- DIST
+10-060 079 PITTSFIELD P10060079MUNNI JAN 18,2025 0
+(7- FACILITY CARRIED 06 - FEATURES INTERSECTED 27- YR BUILT 105- YR REBU|L¥3 - STRUCTURE TYPE
+HWY HUNGERFORD WATERSWBRHOUSATONICR | 1947 2009 Prestressed concrete Box beam or girders
+= single or spread
+22- OWNER 29-apt | 109-% TRUCKS | 19-DETOUR (km | 41-STATUS | 119-SCOUR CRIT,
+Gity or Municipal Highway Agency | 429 6 2 A 7
+‘TEAM LEADER INSPECTOR CONSULTANT/ UNIT WEATHER TEMP (ait)
+J. Okafor, PE M.Lindavist Pionoer Valey Siuctures LLC (hicional) Light ain 59F
+CONDITION RATINGS (NBI 0-9)
+tem | COMPONENT RATING | CONDITION
+38 DECK 3 VERY GOOD
+9 ‘SUPERSTRUGTURE @ VERY GOOD
+0 ‘SUBSTRUCTURE 6 SATISFACTORY
+ot ‘CHANNEL & CHANNEL PROTECTION 3 VERY GOOD
+2 CULVERT N NOT APPLICABLE
+DEFICIENCY SUMMARY
+# | COMPONENT/ELEMENT | DESCRIPTION ary Severity | URGENCY
++ | S08 / Piers Pier cap spalng with exposed rebar 2528F | Minor Schedule
+
+‘Severity: Minor / Moderate / Severe / Critical. Urgency: immediate () - act now, notify District Bridge Engineer; ASAP (A) - within weeks; Prioritize (P) - next
+maintenance cycle: Schedule (S) - routine maintenance.
+
+REMARKS
+
+DECK: The deck is a reinforced concrete deck with a bituminous wearing surface. Overall the deck is in very good condition. No
+significant changes since the previous inspection.
+
+SUPERSTRUCTURE: Overall the superstructure is in very good condition. No significant changes since the previous inspection.
+
+SUBSTRUCTURE: The abutments are reinforced concrete with wingwalls at each corner. Overall the substructure is in satisfactory
+condition. Piers: Pier cap spalling with exposed rebar (approximately 252 SF).
+
+CHANNEL: Overall the channel is in very good condition. No significant changes since the previous inspection.
+RECOMMENDATIONS
+
++ Continue inspections at the current frequency of 24 months.
+
+SIMULATED report forthe Agont
+
+PHOTO LOG
+
+[Photo 1 - image not included in hackathon dataset)
+
+Photo 1: General view of hwy hungertord looking south,
+
+[Photo 2 - image not included in hackathon dataset}
+
+Photo 2: Elevation view from the upstream side.
+
+[Photo 3 - image not included in hackathon dataset)
+
+Photo 3: Piers: Pier cap spalling with exposed rebar
+
+SIMULATED report forthe Agents for Owners hackathon (Dee §, 2026): Bridge identity and NBI rags are rel: findings and narrative are synthebc PAGES
+SKETCHES
+
+Sketch 1: Bridge orientation and span fayout (not included). Sketch 2: Location of deficiencies (not incfuded}.
+
+Report prepared by J. Okafor, P.E. for the District Bridge Inspection Engineer. Reviewed: Date:
+
+SIMULATED report forthe Agents for Owners hackathon (Oee'S, 2026), Bridge Wdectty and NBI ratings are real: tidings and narrative are sym
+

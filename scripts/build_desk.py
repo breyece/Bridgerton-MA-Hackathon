@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 import html
 import json
 import re
@@ -552,6 +553,43 @@ def rematch_all(findings: list[dict], wo_by: dict) -> None:
             return d is not None and 0 <= d <= 90
         f["matchedWithin90"] = bool(insp and any(_within(w) for w in typed))
         f["anyWoAfter"] = any(w["DATE_OPENED"] >= insp for w in rows)
+
+
+def load_ocr_findings(base: Path, by_key9: dict, wo_by: dict) -> list[dict]:
+    """Scanned reports. Uses the committed CSV, or regenerates it when the PDFs are present."""
+    csv_path = ROOT / "stages" / "02-extract" / "output" / "ocr-findings.csv"
+    scan_dir = base / "docs" / "SIMULATED_scanned"
+    if not csv_path.exists() and scan_dir.exists():
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import ocr_scans
+        rows = ocr_scans.extract_all(scan_dir, csv_path.parent / "ocr-text")
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        fields = ["id", "file", "folder", "page", "bdept", "bin", "town", "inspType", "inspDate",
+                  "component", "element", "desc", "qty", "unit", "severity", "urgency", "sourceUrl", "note"]
+        with csv_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+    if not csv_path.exists():
+        return []
+    out = []
+    with csv_path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            row["page"] = int(float(row["page"])) if row.get("page") else 2
+            row["qty"] = float(row["qty"]) if row.get("qty") else None
+            row["simulated"] = True
+            row["ocr"] = True
+            row["repeated"] = False
+            row["recs"] = ""
+            key = (row.get("bdept") or "").replace("-", "") + (row.get("bin") or "")
+            bridge = by_key9.get(key)
+            row["structure"] = bridge["STRUCTURE_NUMBER_008"] if bridge else ""
+            row["town"] = bridge["TOWN"] if bridge else row.get("town")
+            row["matchedWoIds"] = []
+            row["mappedTypes"] = []
+            out.append(row)
+    rematch_all(out, wo_by)
+    return out
 
 
 def apply_verify_edits(findings: list[dict], edited: list[dict]) -> list[dict]:
@@ -1106,6 +1144,12 @@ def main():
     print("KPIs", json.dumps(kpis, indent=2)[:1500])
     print("Poor stuck", kpis["poorStuck5"], "grant", kpis["grantEligible"])
 
+    ocr_rows = load_ocr_findings(base, by_key9, wo_by)
+    findings.extend(ocr_rows)
+    kpis["ocrFindings"] = len(ocr_rows)
+    kpis["ocrNoWorkOrder"] = sum(1 for f in ocr_rows if not f.get("matchedWoIds"))
+    print(f"OCR findings {len(ocr_rows)} no-WO {kpis['ocrNoWorkOrder']}")
+
     rules = [
         {"id": "joint", "label": "Joint seal", "element": "Joints", "types": [JOINT], "winter": "joint", "hoursFrom": JOINT},
         {"id": "rail", "label": "Railing", "element": "Railing", "types": [RAIL], "winter": None, "hoursFrom": RAIL},
@@ -1178,17 +1222,19 @@ def main():
 
     # Hard checks against the published analysis, so a parser drift fails the build.
     problems = []
-    if len(findings) != 307:
-        problems.append(f"expected 307 findings, parsed {len(findings)}")
-    if len(no_wo) != 235:
-        problems.append(f"expected 235 with no matching work order, got {len(no_wo)}")
+    core = [f for f in findings if not f.get("ocr")]
+    core_gap = [f for f in core if not f.get("matchedWoIds")]
+    if len(core) != 307:
+        problems.append(f"expected 307 text findings, parsed {len(core)}")
+    if len(core_gap) != 235:
+        problems.append(f"expected 235 text findings with no matching work order, got {len(core_gap)}")
     if hist["summary"]["pairs"] != 4488:
         problems.append(f"expected 4488 rating pairs, got {hist['summary']['pairs']}")
     if abs((hist["summary"]["pctSame"] or 0) - 93.0) > 0.15:
         problems.append(f"rating unchanged percent {hist['summary']['pctSame']} not ~93")
     if kpis["poorStuck5"] != 27:
         problems.append(f"expected 27 poor bridges stuck 5+ years, got {kpis['poorStuck5']}")
-    demo = next((f for f in findings if f["id"] == "A-13-001#5"), None)
+    demo = next((f for f in core if f["id"] == "A-13-001#5"), None)
     if not demo or demo["severity"] != "Critical" or demo["matchedWoIds"]:
         problems.append("demo finding A-13-001#5 missing, not Critical, or has a work order")
     if problems:

@@ -6,6 +6,7 @@
 <title>Bridge Follow-up Desk</title>
 <style>
 :root{color-scheme:light dark;
+--r:22px;--rs:14px;
 --bg:light-dark(#efece4,#161a16);--card:light-dark(#faf8f3,#20261f);--fill:light-dark(rgba(45,55,46,.08),rgba(236,232,223,.1));
 --ink:light-dark(#1d201b,#ece8df);--ink2:light-dark(rgba(29,32,27,.72),rgba(236,232,223,.72));--ink3:light-dark(rgba(29,32,27,.38),rgba(236,232,223,.4));
 --sep:light-dark(rgba(29,32,27,.14),rgba(236,232,223,.14));--blue:light-dark(#2d372e,#d8c4a0);--onacc:light-dark(#f4f1ea,#1b201b);
@@ -13,12 +14,18 @@
 --hero:light-dark(#2a332b,#2b352c);--onhero:#efece4;--sand:#dcc8a4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
 --ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 16px 72px}
+.wrap{max-width:640px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 64px}
+button,input,select,textarea,.raised,.tile,.list,.seg,.fact,.banner,.empty,.pop,#sheet,.err,#out,.btn,.flag{
+  border-radius:var(--r);corner-shape:squircle}
+.btn,input,select,textarea,.seg button{border-radius:var(--rs);corner-shape:squircle}
+.flag{border-radius:999px;corner-shape:round}
 .brand{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:var(--copper)}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-h1{font:400 34px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+h1{font:400 40px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--moss)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
@@ -50,8 +57,8 @@ h2{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.12e
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:6px 4px;border-bottom:.5px solid var(--sep);vertical-align:top}
 th{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
-.raised{background:var(--card);border-radius:18px;border:1px solid var(--sep);padding:18px;margin:0 0 12px}
-.raised.first{background:var(--hero);color:var(--onhero);border:0}
+.raised{background:var(--card);border:1px solid var(--sep);padding:20px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.18)}
+.raised.first{padding:24px;border:0;background:var(--hero);color:var(--onhero);box-shadow:0 2px 4px rgba(20,26,20,.12),0 28px 56px -20px rgba(20,26,20,.55)}
 .first .by,.first .meta,.first .trace{color:rgba(239,236,228,.75)}
 .first .q{color:var(--sand)}
 .first .btn{background:rgba(239,236,228,.12);color:var(--onhero)}
@@ -86,7 +93,7 @@ textarea.txt{width:100%;min-height:64px}
 .flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 7px;background:var(--fill);color:var(--copper)}
 .flag.sim{color:var(--ink2)}
 .err{background:#a8432a;color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0}
-#sheet{position:fixed;inset:auto 0 0 0;max-width:760px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:12px 16px 28px;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(110%);visibility:hidden}
+#sheet{position:fixed;inset:auto 0 0 0;max-width:640px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;corner-shape:squircle;padding:12px 16px 28px;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(110%);visibility:hidden;transition:transform .5s var(--ease)}
 body.sheet-open #sheet{transform:none;visibility:visible}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none}
 body.sheet-open #scrim{opacity:1;pointer-events:auto}
@@ -110,6 +117,7 @@ body.sheet-open #scrim{opacity:1;pointer-events:auto}
       <button id="undo" type="button">Undo last action</button>
       <button id="copy" type="button">Export decision log (CSV)</button>
       <button id="settingsBtn" type="button">Work-type map</button>
+      <button id="theme" type="button">Light or dark</button>
       <button id="reset" class="del" type="button">Reset this browser</button>
     </div>
   </details>
