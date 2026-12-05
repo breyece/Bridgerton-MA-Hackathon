@@ -1,6 +1,6 @@
 # Ashfield presentation
 
-Open index.html in the extracted folder. Three bridges, one public report excerpt per bridge, 87 annual inventory records. Original PDFs and all core assets are included. Search and filter the inventory, select a bridge, and open its source page. The default is A-13-020.
+Open index.html in the extracted folder. All 5,311 public 2025 Massachusetts inventory records are searchable. Choose **Three documented cases** for the compact Ashfield walkthrough. Each of those three cases has a verified source passage. Open **Show on report** to see it highlighted, then **Full page** for context. Original PDFs and all core assets are included. Search and filter the inventory, select a bridge, and open its source page. The default is A-13-020.
 
 Select Dispatcher, verify the passage with a rationale, then select Program manager to approve follow-up. Select Engineer to record a review. Decisions and role changes in this local exercise do not issue agency orders or establish that maintenance occurred. Open Decision history to see the record.
 

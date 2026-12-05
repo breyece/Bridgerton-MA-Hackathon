@@ -10,6 +10,7 @@
   const transitions = [[1, 2], [2, 0], [3, 0]];
   const log = [];
   const drafts = new Map();
+  const views = new Map();
   let role = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '[]');
@@ -19,7 +20,13 @@
   window.renderPublicReview = function (bridgeId) {
     const host = document.getElementById('public-review');
     const item = window.PUBLIC_REVIEWS[bridgeId];
-    if (!item) { host.replaceChildren(); return; }
+    if (!item) {
+      host.textContent = bridgeId ? 'Inventory record only. No inspection passage is bundled for this bridge.' : '';
+      return;
+    }
+    const view = views.get(bridgeId) || {open:false, mode:'focus'};
+    views.set(bridgeId, view);
+    const preview = 'reports/previews/' + encodeURIComponent(bridgeId) + '-';
     const history = log.filter(entry => entry.ticket === item.id);
     const owner = history.at(-1)?.next ?? 0;
     const draftKey = item.id + ':' + role;
@@ -28,7 +35,12 @@
     host.innerHTML = `<section class="review-paper">
       <p class="review-kicker">Public inspection · ${safe(item.id)}</p><h2>${safe(item.element)}</h2>
       <blockquote>${safe(item.quote)}</blockquote>
-      <a href="reports/${encodeURIComponent(item.file)}#page=${Number(item.page)}" target="_blank" rel="noopener">Open inspection PDF · page ${Number(item.page)}</a>
+      <div class="source-links"><button class="outline" type="button" id="show-source" aria-controls="source-page" aria-expanded="${view.open}">${view.open?'Hide report':'Show on report'}</button>
+      <a href="reports/${encodeURIComponent(item.file)}#page=${Number(item.page)}" target="_blank" rel="noopener">Original PDF · page ${Number(item.page)}</a></div>
+      <section class="source-page" id="source-page" ${view.open?'':'hidden'} aria-label="Inspection report evidence">
+      <header><strong>Page ${Number(item.page)} · ${safe(item.element)}</strong>
+      <div aria-label="Report view" role="group"><button type="button" data-mode="focus">Focus passage</button><button type="button" data-mode="full">Full page</button></div></header>
+      <img alt="Original inspection page with the quoted lines highlighted in yellow"></section>
       <details class="weather"><summary>Flood history &amp; forecast</summary>
       <h3>County flood record</h3><p>${safe(event.date)} · ${safe(event.type)} in ${safe(event.place)}, ${safe(event.county)} County. County-level match; bridge exposure is unconfirmed.</p>
       <a href="https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=${Number(event.eventId)}" target="_blank" rel="noopener">NOAA event ${Number(event.eventId)}</a>
@@ -40,6 +52,27 @@
       <p class="review-note">Decisions stay in this browser. No agency order is issued.</p>
       ${history.length?`<details><summary>Decision history (${history.length})</summary><ol>${history.map(entry=>`<li><strong>${safe(entry.role)} · ${safe(entry.action)}</strong><br>${safe(entry.reason)}<br><small>${safe(entry.at)}</small></li>`).join('')}</ol></details>`:''}
       <span role="status" id="review-status"></span></div></section>`;
+    const panel = host.querySelector('#source-page');
+    const toggle = host.querySelector('#show-source');
+    function displaySource() {
+      panel.hidden = !view.open;
+      toggle.textContent = view.open ? 'Hide report' : 'Show on report';
+      toggle.setAttribute('aria-expanded', String(view.open));
+      if (!view.open) return;
+      panel.querySelector('img').src = preview + view.mode + '.png';
+      for (const button of panel.querySelectorAll('[data-mode]')) {
+        button.setAttribute('aria-pressed', String(view.mode === button.dataset.mode));
+      }
+    }
+    toggle.onclick = () => {
+      view.open = !view.open;
+      if (view.open) view.mode = 'focus';
+      displaySource();
+    };
+    for (const button of panel.querySelectorAll('[data-mode]')) {
+      button.onclick = () => { view.mode = button.dataset.mode; displaySource(); };
+    }
+    displaySource();
     host.querySelector('select').onchange = e => { role = Number(e.target.value); window.renderPublicReview(bridgeId); };
     const form = host.querySelector('form');
     if (!form) return;

@@ -54,7 +54,7 @@ async function search(bid){
  finally{clearTimeout(timer);busy=false;draw(current);}
 }
 function syncBridge(){
- const bid=q('#detail .identifier')?.textContent.trim();if(bid===current&&q('#bridge-events'))return;current=bid;if(!bid)return;
+ const bid=q('#detail .identifier')?.textContent.trim();if(bid===current&&q('#bridge-events'))return;current=bid;if(!bid||!window.BRIDGE_DATA.bridges.some(b=>b.id===bid))return;
  const section=document.createElement('section');section.id='bridge-events';section.className='detail-section event-section';
  section.innerHTML=`<div class="event-header"><h3>Recent events</h3><span class="event-state">Grok web search</span></div><p class="event-intro">Crashes, structural reports, storm warnings and earthquakes.</p><div class="event-actions"><button id="search-events" class="primary">Search recent events</button><button id="event-settings" class="outline">Settings</button><button id="export-events" class="outline">Export JSON</button><button id="reports-folder" class="outline">Choose reports folder</button></div><div id="event-results"></div><p class="event-notice">Scores help review reported evidence; they are not a structural assessment or failure probability. Only report data is cached in this browser. The API key is never saved.</p>`;
  q('#detail').append(section);q('#search-events').onclick=()=>search(bid);q('#event-settings').onclick=()=>openSettings();
