@@ -147,22 +147,36 @@ const HELP = {
   theme: "Switches night and day. Night is the default."
 };
 
+function countStage(stage) { return CARDS.filter(c => stageOf(c) === stage).length; }
 function renderKpis() {
-  const rows = queue();
-  const cmt = commit();
   const alloc = (S.budgets.district01 || 0) + (S.budgets.district06 || 0);
-  const left = alloc - cmt.total;
-  const burn = alloc ? Math.round(100 * cmt.total / alloc) : 0;
-  const span = costSpan(rows);
-  const nbi = DATA.meta && DATA.meta.mode === "nbi";
-  const tiles = [
-    ["budget", money(left), "Budget left", HELP.kpiBudget, "PUBLIC"],
-    ["burn", burn + "%", "Burn", HELP.kpiBurn, "ESTIMATE"],
-    ["nowo", nbi ? String(DATA.kpis.watch) : String(DATA.kpis.noWorkOrder), nbi ? "Poor, posted, or scour" : "No work order", nbi ? "These rows are FHWA NBI codes: Poor, posted or closed, scour item 113 at 3 or below, or a lowest rating of 4 or below. There is no public statewide work-order file, so this is not a findings-to-orders count." : HELP.kpiNowo, nbi ? "PUBLIC" : "SIMULATED"],
-    ["cost", span ? money(span.low) + "–" + money(span.high) : "—", "Queue estimate", HELP.kpiCost, "ESTIMATE"]
-  ];
+  const left = alloc - commit().total;
+  let tiles;
+  if (S.role === "dispatcher") {
+    const mine = CARDS.filter(c => stageOf(c) === "found");
+    tiles = [
+      ["q", String(mine.length), "In your queue", "Tickets at Found. Only you see this list.", ""],
+      ["q", String(mine.filter(c => c.rank && c.rank.key === "crit").length), "Critical", "Critical tickets in your queue. Route these to the engineer.", ""],
+      ["q", String(mine.filter(c => c.rank && c.rank.needsReview).length), "Needs review", "Unclassified or OCR sentences still at Found.", ""],
+      ["q", String(countStage("verified")), "Sent to Viola Davis", "Verified tickets waiting on the program manager.", ""]
+    ];
+  } else if (S.role === "engineer") {
+    tiles = [
+      ["q", String(countStage("referred")), "Referrals", "Sent straight to you. Accept, return, or resolve.", ""],
+      ["q", String(countStage("approved") + countStage("accepted")), "Ready to schedule", "Funded or accepted, still without a crew date.", "SIMULATED"],
+      ["q", String(countStage("scheduled")), "Scheduled", "A crew and a date are set.", "SIMULATED"],
+      ["q", String(countStage("progress")), "In progress", "The crew has started.", ""]
+    ];
+  } else {
+    tiles = [
+      ["q", String(atRiskCount()), "At risk, no action", HELP.atRisk, ""],
+      ["q", String(countStage("verified")), "Waiting on you", "Verified quotes ready for a funding decision.", ""],
+      ["budget", money(left), "Budget left", HELP.kpiBudget, "PUBLIC"],
+      ["burn", String(countStage("done")), "Done", "Tickets marked done or resolved.", ""]
+    ];
+  }
   document.getElementById("kpis").innerHTML = tiles.map(([id, n, label, help, kind]) =>
-    '<button type="button" class="tile' + (S.tableFilter === id ? " on" : "") + '" data-kpi="' + id + '"><b>' + esc(n) + "</b><span>" + prov(kind) + esc(label) + " " + hq(help) + "</span></button>"
+    '<button type="button" class="tile" data-kpi="' + id + '"><b>' + esc(n) + "</b><span>" + (kind ? prov(kind) : "") + esc(label) + " " + hq(help) + "</span></button>"
   ).join("");
 }
 
@@ -292,8 +306,9 @@ function renderStepper() {
   const counts = {};
   STAGES.forEach(s => counts[s] = 0);
   CARDS.forEach(c => { const s = stageOf(c); if (counts[s] != null) counts[s] += 1; });
-  const labels = { found: "Found", verified: "Verified", referred: "With engineer", approved: "Funded", scheduled: "Scheduled", progress: "In progress", done: "Done" };
-  document.getElementById("stepper").innerHTML = STAGES.map(s => "<li><b>" + counts[s] + "</b>" + labels[s] + "</li>").join("");
+  const labels = { found: "Found", verified: "Verified", approved: "Approved and funded", scheduled: "Scheduled", progress: "In progress", done: "Done" };
+  const show = ["found", "verified", "approved", "scheduled", "progress", "done"];
+  document.getElementById("stepper").innerHTML = show.map(s => "<li><b>" + (counts[s] || 0) + "</b>" + labels[s] + "</li>").join("");
 }
 function renderDone() {
   const today = (S.asOf || "").slice(0, 10);
@@ -322,12 +337,13 @@ function render() {
   const cmt = commit();
   const main = document.getElementById("main");
   const detail = document.getElementById("detail");
+  const pageTitle = S.role === "pm" ? "Program manager" : S.role === "engineer" ? "Engineer" : "Dispatcher";
   if (S.role === "pm") {
-    main.innerHTML = '<section class="panel"><p class="muted">At-risk bridges with no action ' + hq(HELP.atRisk) + '</p><p class="hero">' + atRiskCount() + '</p><p class="muted">Critical or Urgent, still Found. The dispatcher has not verified them.</p>' + renderBudget(cmt).replace('<section class="panel">', "").replace("</section>", "") + renderDone() + "</section>" + renderTable(queue());
+    main.innerHTML = '<section class="panel"><p class="muted">' + pageTitle + " · " + esc(S.who || "") + '</p><p class="muted">At-risk bridges with no action ' + hq(HELP.atRisk) + '</p><p class="hero">' + atRiskCount() + '</p><p class="muted">Critical or Urgent, still Found. The dispatcher has not verified them.</p></section>' + renderBudget(cmt) + '<section class="panel">' + renderDone() + "</section>" + renderTable(queue());
     detail.innerHTML = renderDetail();
   }
-  else if (S.role === "engineer") { main.innerHTML = renderCrew() + renderTable(queue()); detail.innerHTML = renderDetail(); }
-  else { main.innerHTML = renderTable(queue()); detail.innerHTML = renderDetail(); }
+  else if (S.role === "engineer") { main.innerHTML = '<section class="panel"><p class="muted">' + pageTitle + " · " + esc(S.who || "") + "</p>" + renderDone() + "</section>" + renderCrew() + renderTable(queue()); detail.innerHTML = renderDetail(); }
+  else { main.innerHTML = '<section class="panel"><p class="muted">' + pageTitle + " · " + esc(S.who || "") + "</p><p>Your queue is Found only.</p>" + renderDone() + "</section>" + renderTable(queue()); detail.innerHTML = renderDetail(); }
   document.getElementById("foot").textContent = "On this device only. Nothing is sent. Estimates use the crew rate.";
 }
 
@@ -367,6 +383,12 @@ function doAnswer(id, action, host, extra) {
   S = res.state;
   save();
   const last = S.log[S.log.length - 1];
+  const named = {
+    "Sent to Program manager": "Sent to Viola Davis",
+    "Sent to Engineer": "Sent to Keanu Reeves",
+    "Returned to Dispatcher": "Sent to Denzel Washington"
+  };
+  if (last && named[last.action]) last.action = named[last.action];
   toast(last && last.action);
   render();
 }
@@ -394,9 +416,8 @@ document.addEventListener("click", e => {
     save(); render(); return;
   }
   if (t.dataset && t.dataset.kpi) {
-    S.tableFilter = t.dataset.kpi === "nowo" || t.dataset.kpi === "cost" ? t.dataset.kpi : "nowo";
     if (t.dataset.kpi === "budget" || t.dataset.kpi === "burn") S.role = "pm";
-    else S.role = "dispatcher";
+    else if (t.dataset.kpi === "nowo" || t.dataset.kpi === "cost") S.role = "dispatcher";
     save(); render(); return;
   }
   const pick = t.closest && t.closest("[data-pick]");
