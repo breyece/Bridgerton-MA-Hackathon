@@ -1,6 +1,6 @@
 # For teammates and their agents
 
-Branch from `cursor/bridge-follow-up-desk-bb5b`. Do not commit to `main`. Read `AGENTS.md`.
+Work on `bryce-prototype`. Do not commit to `main` and do not open another branch. Read `AGENTS.md`.
 
 1. The screen is a desktop dashboard: Budget, Queue, Crew. Logic stays in `src/engine.js`. Words stay in `src/app.js`.
 2. Stages hand off plain files. Stage 03 is the edited findings. Stage 04 reads that file. Stage 08 is the NWS forecast snapshot. Stage 09 is the statewide stress set, real NBI only.

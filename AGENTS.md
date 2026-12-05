@@ -59,4 +59,4 @@ Do not pass `--refresh-verify` unless you mean to throw away edits in `stages/03
 - Label SIMULATED data as simulated. Label OCR as lower confidence.
 - Do not match storms on county FIPS. Use the county name or the NWS zone name.
 - Do not commit `data/cache/`.
-- Small commits. Conventional messages. Push the branch `cursor/bridge-follow-up-desk-bb5b`. Never commit to `main`.
+- Small commits. Conventional messages. Push the branch `bryce-prototype`. Never commit to `main`. Do not open another branch.
