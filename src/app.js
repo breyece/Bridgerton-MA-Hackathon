@@ -84,10 +84,11 @@ function renderKpis() {
   const left = alloc - cmt.total;
   const burn = alloc ? Math.round(100 * cmt.total / alloc) : 0;
   const span = costSpan(rows);
+  const nbi = DATA.meta && DATA.meta.mode === "nbi";
   const tiles = [
     ["budget", money(left), "Budget left", HELP.kpiBudget],
     ["burn", burn + "%", "Burn", HELP.kpiBurn],
-    ["nowo", String(DATA.kpis.noWorkOrder), "No work order", HELP.kpiNowo],
+    ["nowo", nbi ? String(DATA.kpis.watch) : String(DATA.kpis.noWorkOrder), nbi ? "Poor, posted, or scour" : "No work order", nbi ? "These rows are FHWA NBI codes: Poor, posted or closed, scour item 113 at 3 or below, or a lowest rating of 4 or below. There is no public statewide work-order file, so this is not a findings-to-orders count." : HELP.kpiNowo],
     ["cost", span ? money(span.low) + "–" + money(span.high) : "—", "Queue estimate", HELP.kpiCost]
   ];
   document.getElementById("kpis").innerHTML = tiles.map(([id, n, label, help]) =>
