@@ -555,6 +555,23 @@ def rematch_all(findings: list[dict], wo_by: dict) -> None:
         f["anyWoAfter"] = any(w["DATE_OPENED"] >= insp for w in rows)
 
 
+def _forecast_for(doc: dict, structure: str):
+    link = (doc.get("bridges") or {}).get(structure)
+    if not link:
+        return None
+    cell = (doc.get("cells") or {}).get(link.get("cell"))
+    if not cell or not cell.get("ok"):
+        return None
+    days = cell.get("days") or []
+    return {
+        "asOf": doc.get("fetchedAt"),
+        "source": cell.get("forecastUrl") or doc.get("source"),
+        "cell": link.get("cell"),
+        "days": days,
+        "workable7": cell.get("workable7"),
+    }
+
+
 def load_ocr_findings(base: Path, by_key9: dict, wo_by: dict) -> list[dict]:
     """Scanned reports. Uses the committed CSV, or regenerates it when the PDFs are present."""
     csv_path = ROOT / "stages" / "02-extract" / "output" / "ocr-findings.csv"
@@ -997,6 +1014,8 @@ def main():
             return None
         return int(round(n * 1000))
 
+    forecast_path = ROOT / "stages" / "08-weather" / "output" / "forecast.json"
+    forecast_doc = json.loads(forecast_path.read_text()) if forecast_path.exists() else {}
     bridge_out = {}
     poor_stuck = []
     need_all = 0
@@ -1068,6 +1087,7 @@ def main():
             "lastOpen": last_open,
             "project": project_for(sn[:6], town),
             "floods": flood_only[-4:],
+            "forecast": _forecast_for(forecast_doc, sn),
             "countyName": place[0],
             "zoneName": place[1],
         }

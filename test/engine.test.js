@@ -96,4 +96,29 @@ if (fs.existsSync(triagePath)) {
   assert.ok(batch.every(c => c.structure === batch[0].structure) || batch.length <= 8);
 }
 
+const wet = Object.assign({}, bridge, {
+  forecast: {
+    asOf: "2026-12-05T16:29:00Z",
+    days: [
+      { date: "2026-12-21", bad: true, heavy: true, text: "Light Rain", temp: 40, pop: 90 },
+      { date: "2026-12-22", bad: false, heavy: false, text: "Sunny", temp: 44, pop: 0 }
+    ],
+    workable7: 1
+  }
+});
+const paint = {
+  mappedTypes: [E.PAINT], component: "SUPER", element: "Beams/girders",
+  desc: "Paint system failed", severity: "Moderate", urgency: "Prioritize"
+};
+const paintSlot = E.proposeSlot(crews, wet, paint, "2026-12-05", 24, {});
+assert.equal(paintSlot.ok, true);
+assert.equal(paintSlot.date, "2026-12-22");
+assert.equal(paintSlot.heldForWeather, true);
+const scourFx = Object.assign({}, scour, { mappedTypes: [] });
+const cardsFx = E.buildCards({
+  meta: data.meta, budgets, findings: [scourFx], bridges: { X: wet },
+  crews, prices: data.prices, hourMedians: {}, workOrders: {}
+}, E.initialState(data));
+assert.ok(cardsFx[0].triggers.includes("FORECAST"));
+
 console.log("engine tests passed");

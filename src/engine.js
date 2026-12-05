@@ -14,7 +14,7 @@
   const BEAR = "Clean and lubricate bearings";
   const SIGN = "Install / replace signs (clearance, posting, object markers)";
   const ELEMENTS = ["Wearing surface", "Beams/girders", "Map cracking", "Joints", "Railing", "Bearings", "Diaphragms", "Abutments", "Piers", "Wingwalls", "Wingwall", "Drainage", "Deck", "Channel", "Scour", "Culvert", "Signs", "Sign"];
-  const TRIGGER_SEV = { SCOUR: 1, DROP: 2, NOWO: 3, CONTRACT: 4, WINTER: 5, GRANT: 6 };
+  const TRIGGER_SEV = { SCOUR: 1, FORECAST: 2, DROP: 3, NOWO: 4, CONTRACT: 5, WINTER: 6, GRANT: 7 };
   const STATE_ORDER = { Raised: 0, Active: 1, Watching: 2, Resting: 3, Closed: 4 };
   const URGENCY_ORDER = { Immediate: 0, ASAP: 1, Prioritize: 2, Schedule: 3 };
   const DEFAULT_RATE = 43.05;
@@ -177,6 +177,20 @@
     return null;
   }
 
+  function weatherSensitive(f) {
+    if (winterClass(f)) return true;
+    const text = ((f.element || "") + " " + (f.desc || "") + " " + (f.mappedTypes || []).join(" ")).toLowerCase();
+    return /paint|coat|seal|joint|spall|concrete/.test(text);
+  }
+
+  function forecastDays(bridge) {
+    return (bridge && bridge.forecast && bridge.forecast.days) || [];
+  }
+
+  function dayForecast(bridge, iso) {
+    return forecastDays(bridge).find(d => d.date === iso) || null;
+  }
+
   function winterClass(f) {
     const types = f.mappedTypes || [];
     const el = (f.element || "").toLowerCase();
@@ -207,6 +221,8 @@
     if (bridge && bridge.drop && bridge.drop.year >= 2020) t.push("DROP");
     if (!f.mappedTypes || !f.mappedTypes.length) t.push("CONTRACT");
     if (winterClass(f) && springSlot(asOf)) t.push("WINTER");
+    const heavySoon = forecastDays(bridge).some(d => d.heavy);
+    if (heavySoon && (scourText || (code != null && code <= 5))) t.push("FORECAST");
     const posted = bridge && "PRK".includes(bridge.posted || "");
     if (bridge && bridge.grantEligible && (bridge.condition === "P" || posted) && (!f.matchedWoIds || !f.matchedWoIds.length)) t.push("GRANT");
     t.sort((a, b) => TRIGGER_SEV[a] - TRIGGER_SEV[b]);
@@ -299,8 +315,16 @@
         if (after > start) start = after;
       }
       if (spring && spring > start) start = spring;
+      const sensitive = weatherSensitive(finding);
       let day = start;
-      for (let i = 0; i < 90; i++) {
+      let heldForWeather = false;
+      for (let i = 0; i < 120; i++) {
+        const fx = dayForecast(bridge, day);
+        if (sensitive && fx && fx.bad) {
+          heldForWeather = true;
+          day = addDays(day, 1);
+          continue;
+        }
         const week = monday(day);
         const used = (bookings[crew.id] && bookings[crew.id][week]) || 0;
         const free = crew.hoursPerWeek - used;
@@ -309,7 +333,9 @@
             ok: true, crew: crew.id, crewSize: crew.size, hoursPerWeek: crew.hoursPerWeek,
             date: day, week, hours, contract, winter: winter || null, bookedThrough: crew.bookedThrough,
             fte: crew.size ? Math.round(crew.size * (hours / crew.hoursPerWeek) * 100) / 100 : null,
-            district: crew.district
+            district: crew.district,
+            weather: fx ? fx.text : "Past the 7-day forecast",
+            heldForWeather
           };
           if (!best || slot.date < best.date || (slot.date === best.date && crew.hoursPerWeek > best.hoursPerWeek)) best = slot;
           break;
@@ -568,6 +594,26 @@
     };
   }
 
+  function weatherLine(bridge, finding) {
+    const days = forecastDays(bridge);
+    const asOf = bridge && bridge.forecast && bridge.forecast.asOf;
+    if (!days.length) return "";
+    const when = asOf ? String(asOf).slice(0, 16).replace("T", " ") + " UTC" : "";
+    const heavy = days.find(d => d.heavy);
+    const text = ((finding && finding.desc) || "") + " " + ((finding && finding.element) || "");
+    const code = bridge && typeof bridge.scour113 === "number" ? bridge.scour113 : null;
+    if (heavy && (/scour|undermin/i.test(text) || (code != null && code <= 5))) {
+      return "Rain in the forecast " + heavy.date.slice(5) + (heavy.text ? " · " + heavy.text : "") + (when ? " · " + when : "");
+    }
+    if (finding && weatherSensitive(finding)) {
+      const dry = days.find(d => !d.bad);
+      const n = days.filter(d => !d.bad && (d.temp == null || d.temp > 35)).length;
+      return (dry ? "Next dry day " + dry.date.slice(5) : "No dry day in this forecast") + " · " + n + " of " + days.length + " workable";
+    }
+    const first = days[0];
+    return (first.text || "Forecast") + (when ? " · " + when : "");
+  }
+
   function noWorkOrderCount(cards) {
     return cards.filter(c => !c.finding.matchedWoIds || !c.finding.matchedWoIds.length).length;
   }
@@ -577,6 +623,7 @@
     d0, days, addDays, monday, springSlot, splitElement, mapWorkTypes, typesFor,
     healthPart, impactPart, agePart, exposurePart, winterClass, relevantFlood, citedFloodDate,
     proposeSlot, costOf, buildCards, stack, dayBatch, commitments, potKey, allocation,
+    weatherSensitive, forecastDays, dayForecast, weatherLine,
     answer, initialState, noWorkOrderCount, cardState, hourDefault, applyCorrections
   };
 });
