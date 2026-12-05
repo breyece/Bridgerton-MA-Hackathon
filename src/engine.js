@@ -582,6 +582,79 @@
     return severity === "Critical" || severity === "Severe" || urgency === "Immediate" || urgency === "ASAP";
   }
 
+  /* One proposed next step per finding. It does not book a crew or change a ticket. */
+  const ROUTINE_TASKS = [
+    { name: "drains", keywords: ["drain", "scupper"], winter: false },
+    { name: "joints", keywords: ["joint"], winter: true },
+    { name: "deck patching", keywords: ["deck patch", "pothole"], winter: true },
+    { name: "railing", keywords: ["railing", "guardrail"], winter: false },
+    { name: "signs", keywords: ["sign", "marker"], winter: false }
+  ];
+  const SPECIALIST_WORDS = ["beam", "girder", "pier", "abutment", "scour", "undermin", "bearing", "section loss", "weld", "structural", "rebar"];
+
+  function nextSeason(day) {
+    if (!day) return day;
+    const y = +String(day).slice(0, 4);
+    const m = +String(day).slice(5, 7);
+    if (m >= 12) return (y + 1) + "-04-01";
+    if (m <= 3) return y + "-04-01";
+    return String(day).slice(0, 10);
+  }
+
+  function nextStep(finding, bridge, crews, asOf) {
+    const f = finding || {};
+    const text = ((f.component || "") + " " + (f.element || "") + " " + (f.desc || "")).toLowerCase();
+    if (f.severity === "Critical" || f.severity === "Severe" || f.urgency === "Immediate" || f.urgency === "ASAP") {
+      return {
+        action: "Promptly present the cited finding to the responsible bridge engineer for evaluation and a decision on interim measures. Do not put it in the routine maintenance queue.",
+        constraint: "Urgent review must not wait for a booked crew. No closure, load restriction, or structural adequacy decision is made here."
+      };
+    }
+    if (f.severity === "Unclassified" || (f.publicReport && !f.severity && !f.urgency)) {
+      return {
+        action: "Engineer to classify this public-report excerpt and confirm whether action remains outstanding.",
+        constraint: "Urgency and severity were not inferred from narrative text."
+      };
+    }
+    if (/\brepaired\b|\breplaced\b/.test(text)) {
+      return {
+        action: "Confirm the scope of the reported repair and whether any deficiency remains.",
+        constraint: "A repair statement is not automatically treated as resolution of another finding."
+      };
+    }
+    if (SPECIALIST_WORDS.some(word => text.includes(word))) {
+      return {
+        action: "Engineer to define the repair scope and determine specialist or contract requirements.",
+        constraint: "Routine crews are not assigned to structural repair, bearing replacement, or scour countermeasures."
+      };
+    }
+    const task = ROUTINE_TASKS.find(row => row.keywords.some(word => text.includes(word)));
+    const stateOwned = bridge && String(bridge.owner) === "01";
+    if (!task || !stateOwned) {
+      return {
+        action: "Confirm the responsible owner and repair scope before proposing delivery resources.",
+        constraint: "No verified routine capability or ownership match."
+      };
+    }
+    let earliest = null;
+    let who = "";
+    (crews || []).forEach(crew => {
+      const id = String(crew.id || "");
+      const can = String(crew.canDo || "").toLowerCase();
+      if (id.includes("CONTRACTOR") || !can.includes(task.name) || !crew.bookedThrough) return;
+      let day = addDays(crew.bookedThrough, 1);
+      const start = String(asOf || "").slice(0, 10);
+      if (start && day < start) day = start;
+      if (task.winter) day = nextSeason(day);
+      if (!earliest || day < earliest) { earliest = day; who = crew.persona || id; }
+    });
+    const bound = earliest ? " Earliest simulated eligibility is " + earliest + (who ? " (" + who + ")" : "") + ". That is not an appointment." : "";
+    return {
+      action: "Engineer to confirm a " + task.name + " work scope before creating a work order.",
+      constraint: "Dates are earliest eligibility bounds only, not appointments. No task duration, travel time, holiday calendar, or competing-work allocation is known." + bound
+    };
+  }
+
   function answer(data, state, cmd) {
     const next = clone(state);
     next.hist = next.hist || [];
@@ -889,6 +962,6 @@
     healthPart, impactPart, agePart, exposurePart, winterClass, relevantFlood, citedFloodDate,
     proposeSlot, costOf, buildCards, stack, dayBatch, commitments, potKey, allocation,
     weatherSensitive, forecastDays, dayForecast, weatherLine, priorityOf, likelyDrop, stageLabel,
-    answer, initialState, noWorkOrderCount, cardState, hourDefault, applyCorrections
+    answer, initialState, noWorkOrderCount, cardState, hourDefault, applyCorrections, nextStep
   };
 });

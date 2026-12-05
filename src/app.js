@@ -213,7 +213,7 @@ function renderTable(rows) {
   };
   const none = rows.length ? "" : "<p>" + esc(empty[S.role] || empty.dispatcher) + "</p>";
   const note = S.reportNote ? "<p>" + esc(S.reportNote.text) + "</p>" : "";
-  const upload = (S.role === "dispatcher" && window.DESK_UPLOAD)
+  const upload = S.role === "dispatcher"
     ? '<label class="field">Inspection report <input id="reportFile" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf"></label>' + note
     : "";
   return '<section class="panel"><h2>What needs my decision?</h2>' + upload + '<div class="tools"><input id="q" placeholder="Search bridge, town, or words from the quote" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div>" + none + "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " in this queue." + (rows.length > 400 ? " Showing 400." : "") + "</p></section>";
@@ -241,15 +241,18 @@ function renderDetail() {
     : "";
   const cite = f.page ? ("Page " + f.page) : "No report page";
   const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the report at this page</a>' : esc(f.file || "");
+  const kind = f.simulated ? "SIMULATED" : (f.provenanceUnknown ? "" : "PUBLIC");
   const sim = f.simulated ? prov("SIMULATED") + "Simulated finding. " : "";
+  const step = E.nextStep(f, c.bridge, DATA.crews, S.asOf);
   return '<p class="muted">' + sim + (f.ocr ? "OCR, lower confidence. " : "") + esc(f.file || "") + "</p>"
     + "<p class=\"muted\">Ticket " + esc(c.id) + " · " + esc(woStatus(c)) + "</p>"
     + (scourNote(c.bridge) ? "<p>" + esc(scourNote(c.bridge)) + ' <a href="https://www.fhwa.dot.gov/engineering/hydraulics/policymemo/revguide.cfm">FHWA item 113</a></p>' : "")
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
     + healthChart(c.bridge) + "<p class=\"muted\">" + prov("DERIVED") + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
     + ((E.likelyDrop(c.bridge).flag) ? "<p>" + esc(E.likelyDrop(c.bridge).text) + " " + hq(HELP.drop) + "</p>" : "")
-    + "<blockquote><p>" + prov(f.simulated ? "SIMULATED" : "PUBLIC") + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
+    + "<blockquote><p>" + (kind ? prov(kind) : "") + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
     + (f.inspectorPriority ? "<p>Inspector priority: " + esc(f.inspectorPriority) + "</p>" : "")
+    + (step ? "<p>Proposed next step: " + esc(step.action) + "</p><p class=\"muted\">" + esc(step.constraint) + "</p>" : "")
     + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
     + "<p>" + prov("ESTIMATE") + "Estimate " + rangeText(c.cost) + " " + hq(HELP.prov) + "</p>"
     + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + (st.locked ? " disabled" : "") + "> I reviewed the evidence " + hq(HELP.verify) + "</label>"
@@ -577,9 +580,11 @@ function deskFinding(result, f) {
   const pri = splitPriority(f.priority);
   let severity = pri.severity, urgency = pri.urgency;
   if (f.rating && f.rating.value != null && f.rating.value <= 2) severity = "Critical";
+  if (!severity && f.needs_review) severity = "Unclassified";
   const nbi = result.bridge && result.bridge.nbi_2025 ? result.bridge.nbi_2025[f.component] : null;
   const notes = [];
-  if (f.extraction_confidence < 0.7) notes.push("Check against the report.");
+  if (f.needs_review) notes.push("Public town report. Severity was not coded on this sentence, so it needs review.");
+  else if (f.extraction_confidence < 0.7) notes.push("Check against the report.");
   if (f.rating && f.rating.value != null && typeof nbi === "number" && nbi - f.rating.value >= 2) {
     notes.push("Report rating is " + (nbi - f.rating.value) + " points under the NBI 2025 rating.");
   }
@@ -592,6 +597,9 @@ function deskFinding(result, f) {
     file: result.report.file,
     page: f.report && f.report.page,
     simulated: result.report.source_label === "SIMULATED",
+    publicReport: result.report.source_label === "PUBLIC",
+    provenanceUnknown: !result.report.source_label,
+    needsReview: !!f.needs_review,
     ocr: (result.report.ocr_pages || []).indexOf(f.report && f.report.page) >= 0,
     bdept: f.bdept,
     bin: f.bin,
@@ -609,7 +617,7 @@ function deskFinding(result, f) {
     note: notes.join(" "),
     inspDate: dm ? dm[3] + "-" + dm[1] + "-" + dm[2] : "",
     matchedWoIds: [],
-    sourceUrl: "uploads/" + encodeURIComponent(result.report.file) + "#page=" + ((f.report && f.report.page) || 1)
+    sourceUrl: result.report.openUrl ? result.report.openUrl + "#page=" + ((f.report && f.report.page) || 1) : ""
   };
 }
 function storeFindings(result) {
@@ -621,33 +629,29 @@ function storeFindings(result) {
 function uploadReport(file) {
   S.reportNote = { kind: "ok", text: "Reading " + file.name + "." };
   render();
-  const body = new FormData();
-  body.append("file", file, file.name);
-  fetch("/api/extract", { method: "POST", body: body }).then(r => r.json()).then(result => {
+  window._reportUrls = window._reportUrls || {};
+  if (window._reportUrls[file.name]) URL.revokeObjectURL(window._reportUrls[file.name]);
+  const openUrl = URL.createObjectURL(file);
+  window._reportUrls[file.name] = openUrl;
+  ReportExtract.extractFile(file, ReportExtract.fromDesk(DATA.bridges)).then(result => {
     if (!result || result.status === "no_match") {
       S.reportNote = { kind: "error", text: (result && result.notes && result.notes[0]) || "No bridge matches. Nothing saved." };
       render();
       return;
     }
+    result.report.openUrl = openUrl;
+    const replacedN = DATA.findings.filter(row => row.uploaded && row.file === result.report.file).length;
     storeFindings(result);
     const bridge = result.bridge || {};
     const extra = (result.notes || []).filter(Boolean).join(" ");
-    const replaced = result.replaced ? " Replaced " + result.replaced + " earlier findings." : "";
+    const replaced = replacedN ? " Replaced " + replacedN + " earlier findings." : "";
     S.reportNote = { kind: "ok", text: result.report.file + ": matched " + (result.bdept || "") + " (" + (bridge.facility || "facility") + ", " + (bridge.town || "town") + "). " + (result.findings || []).length + " findings." + replaced + (extra ? " " + extra : "") };
     if (result.findings && result.findings[0]) S.selected = result.findings[0].finding_id;
     render();
   }).catch(() => {
-    S.reportNote = { kind: "error", text: "The report was not read. Open this page from the desk server." };
+    S.reportNote = { kind: "error", text: "The report was not read. Use a PDF with a text layer." };
     render();
   });
 }
 render();
-fetch("/api/ready").then(r => r.ok ? r.json() : null).then(info => {
-  if (!info || !info.ok) return;
-  window.DESK_UPLOAD = true;
-  return fetch("/api/reports").then(r => r.json()).then(rows => {
-    (rows || []).forEach(storeFindings);
-    render();
-  });
-}).catch(() => {});
 }
