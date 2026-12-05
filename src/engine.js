@@ -677,7 +677,7 @@
       st.referral = reason;
       st.evidenceVerified = true;
       st.verified = true;
-      label = "Sent to Engineer";
+      label = "Sent to Keanu Reeves";
     } else if (action === "accept") {
       if (st.stage !== "referred") {
         next.hist.pop();
@@ -693,7 +693,7 @@
       }
       st.stage = "found";
       st.referral = st.referral || "";
-      label = "Returned to Dispatcher";
+      label = "Sent to Denzel Washington";
     } else if (action === "resolve") {
       if (!reason) {
         next.hist.pop();
@@ -714,7 +714,7 @@
       st.verified = true;
       st.stage = "verified";
       st.verifiedBy = who;
-      label = "Sent to Program manager";
+      label = "Sent to Viola Davis";
     } else if (action === "fund") {
       if ((st.stage || "found") !== "verified") {
         next.hist.pop();
@@ -729,7 +729,7 @@
       st.funded = true;
       st.approvedBy = who;
       st.approvedAt = new Date().toISOString();
-      label = "Sent to Engineer";
+      label = "Sent to Keanu Reeves";
     } else if (action === "start") {
       if (st.stage !== "scheduled") {
         next.hist.pop();

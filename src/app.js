@@ -383,12 +383,6 @@ function doAnswer(id, action, host, extra) {
   S = res.state;
   save();
   const last = S.log[S.log.length - 1];
-  const named = {
-    "Sent to Program manager": "Sent to Viola Davis",
-    "Sent to Engineer": "Sent to Keanu Reeves",
-    "Returned to Dispatcher": "Sent to Denzel Washington"
-  };
-  if (last && named[last.action]) last.action = named[last.action];
   toast(last && last.action);
   render();
 }

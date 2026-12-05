@@ -72,7 +72,7 @@ assert.equal(E.answer(data, st, { id: scour.id, action: "verify", who: st.who, r
 const verified = E.answer(data, st, { id: scour.id, action: "verify", who: st.who, role: "Dispatcher", verified: true, reason: "The quote matches the report." });
 assert.equal(verified.ok, true);
 assert.equal(verified.state.st[scour.id].stage, "verified");
-assert.equal(verified.state.log[verified.state.log.length - 1].action, "Sent to Program manager");
+assert.equal(verified.state.log[verified.state.log.length - 1].action, "Sent to Viola Davis");
 const funded = E.answer(data, verified.state, { id: scour.id, action: "fund", who: "Viola Davis", role: "Program manager", reason: "District maintenance covers the midpoint." });
 assert.equal(funded.ok, true);
 assert.equal(funded.state.st[scour.id].stage, "approved");
