@@ -520,9 +520,12 @@
   const STAGE_LABEL = {
     found: "Found",
     verified: "Verified",
+    referred: "With engineer",
+    accepted: "Accepted",
     approved: "Approved & funded",
     scheduled: "Scheduled",
     progress: "In progress",
+    linked: "Linked",
     done: "Done"
   };
 
@@ -538,7 +541,7 @@
     let level = 4, name = "Monitor", key = "monitor";
     if (f.severity === "Critical" || f.urgency === "Immediate" || (low != null && low <= 2) || (scour != null && scour <= 3) || closed) {
       level = 1; name = "Critical"; key = "crit";
-    } else if (f.severity === "Severe" || f.urgency === "ASAP" || b.condition === "P" || (low != null && low <= 4) || posted === "P" || (scour != null && scour <= 5)) {
+    } else if (f.severity === "Severe" || f.urgency === "ASAP" || b.condition === "P" || (low != null && low <= 4) || posted === "P") {
       level = 2; name = "Urgent"; key = "urgent";
     } else if (f.severity === "Moderate" || f.urgency === "Prioritize" || b.condition === "F" || (low != null && low <= 6)) {
       level = 3; name = "Routine"; key = "routine";
@@ -565,7 +568,9 @@
     if (!flag) return { flag: false, text: "" };
     const bits = ["the lowest rating dropped in an earlier year"];
     if (flat >= 5) bits.push("it has sat at " + low + " for " + flat + " years");
-    if (scour <= 5) bits.push("scour item 113 is " + scour);
+    if (scour <= 3) bits.push("item 113 is " + scour + ", scour critical");
+    else if (scour === 4) bits.push("item 113 is 4, stable for the assessed scour condition, with protective action needed");
+    else if (scour === 5) bits.push("item 113 is 5, stable for the assessed scour condition");
     if (age >= 80) bits.push("it was built in " + bridge.yearBuilt);
     if (adt >= 8000) bits.push("daily traffic is " + adt);
     return { flag: true, text: "Likely to drop. " + bits.join(", ") + "." };
@@ -612,7 +617,6 @@
       next.hist.pop();
       return { ok: false, error: "Verify the extracted finding before approving.", state: next };
     }
-    if (action === "verify") st.verified = true;
     if (cmd.corrections) st.corrections = Object.assign({}, st.corrections, cmd.corrections);
     if (cmd.hours != null && cmd.hours !== "") st.hours = +cmd.hours;
     if (cmd.chargeGrant != null) st.chargeGrant = !!cmd.chargeGrant;
@@ -641,6 +645,63 @@
       st.decision = "reject"; st.reason = reason; st.locked = true; label = "Not a finding";
     } else if (action === "hours") {
       label = "Set hours " + st.hours;
+    } else if (action === "link") {
+      const orderId = (cmd.orderId || "").trim();
+      if (!orderId) {
+        next.hist.pop();
+        return { ok: false, error: "Enter the existing work order id.", state: next };
+      }
+      if (!reason) {
+        next.hist.pop();
+        return { ok: false, error: "A rationale is required.", state: next };
+      }
+      if (!cmd.verified && !st.verified) {
+        next.hist.pop();
+        return { ok: false, error: "Check that you reviewed the evidence. That check is separate from urgency.", state: next };
+      }
+      st.stage = "linked";
+      st.linkedWoId = orderId;
+      st.evidenceVerified = true;
+      st.verified = true;
+      label = "Linked " + orderId;
+    } else if (action === "route") {
+      if (!reason) {
+        next.hist.pop();
+        return { ok: false, error: "Write the referral question.", state: next };
+      }
+      if (!cmd.verified && !st.verified) {
+        next.hist.pop();
+        return { ok: false, error: "Check that you reviewed the evidence. That check is separate from urgency.", state: next };
+      }
+      st.stage = "referred";
+      st.referral = reason;
+      st.evidenceVerified = true;
+      st.verified = true;
+      label = "Sent to Engineer";
+    } else if (action === "accept") {
+      if (st.stage !== "referred") {
+        next.hist.pop();
+        return { ok: false, error: "Accept is for a referral that is with the engineer.", state: next };
+      }
+      st.stage = "accepted";
+      st.acceptedBy = who;
+      label = "Accepted";
+    } else if (action === "return") {
+      if (!reason) {
+        next.hist.pop();
+        return { ok: false, error: "A rationale is required.", state: next };
+      }
+      st.stage = "found";
+      st.referral = st.referral || "";
+      label = "Returned to Dispatcher";
+    } else if (action === "resolve") {
+      if (!reason) {
+        next.hist.pop();
+        return { ok: false, error: "A rationale is required.", state: next };
+      }
+      st.stage = "done";
+      st.doneOn = next.asOf;
+      label = "Resolved";
     } else if (action === "verify") {
       if (!st.verified && !cmd.verified) {
         next.hist.pop();
@@ -710,7 +771,7 @@
         label = "Work order requested " + st.woId;
       }
     } else if (action === "schedule") {
-      if (st.stage !== "approved" && !st.requested) {
+      if (st.stage !== "approved" && st.stage !== "accepted" && !st.requested) {
         next.hist.pop();
         return { ok: false, error: "The program manager approves funding before a crew date is set.", state: next };
       }
@@ -746,7 +807,10 @@
       asOf: next.asOf,
       role: roleName,
       who,
+      ticket: cmd.id,
       findingId: cmd.id,
+      orderId: st.linkedWoId || "",
+      referral: st.referral || "",
       structure: raw.structure,
       bdept: raw.bdept,
       action: label,

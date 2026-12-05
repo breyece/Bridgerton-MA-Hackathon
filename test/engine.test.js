@@ -81,6 +81,16 @@ assert.equal(tooSoon.ok, false);
 const cards = E.buildCards(data, funded.state);
 assert.equal(cards[0].stage, "approved");
 assert.equal(cards[0].rank.key, "crit");
+assert.equal(E.priorityOf({ severity: "Unclassified", needsReview: true }, { lowest: 4, condition: "P", posted: "P", scour113: 4 }).key, "urgent");
+assert.equal(E.priorityOf({}, { lowest: 7, condition: "G", scour113: 4 }).key, "monitor");
+const routed = E.answer(data, st, { id: scour.id, action: "route", who: "Denzel Washington", role: "Dispatcher", verified: true, reason: "Is the fascia a hazard to traffic?" });
+assert.equal(routed.ok, true);
+assert.equal(routed.state.st[scour.id].stage, "referred");
+assert.equal(routed.state.log[routed.state.log.length - 1].ticket, scour.id);
+const linked = E.answer(data, st, { id: scour.id, action: "link", who: "Denzel Washington", role: "Dispatcher", verified: true, reason: "Already open.", orderId: "WO-42" });
+assert.equal(linked.ok, true);
+assert.equal(linked.state.st[scour.id].stage, "linked");
+assert.equal(linked.state.st[scour.id].linkedWoId, "WO-42");
 const jointFinding = {
   id: "J1", structure: "X", component: "DECK", element: "Joints",
   desc: "Joints Joint seal torn", severity: "Minor", urgency: "Schedule",

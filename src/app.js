@@ -9,7 +9,7 @@ const PERSONA = {
   engineer: { who: "Keanu Reeves", role: "Engineer" }
 };
 const DEMO_NAMES = ["Viola Davis", "Denzel Washington", "Keanu Reeves", "Sandra Bullock", "Idris Elba", "Meryl Streep"];
-const STAGES = ["found", "verified", "approved", "scheduled", "progress", "done"];
+const STAGES = ["found", "verified", "referred", "approved", "scheduled", "progress", "done"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => n == null || Number.isNaN(+n) ? "—" : "$" + Math.round(+n).toLocaleString();
 function fmtDay(s) {
@@ -44,7 +44,7 @@ function queue() {
   const want = S.role === "pm" ? "verified" : S.role === "engineer" ? null : "found";
   let rows = CARDS.filter(c => {
     const s = stageOf(c);
-    if (S.role === "engineer") return s === "approved" || s === "scheduled" || s === "progress";
+    if (S.role === "engineer") return s === "referred" || s === "accepted" || s === "approved" || s === "scheduled" || s === "progress";
     return s === want;
   });
   const q = (S.query || "").toLowerCase();
@@ -136,7 +136,10 @@ const HELP = {
   kpiCost: "Low-to-high estimate for the rows in the queue. Click to sort by the high end.",
   spark: "Y axis is the NBI condition rating, 0 worst to 9 best. Shaded bands are Poor 0–4, Fair 5–6, and Good 7–9. The line is the lowest of deck, superstructure, substructure, and culvert each year. Joined on the current structure number.",
   drop: "Likely to drop when the lowest rating has fallen in an earlier year, is still 5 or below, and any one of these is true: it has sat there at least 5 years, scour item 113 is 5 or below, or the bridge was built at least 80 years ago. The sentence lists which of those fired. It is not a model score.",
-  pri: "Critical: closed or scour item 113 at 3 or below, or a lowest rating of 2 or below, or a Critical/Immediate finding. Urgent: Poor, posted, scour 4 or 5, lowest rating 3 or 4, or Severe/ASAP. Routine: Fair, lowest 5 or 6, or Moderate/Prioritize. Monitor: the rest. Needs review: an OCR or unclassified sentence that is not already Critical or Urgent. Sort is that order.",
+  pri: "Critical: closed, scour item 113 at 3 or below, lowest rating 0–2, or a Critical/Immediate finding. Urgent: Poor, posted, or lowest rating 3–4, or Severe/ASAP. Item 113 of 4 or 5 is stable for the assessed scour, not scour critical. Routine: Fair or lowest 5–6. Monitor: the rest. Needs review: an unclassified sentence that is not already Critical or Urgent. Evidence reviewed is a separate check.",
+  route: "Sends this ticket to the engineer with the rationale as the referral question. A Critical ticket does not wait for funding. The ticket id does not change.",
+  link: "Records an existing work order id and removes the ticket from every active queue.",
+  engineerAct: "Accept keeps it with you. Return to dispatcher puts it back in that queue only. Resolve closes it. Each step is a new log row.",
   atRisk: "Critical or Urgent bridges that are still Found. The dispatcher has not verified a quote, so there is no funding decision yet.",
   quote: "The quote is the extract from that page. The link opens the source PDF. This page does not host the file and does not upload anything. Read the quote before you check the box.",
   reconcile: "Repeated: same component and same words as the prior report, with the same quantity, severity, and urgency. Changed: one of those three differs. Newly documented: this report has no matching prior line. Prior resolution unknown: there is no prior report, so a missing line is not called fixed.",
@@ -209,7 +212,10 @@ function renderDetail() {
     : "";
   const cite = f.page ? ("Page " + f.page) : "No report page";
   const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the source PDF</a>' : esc(f.file || "");
-  return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file || "") + "</p>"
+  const sim = f.simulated ? prov("SIMULATED") + "Simulated finding. " : "";
+  return '<p class="muted">' + sim + (f.ocr ? "OCR, lower confidence. " : "") + esc(f.file || "") + "</p>"
+    + "<p class=\"muted\">Ticket " + esc(c.id) + " · " + esc(woStatus(c)) + "</p>"
+    + (scourNote(c.bridge) ? "<p>" + esc(scourNote(c.bridge)) + ' <a href="https://www.fhwa.dot.gov/engineering/hydraulics/policymemo/revguide.cfm">FHWA item 113</a></p>' : "")
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
     + healthChart(c.bridge) + "<p class=\"muted\">" + prov("DERIVED") + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
     + ((E.likelyDrop(c.bridge).flag) ? "<p>" + esc(E.likelyDrop(c.bridge).text) + " " + hq(HELP.drop) + "</p>" : "")
@@ -221,17 +227,47 @@ function renderDetail() {
     + roleActions(c, st, slot, suggest);
 }
 
+function scourNote(bridge) {
+  const s = bridge && bridge.scour113;
+  if (s == null || s === "" || s === "N") return "";
+  if (typeof s === "number" && s <= 3) return "Item 113 is " + s + ": scour critical.";
+  if (s === 4) return "Item 113 is 4: stable for the assessed scour condition. Protective action is needed. This is not scour critical.";
+  if (s === 5) return "Item 113 is 5: stable for the assessed scour condition. Scour is within the footing or piles.";
+  return "Item 113 is " + s + ".";
+}
+function woStatus(c) {
+  const f = c.finding || {};
+  const st = c.st || {};
+  if (st.linkedWoId) return "Linked to " + st.linkedWoId;
+  if (f.publicReport || (DATA.meta && DATA.meta.mode === "nbi")) return "Work-order status unknown";
+  if (f.matchedWoIds && f.matchedWoIds.length) return "Matching work order " + f.matchedWoIds[0];
+  if (f.simulated) return "No matching work order in the simulated log";
+  return "Work-order status unknown";
+}
 function roleActions(c, st, slot, suggest) {
   const stage = stageOf(c);
   const rank = c.rank || { name: "", key: "monitor", needsReview: false };
-  const head = '<p class="pri-' + esc(rank.key) + '">' + esc(rank.name) + (rank.needsReview && rank.key !== "review" ? " · Needs review" : "") + " " + hq(HELP.pri) + "</p>";
+  const head = '<p class="pri-' + esc(rank.key) + '">Priority ' + esc(rank.name) + (rank.needsReview && rank.key !== "review" ? " · Needs review" : "") + " " + hq(HELP.pri) + "</p>";
   const reason = '<input class="txt" data-reason placeholder="Rationale" aria-label="Rationale"> ' + hq(HELP.rationale);
+  const ticket = '<p class="muted">Ticket ' + esc(c.id) + "</p>";
   let body = "";
   if (S.role === "dispatcher" && stage === "found") {
-    body = '<button type="button" class="btn p" data-a="verify">Verify quote</button> ' + hq(HELP.verify);
+    const routine = rank.key === "crit"
+      ? ""
+      : '<button type="button" class="btn p" data-a="verify">Verify quote</button> ' + hq(HELP.verify);
+    const direct = rank.key === "crit" ? '<p class="muted">Critical referrals go to the engineer. They do not wait for a funding step.</p>' : "";
+    body = direct + routine
+      + '<button type="button" class="btn" data-a="route">Route to engineer</button> ' + hq(HELP.route)
+      + '<label class="field">Order id <input data-order placeholder="Existing order" aria-label="Existing work order"></label>'
+      + '<button type="button" class="btn" data-a="link">Link existing work order</button> ' + hq(HELP.link);
   } else if (S.role === "pm" && stage === "verified") {
     body = '<button type="button" class="btn p" data-a="fund">Approve and fund</button> ' + hq(HELP.approve);
-  } else if (S.role === "engineer" && stage === "approved") {
+  } else if (S.role === "engineer" && stage === "referred") {
+    body = "<p>Referral: " + esc(st.referral || "") + "</p><p class=\"muted\">Evidence reviewed: " + (st.evidenceVerified ? "yes" : "no") + ".</p>"
+      + '<button type="button" class="btn p" data-a="accept">Accept</button> '
+      + '<button type="button" class="btn" data-a="return">Return to dispatcher</button> '
+      + '<button type="button" class="btn" data-a="resolve">Resolve</button> ' + hq(HELP.engineerAct);
+  } else if (S.role === "engineer" && (stage === "approved" || stage === "accepted")) {
     body = (suggest ? "<p>" + esc(suggest) + "</p>" : "<p class=\"muted\">" + (slot.ok ? ("Calendar " + fmtDay(slot.date) + " · " + (slot.persona ? slot.persona + " · " : "") + slot.crew) : esc(slot.reason || "Enter hours")) + "</p>")
       + '<button type="button" class="btn" data-a="schedule" data-choice="suggested"' + (!slot.suggestedDate ? " disabled" : "") + ">Schedule suggested day</button> " + hq(HELP.accept)
       + '<button type="button" class="btn p" data-a="schedule" data-choice="kept"' + (!slot.ok ? " disabled" : "") + ">Keep calendar day</button> " + hq(HELP.keep);
@@ -256,7 +292,7 @@ function renderStepper() {
   const counts = {};
   STAGES.forEach(s => counts[s] = 0);
   CARDS.forEach(c => { const s = stageOf(c); if (counts[s] != null) counts[s] += 1; });
-  const labels = { found: "Found", verified: "Verified", approved: "Approved", scheduled: "Scheduled", progress: "In progress", done: "Done" };
+  const labels = { found: "Found", verified: "Verified", referred: "With engineer", approved: "Funded", scheduled: "Scheduled", progress: "In progress", done: "Done" };
   document.getElementById("stepper").innerHTML = STAGES.map(s => "<li><b>" + counts[s] + "</b>" + labels[s] + "</li>").join("");
 }
 function renderDone() {
@@ -268,9 +304,10 @@ function renderDone() {
 function render() {
   recompute();
   if (!S.who) { S.who = PERSONA.pm.who; S.personRole = PERSONA.pm.role; }
-  if (!S.selected || !byId(S.selected)) {
-    const demo = CARDS.find(c => c.finding.bdept === "A-13-020" && /scour/i.test(c.finding.element || "")) || CARDS.find(c => c.finding.bdept === "A-13-020");
-    if (demo) S.selected = demo.id;
+  const mine = queue();
+  if (!mine.some(c => c.id === S.selected)) {
+    const footing = mine.find(c => c.finding.bdept === "A-13-020" && /undermin/i.test(c.finding.quote || ""));
+    S.selected = (footing || mine[0] || {}).id || null;
   }
   document.querySelectorAll("#sets button").forEach(bt => bt.setAttribute("aria-pressed", (S.dataset || "sample") === bt.dataset.set || ((S.dataset || "sample") === "sample" && bt.dataset.set === "sample") ? "true" : "false"));
   document.documentElement.setAttribute("data-theme", S.theme || "night");
@@ -322,6 +359,7 @@ function doAnswer(id, action, host, extra) {
     who: S.who,
     role: S.personRole,
     reason: reasonEl ? reasonEl.value : "",
+    orderId: host.querySelector && host.querySelector("[data-order]") ? host.querySelector("[data-order]").value : "",
     hours: hoursEl ? hoursEl.value : undefined,
     verified: !!(host.querySelector && host.querySelector("[data-verify]") && host.querySelector("[data-verify]").checked)
   }, extra || {}));
@@ -340,8 +378,8 @@ document.addEventListener("click", e => {
   if (qmark && (t === qmark || t.parentElement === qmark)) { qmark.classList.toggle("on"); return; }
   if (t.id === "theme") { S.theme = (S.theme || "night") === "night" ? "day" : "night"; save(); render(); return; }
   if (t.id === "copy") {
-    const header = "logged_at,as_of,role,who,finding,bridge,action,reason";
-    const lines = S.log.map(l => [l.at, l.asOf, l.role, l.who, l.findingId, l.bdept, l.action, '"' + String(l.reason || "").replace(/"/g, '""') + '"'].join(","));
+    const header = "logged_at,as_of,role,who,ticket,bridge,action,reason,order_id";
+    const lines = S.log.map(l => [l.at, l.asOf, l.role, l.who, l.ticket || l.findingId, l.bdept, l.action, '"' + String(l.reason || "").replace(/"/g, '""') + '"', l.orderId || ""].join(","));
     const csv = [header].concat(lines).join("\n");
     const out = document.getElementById("out");
     out.value = csv; out.style.display = "block";

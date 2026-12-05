@@ -4,15 +4,16 @@ A district engineer opens this and sees how many inspection findings never becam
 
 ## Open the demo
 
-Double-click [`app/index.html`](app/index.html). No server and no install.
+Double-click [`app/index.html`](app/index.html). No server and no install. Three minutes:
 
-As-of date defaults to **5 Dec 2026** (inside the winter ban). Type a name under “Signing as”. The dispatcher view’s first card should be **A-13-001 Ashfield**, critical scour after the 29 Jul 2026 flood, no matching work order.
+1. The page opens as program manager **Viola Davis** (a demo name). The large number is Critical or Urgent bridges still with the dispatcher. Budget is under that.
+2. Choose **Dispatcher**. The name becomes **Denzel Washington**. The queue is only Found tickets. Open **A-13-020 Ashfield**. The substructure rating is 4 (Poor) and item 113 is 4: stable for the assessed scour condition, with protective action needed. That is not scour critical. Check **I reviewed the evidence**, write a rationale, and click **Verify quote**. The row leaves this queue. The note says Sent to Program manager.
+3. Choose **Program manager**. That same ticket id is here once. **Approve and fund**. It leaves. The note says Sent to Engineer.
+4. Choose **Engineer** (**Keanu Reeves**). **Keep calendar day**. The crew is labeled SIMULATED. Then mark in progress and done.
 
-Three views, one engine, one log:
+A Critical simulated finding, such as **A-13-001**, uses **Route to engineer** and does not wait for funding. **Link existing work order** asks for an order id and a reason, then takes the ticket out of the active queues. Where this desk has no work-order feed, the line says **Work-order status unknown**.
 
-1. **Project manager.** The 235, rating flatness (93% of NBI year-pairs unchanged), poor bridges stuck 5+ years (27), backlog by crew, and the budget boxes.
-2. **Dispatcher.** Verify the extracted text, then Approve, Defer (reason required), or Escalate. About six cards, one bridge at a time.
-3. **Engineer.** Only approved orders, with crew, slot, cost, and who approved.
+The strip at the top counts each stage. Export writes the CSV, including the ticket id. Refresh keeps the log in this browser.
 
 Export the log from the menu. It is the audit file: time, role, who, finding, action, reason.
 
@@ -76,15 +77,15 @@ Slots never start before the day after `BOOKED_THROUGH`, never exceed weekly hou
 
 ## What is not in this build
 
-- The 9 real public inspection reports. Different form. Not mixed into the simulated work-order test.
-
-Scanned reports are in the queue. The bake-off is `docs/ocr-eval.md`. OCRmyPDF’s sidecar text won. Those cards are labeled OCR, lower confidence, and they are not part of the 235.
+- A public statewide work-order feed. Those rows say "Work-order status unknown." The 235 figure is only the simulated text reports.
 - The desk does not write `stages/07-dispatch/output/approved.csv`. Export the log if you want that queue on disk.
+
+The nine town reports are in the queue as public sentences. Scanned OCR cards stay labeled and are not part of the 235.
 
 ## Three-minute path
 
-1. Open `app/index.html`. Read 235 of 307.
-2. Project manager: 93% of ratings unchanged, 27 poor bridges stuck at least five years, District 1 budget.
-3. Dispatcher: Ashfield scour. Check Verified, enter hours (there is no hour median for scour), Approve.
-4. Engineer: the order sits on D1-CONTRACTOR on or after 1 Mar 2027. It was not sent.
-5. Export the CSV.
+1. Open `app/index.html`. The program manager page leads with at-risk bridges that still have no action, then the budget.
+2. Dispatcher: A-13-020 Ashfield. Evidence check, rationale, Verify quote. The ticket leaves this queue.
+3. Program manager: the same ticket id is waiting. Approve and fund.
+4. Engineer: keep the calendar day on a SIMULATED crew. For a Critical simulated finding such as A-13-001, use Route to engineer instead of Verify.
+5. Export the CSV. Refresh the page. The log is still there.
