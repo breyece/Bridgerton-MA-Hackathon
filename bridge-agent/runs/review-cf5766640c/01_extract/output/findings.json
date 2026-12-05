@@ -1,0 +1,90 @@
+{
+  "current": {
+    "structure_number": "S170093G6DOT634",
+    "inspection_date": "2022-11-12",
+    "provenance": "SIMULATED",
+    "method": "structured-table-bbox-v1",
+    "text_extraction": {
+      "method": "native-text"
+    },
+    "findings": [
+      {
+        "id": "F001",
+        "component": "DECK / Deck",
+        "description": "Spalls with exposed rebar in wheel paths",
+        "quantity": "320 SF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Spalls with exposed rebar in wheel paths",
+          "bbox": [
+            169.0,
+            402.615,
+            419.0,
+            417.615
+          ]
+        }
+      },
+      {
+        "id": "F002",
+        "component": "SUPER / Beams/girders",
+        "description": "Paint system failed; active corrosion at fascia beams",
+        "quantity": "43 LF",
+        "severity": "Minor",
+        "urgency": "Schedule",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Paint system failed; active corrosion at fascia beams",
+          "bbox": [
+            169.0,
+            417.615,
+            419.0,
+            432.615
+          ]
+        }
+      },
+      {
+        "id": "F003",
+        "component": "SUB / Abutments",
+        "description": "Spalled bridge seat; bearing area reduced",
+        "quantity": "407 SF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Spalled bridge seat; bearing area reduced",
+          "bbox": [
+            169.0,
+            432.615,
+            419.0,
+            447.615
+          ]
+        }
+      },
+      {
+        "id": "F004",
+        "component": "SUB / Piers",
+        "description": "Pier cap spalling with exposed rebar",
+        "quantity": "453 SF",
+        "severity": "Moderate",
+        "urgency": "Prioritize",
+        "classification": "report-stated",
+        "evidence": {
+          "page": 1,
+          "quote": "Pier cap spalling with exposed rebar",
+          "bbox": [
+            169.0,
+            447.615,
+            419.0,
+            465.615
+          ]
+        }
+      }
+    ]
+  },
+  "prior": null
+}

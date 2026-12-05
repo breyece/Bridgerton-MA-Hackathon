@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "review-cf5766640c",
+  "structure_number": "S170093G6DOT634",
+  "as_of": "2026-12-05",
+  "created_at": "2026-12-05T19:09:38.862867+00:00",
+  "report": {
+    "path": "../../../data/bridges/docs/SIMULATED_inspection_reports/S-17-009_3G6_Somerville_routine_2022-11-12.pdf",
+    "sha256": "41edc975a3e198a28d10bf8ec91ebed59efed2b7d624ea6fd07087ce2ba3c423"
+  },
+  "prior_report": null,
+  "sources": {
+    "DERIVED_bridges.csv": {
+      "path": "../../../data/bridges/DERIVED_bridges.csv",
+      "sha256": "caf48bcbc80f5af5a0bf3ee842c8e7d81304ef2c1b6bbf02e3be4865f02f963c"
+    },
+    "DERIVED_rating_history.csv": {
+      "path": "../../../data/bridges/DERIVED_rating_history.csv",
+      "sha256": "ee71a4f405e45c5a52a419ba8761e88eeede1dccbeddfaf9d3cb22ea9eceb3d7"
+    },
+    "SIMULATED_work_orders.csv": {
+      "path": "../../../data/bridges/SIMULATED_work_orders.csv",
+      "sha256": "63632c5407d9564a158ff2ec1a100eb6f99bced5f9e32c2c30ca3af87a43a90c"
+    },
+    "SIMULATED_crews_calendar.csv": {
+      "path": "../../../data/bridges/SIMULATED_crews_calendar.csv",
+      "sha256": "689100bfceacd1b05fc5bf5a65754469a5efb1f6be4220adc8e62c44bbf29065"
+    }
+  },
+  "input_digests": {
+    "inventory.json": "c425893cbbc90d9e470d27f23afa676df989840e37219631490fc408366e7af1",
+    "history.json": "429e55dfeeffc7dc3f13959f64072e81613ddd807617b21ab31213c902b2b5be",
+    "work-orders.json": "5b30ec41387ed7aac98a29c88727d71d8ff027cc4fced6bbdfca4d372e330c13",
+    "crews.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

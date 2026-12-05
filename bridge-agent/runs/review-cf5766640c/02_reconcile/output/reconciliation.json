@@ -1,0 +1,82 @@
+{
+  "structure_number": "S170093G6DOT634",
+  "provenance": "SIMULATED",
+  "changes": [
+    {
+      "finding_id": "F001",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F002",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F003",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    },
+    {
+      "finding_id": "F004",
+      "change": "no-prior-report",
+      "prior_finding_id": null
+    }
+  ],
+  "not_mentioned": [],
+  "warnings": [
+    "Report is 1484 days old as of 2026-12-05; verify current conditions before using it for a present-day decision.",
+    "No previous report was available; findings cannot be called new defects.",
+    "Inspection findings are SIMULATED, not real conditions of this bridge."
+  ],
+  "inventory": {
+    "STRUCTURE_NUMBER_008": "S170093G6DOT634",
+    "TOWN": "Somerville",
+    "FACILITY_CARRIED_007": "HWY   SYCAMORE ST",
+    "HIGHWAY_DISTRICT_002": "04",
+    "BRIDGE_CONDITION": "F",
+    "LOWEST_RATING": "5",
+    "ADT_029": "1160",
+    "DETOUR_KILOS_019": "2",
+    "OWNER_022": "01",
+    "MAINTENANCE_021": "01",
+    "DECK_COND_058": "7",
+    "SUPERSTRUCTURE_COND_059": "7",
+    "SUBSTRUCTURE_COND_060": "5"
+  },
+  "history": [
+    {
+      "NBI_YEAR": "2023",
+      "CURRENT_STRUCTURE_NUMBER_008": "S170093G6DOT634",
+      "STRUCTURE_NUMBER_008": "S170093G6DOT634",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "7",
+      "SUPERSTRUCTURE_COND_059": "7",
+      "SUBSTRUCTURE_COND_060": "5",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2024",
+      "CURRENT_STRUCTURE_NUMBER_008": "S170093G6DOT634",
+      "STRUCTURE_NUMBER_008": "S170093G6DOT634",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "7",
+      "SUPERSTRUCTURE_COND_059": "7",
+      "SUBSTRUCTURE_COND_060": "5",
+      "CULVERT_COND_062": "N"
+    },
+    {
+      "NBI_YEAR": "2025",
+      "CURRENT_STRUCTURE_NUMBER_008": "S170093G6DOT634",
+      "STRUCTURE_NUMBER_008": "S170093G6DOT634",
+      "LINK_METHOD": "BR.DEPT.NO.+BIN (first 9 characters)",
+      "DECK_COND_058": "7",
+      "SUPERSTRUCTURE_COND_059": "7",
+      "SUBSTRUCTURE_COND_060": "5",
+      "CULVERT_COND_062": "N"
+    }
+  ],
+  "open_work_orders": [],
+  "closed_work_order_count": 11,
+  "work_order_note": "SIMULATED. No defect-to-work-order identifier exists. Same-bridge orders are context only; closed orders do not prove a finding was repaired."
+}
