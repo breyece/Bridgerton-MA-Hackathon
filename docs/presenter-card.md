@@ -38,6 +38,23 @@ If asked what the AI did: "Nothing live. Matching in the exercise set is a rule:
 
 If asked which data are real: "The Ashfield sentence, the page, the NBI ratings, and item 113 are public. Crews, hours, and the 235 match are exercise data and labeled."
 
+If asked whether three people can use it today: "Not from three machines. A second browser on this same link does not see the ticket. Three people pass one laptop, or one person exports the CSV and sends that file."
+
+If asked what evidence you have that it saves time: "I only timed this page. I did not time the current process, so I cannot say it is faster. In one WebKit run of this script, search to Approve and fund was 15.4 seconds and 8 clicks."
+
+## What that run measured
+
+WebKit on https://rawcdn.githack.com/breyece/Bridgerton-MA-Hackathon/c4e7ad9/app/index.html after the host's Open the page click. Pauses were 55 ms per typed character, 700 ms before a click, and 1.2 s to look at a result. These are the click times, not the spoken three minutes.
+
+- Problem, once the desk was visible: 1.2 s
+- Passage, through the quote and the report link: 6.5 s
+- Handoff, verify, fund, and schedule: 16.4 s
+- Record, Day, refresh, and export: 3.1 s
+- Click path in total: 28.1 s
+- Search field to Approve and fund: 15.4 s, 8 clicks (search, the row, the evidence check, the rationale, Verify quote, View as program manager, the fund rationale, Approve and fund)
+
+28.1 s of clicks fits inside the spoken 3 minutes, so no click was cut. The second WebKit window did not list the ticket the first window had scheduled. The CSV line kept the rationale `Footing quote, page 5, "hidden by design".` with the comma and the quotes, ticket `PUB-A-13-020#11`, and bridge id `A130200FMMUNNBI`.
+
 ## If you have ten extra seconds
 
 Link an existing order on a second row: type an order id and a reason. Say one order can cover more than one finding, and the same pair is not stored twice.
