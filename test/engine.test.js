@@ -1,0 +1,99 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const E = require("../src/engine.js");
+
+assert.deepStrictEqual(E.mapWorkTypes("CHANNEL", "Scour Following the July 29, 2026 flood, undermining"), []);
+assert.deepStrictEqual(E.mapWorkTypes("SUPER", "Bearings Replace 4 elastomeric bearings; jack superstructure."), []);
+assert.deepStrictEqual(E.mapWorkTypes("SUPER", "Bearings Bearings frozen and tipped; masonry plate corroded"), [E.BEAR]);
+assert.deepStrictEqual(E.mapWorkTypes("DECK", "Deck Partial-depth deck repair required over 240 SF"), [E.PATCH]);
+assert.deepStrictEqual(E.mapWorkTypes("DECK", "Joints Joint seal torn; debris-filled; leaking onto bearings"), [E.JOINT]);
+assert.equal(E.springSlot("2026-12-05"), "2027-04-01");
+assert.equal(E.springSlot("2026-06-01"), null);
+
+const crews = [
+  { id: "D1-BRG1", district: "01", bookable: true, hoursPerWeek: 80, bookedThrough: "2026-12-20", size: 3 },
+  { id: "D1-BRG3", district: "01", bookable: false, hoursPerWeek: null, bookedThrough: null, size: null },
+  { id: "D1-CONTRACTOR", district: "01", bookable: true, hoursPerWeek: 120, bookedThrough: "2027-02-28", size: 6 }
+];
+const bridge = {
+  district: "01", town: "Ashfield", owner: "01", adt: 3376, detourKm: 10, yearBuilt: 1900,
+  lowest: 4, scour113: 8, condition: "F", posted: "A", grantEligible: false,
+  floods: [{ date: "2026-07-29", type: "Flash Flood", name: "FRANKLIN", czType: "C", where: "MONTAGUE" }]
+};
+const scour = {
+  id: "A-13-001#5", structure: "X", component: "CHANNEL", element: "Scour",
+  desc: "Scour Following the July 29, 2026 flood, undermining up to 2 ft",
+  severity: "Critical", urgency: "Immediate", inspDate: "2026-08-07",
+  mappedTypes: [], matchedWoIds: [], qty: 18, unit: "LF"
+};
+const slot = E.proposeSlot(crews, bridge, scour, "2026-12-05", 24, {});
+assert.equal(slot.ok, true);
+assert.equal(slot.crew, "D1-CONTRACTOR");
+assert.ok(slot.date >= "2027-03-01", slot.date);
+
+const joint = {
+  mappedTypes: [E.JOINT], component: "DECK", element: "Joints",
+  desc: "Joints Joint seal torn", severity: "Minor", urgency: "Schedule"
+};
+const jointSlot = E.proposeSlot(crews, bridge, joint, "2026-12-05", 16, {});
+assert.equal(jointSlot.ok, true);
+assert.equal(jointSlot.crew, "D1-BRG1");
+assert.ok(jointSlot.date >= "2027-04-01", jointSlot.date);
+
+const unbooked = E.proposeSlot(crews, bridge, scour, "2026-12-05", null, {});
+assert.equal(unbooked.ok, false);
+
+const budgets = {
+  laborRate: 43.05,
+  districtMaintenance: { "01": { amount: 366819 }, "06": { amount: 1914947 } },
+  bridgeProgramAnnual: 1422200000,
+  smallBridgeAnnual: 15000000,
+  smallBridgeCap: 500000,
+  chapter90: { Ashfield: 526259.9 }
+};
+const data = {
+  meta: { asOfDefault: "2026-12-05" },
+  budgets,
+  findings: [scour],
+  bridges: { X: bridge },
+  crews,
+  prices: { riprap: { price: 98.5 }, jointSeal: { price: 52.5 }, guardrail: { price: 40.25 }, deckExcavation: { price: 3137.5 }, hmaPatch: { price: 317.5 } },
+  hourMedians: {},
+  workOrders: {}
+};
+let st = E.initialState(data);
+assert.equal(st.rate, 43.05);
+assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: "", role: "dispatcher" }).ok, false);
+st.who = "D1 engineer";
+assert.equal(E.answer(data, st, { id: scour.id, action: "defer", who: st.who, role: "dispatcher", reason: "" }).ok, false);
+assert.equal(E.answer(data, st, { id: scour.id, action: "approve", who: st.who, role: "dispatcher" }).ok, false);
+const ok = E.answer(data, st, { id: scour.id, action: "approve", who: st.who, role: "dispatcher", verified: true, hours: 24 });
+assert.equal(ok.ok, true);
+const cards = E.buildCards(data, ok.state);
+assert.equal(cards[0].state, "Active");
+assert.equal(cards.filter(c => c.state === "Active").length, 1);
+const commit = E.commitments(cards, ok.state);
+assert.ok(commit.total > 0);
+
+const triagePath = path.join(__dirname, "..", "stages", "06-triage", "output", "triage.json");
+if (fs.existsSync(triagePath)) {
+  const triage = JSON.parse(fs.readFileSync(triagePath, "utf8"));
+  assert.equal(triage.kpis.noWorkOrder, 235);
+  assert.equal(triage.kpis.findings, 307);
+  let mismatches = 0;
+  for (const f of triage.findings) {
+    const got = E.mapWorkTypes(f.component, f.desc);
+    if (JSON.stringify(got) !== JSON.stringify(f.mappedTypes)) mismatches++;
+  }
+  assert.equal(mismatches, 0);
+  const state = E.initialState(triage);
+  const stacked = E.stack(E.buildCards(triage, state), "all");
+  const raised = stacked.filter(c => c.state === "Raised");
+  assert.equal(raised[0].id, "A-13-001#5");
+  const batch = E.dayBatch(raised);
+  assert.ok(batch.length >= 4 && batch.length <= 8);
+  assert.ok(batch.every(c => c.structure === batch[0].structure) || batch.length <= 8);
+}
+
+console.log("engine tests passed");

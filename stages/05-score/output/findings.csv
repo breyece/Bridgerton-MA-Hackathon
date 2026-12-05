@@ -1,0 +1,308 @@
+id,structure,town,severity,urgency,noWorkOrder,mappedTypes
+A-13-001#1,A130010KBDOTNBI,Ashfield,Minor,Schedule,yes,Patch potholes on bridge deck
+A-13-001#2,A130010KBDOTNBI,Ashfield,Minor,Schedule,yes,
+A-13-001#3,A130010KBDOTNBI,Ashfield,Minor,Schedule,yes,
+A-13-001#4,A130010KBDOTNBI,Ashfield,Minor,Schedule,yes,
+A-13-001#5,A130010KBDOTNBI,Ashfield,Critical,Immediate,yes,
+A-13-014#1,A130140FNMUNNBI,Ashfield,Minor,Schedule,yes,Reseal deck joint
+A-13-014#2,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,Clean and lubricate bearings
+A-13-014#3,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,
+A-13-014#4,A130140FNMUNNBI,Ashfield,Minor,Schedule,yes,
+A-13-014#5,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,
+A-13-014#6,A130140FNMUNNBI,Ashfield,Moderate,Prioritize,yes,
+A-13-027#1,A130270FPMUNNBI,Ashfield,Minor,Schedule,no,Patch potholes on bridge deck
+A-13-027#2,A130270FPMUNNBI,Ashfield,Moderate,Prioritize,yes,Clean and lubricate bearings
+A-13-027#3,A130270FPMUNNBI,Ashfield,Moderate,Prioritize,yes,
+A-13-027#4,A130270FPMUNNBI,Ashfield,Minor,Schedule,yes,
+A-13-027#5,A130270FPMUNNBI,Ashfield,Moderate,Prioritize,yes,
+A-13-027#6,A130270FPMUNNBI,Ashfield,Moderate,Prioritize,no,Remove debris at piers / upstream face
+B-03-052#1,B030520DADOT634,Becket,Moderate,Prioritize,no,Repair guardrail / bridge railing after collision
+B-03-052#2,B030520DADOT634,Becket,Moderate,Prioritize,no,Reseal deck joint
+B-03-052#3,B030520DADOT634,Becket,Severe,ASAP,yes,
+B-03-052#4,B030520DADOT634,Becket,Severe,ASAP,yes,Clean and lubricate bearings
+B-03-052#5,B030520DADOT634,Becket,Severe,ASAP,yes,Spot-paint corroded steel
+B-03-052#6,B030520DADOT634,Becket,Minor,Schedule,yes,
+B-03-052#7,B030520DADOT634,Becket,Minor,Schedule,yes,
+B-16-016#1,B1601637RMUNNBI,Boston,Minor,Schedule,no,Seal deck cracks
+B-16-016#2,B1601637RMUNNBI,Boston,Minor,Schedule,yes,
+B-16-016#3,B1601637RMUNNBI,Boston,Minor,Schedule,yes,
+B-16-017#1,B160174X2DOTNBI,Boston,Minor,Schedule,no,Repair guardrail / bridge railing after collision
+B-16-017#2,B160174X2DOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-017#3,B160174X2DOTNBI,Boston,Moderate,Prioritize,yes,Spot-paint corroded steel
+B-16-017#4,B160174X2DOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-017#5,B160174X2DOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-034#1,B1603438BMUNNBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+B-16-034#2,B1603438BMUNNBI,Boston,Minor,Schedule,yes,
+B-16-034#3,B1603438BMUNNBI,Boston,Moderate,Prioritize,yes,
+B-16-034#4,B1603438BMUNNBI,Boston,Moderate,Prioritize,yes,
+B-16-034#5,B1603438BMUNNBI,Boston,Minor,Schedule,yes,Remove debris at piers / upstream face
+B-16-043#1,B160434TFDOTNBI,Boston,Severe,ASAP,no,Seal deck cracks
+B-16-043#2,B160434TFDOTNBI,Boston,Severe,ASAP,no,Patch potholes on bridge deck
+B-16-043#3,B160434TFDOTNBI,Boston,Severe,ASAP,no,Reseal deck joint
+B-16-043#4,B160434TFDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-043#5,B160434TFDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-043#6,B160434TFDOTNBI,Boston,Severe,ASAP,yes,
+B-16-043#7,B160434TFDOTNBI,Boston,Severe,ASAP,yes,
+B-16-043#8,B160434TFDOTNBI,Boston,Severe,ASAP,yes,
+B-16-044#1,B160444TEDOTNBI,Boston,Minor,Schedule,yes,
+B-16-044#2,B160444TEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-044#3,B160444TEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-044#4,B160444TEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-044#5,B160444TEDOTNBI,Boston,Severe,Prioritize,no,Patch potholes on bridge deck
+B-16-044#6,B160444TEDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-052#1,B160524FEDOTNBI,Boston,Severe,ASAP,no,Patch potholes on bridge deck
+B-16-052#2,B160524FEDOTNBI,Boston,Severe,ASAP,no,Seal deck cracks
+B-16-052#3,B160524FEDOTNBI,Boston,Severe,ASAP,no,Reseal deck joint
+B-16-052#4,B160524FEDOTNBI,Boston,Severe,ASAP,yes,Spot-paint corroded steel
+B-16-052#5,B160524FEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-052#6,B160524FEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-052#7,B160524FEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-052#8,B160524FEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-052#9,B160524FEDOTNBI,Boston,Severe,ASAP,yes,
+B-16-061#1,B160614RMDOTNBI,Boston,Minor,Schedule,no,Repair guardrail / bridge railing after collision
+B-16-061#2,B160614RMDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-061#3,B160614RMDOTNBI,Boston,Moderate,Prioritize,yes,Spot-paint corroded steel
+B-16-061#4,B160614RMDOTNBI,Boston,Minor,Schedule,yes,
+B-16-061#5,B160614RMDOTNBI,Boston,Critical,ASAP,yes,
+B-16-068#1,B160683GWDOT634,Boston,Moderate,Prioritize,no,Reseal deck joint
+B-16-068#2,B160683GWDOT634,Boston,Moderate,Prioritize,yes,Seal deck cracks
+B-16-068#3,B160683GWDOT634,Boston,Moderate,Prioritize,no,Clean and lubricate bearings
+B-16-068#4,B160683GWDOT634,Boston,Moderate,Prioritize,yes,
+B-16-068#5,B160683GWDOT634,Boston,Moderate,Prioritize,yes,
+B-16-068#6,B160683GWDOT634,Boston,Moderate,Prioritize,yes,
+B-16-078#1,B160784RNDOTNBI,Boston,Minor,Schedule,no,Seal deck cracks
+B-16-078#2,B160784RNDOTNBI,Boston,Minor,Schedule,yes,Spot-paint corroded steel
+B-16-078#3,B160784RNDOTNBI,Boston,Severe,ASAP,yes,
+B-16-078#4,B160784RNDOTNBI,Boston,Severe,ASAP,yes,
+B-16-078#5,B160784RNDOTNBI,Boston,Severe,ASAP,yes,
+B-16-080#1,B160804RQDOTNBI,Boston,Severe,ASAP,no,Patch potholes on bridge deck
+B-16-080#2,B160804RQDOTNBI,Boston,Severe,ASAP,no,Seal deck cracks
+B-16-080#3,B160804RQDOTNBI,Boston,Severe,ASAP,no,Reseal deck joint
+B-16-080#4,B160804RQDOTNBI,Boston,Minor,Schedule,yes,
+B-16-080#5,B160804RQDOTNBI,Boston,Severe,ASAP,yes,
+B-16-080#6,B160804RQDOTNBI,Boston,Severe,ASAP,yes,
+B-16-080#7,B160804RQDOTNBI,Boston,Severe,ASAP,yes,
+B-16-081#1,B160813HPDOT634,Boston,Moderate,Prioritize,no,Patch potholes on bridge deck
+B-16-081#2,B160813HPDOT634,Boston,Moderate,Prioritize,no,Patch potholes on bridge deck
+B-16-081#3,B160813HPDOT634,Boston,Moderate,Prioritize,yes,Clean and lubricate bearings
+B-16-081#4,B160813HPDOT634,Boston,Moderate,Prioritize,yes,
+B-16-081#5,B160813HPDOT634,Boston,Severe,ASAP,yes,
+B-16-081#6,B160813HPDOT634,Boston,Severe,ASAP,yes,
+B-16-081#7,B160813HPDOT634,Boston,Severe,ASAP,yes,
+B-16-081#8,B160813HPDOT634,Boston,Severe,ASAP,yes,
+B-16-095#1,B160954VCMBTNBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+B-16-095#2,B160954VCMBTNBI,Boston,Minor,Schedule,yes,
+B-16-095#3,B160954VCMBTNBI,Boston,Minor,Schedule,yes,
+B-16-097#1,B160974VEMBTNBI,Boston,Minor,Schedule,no,Reseal deck joint
+B-16-097#2,B160974VEMBTNBI,Boston,Minor,Schedule,yes,
+B-16-097#3,B160974VEMBTNBI,Boston,Minor,Schedule,yes,
+B-16-117#1,B161173HFDOT634,Boston,Moderate,Prioritize,no,Patch potholes on bridge deck
+B-16-117#2,B161173HFDOT634,Boston,Moderate,Prioritize,yes,Seal deck cracks
+B-16-117#3,B161173HFDOT634,Boston,Moderate,Prioritize,yes,
+B-16-117#4,B161173HFDOT634,Boston,Moderate,Prioritize,no,Spot-paint corroded steel
+B-16-117#5,B161173HFDOT634,Boston,Minor,Schedule,yes,
+B-16-117#1,B161173HFDOT634,Boston,Severe,ASAP,yes,
+B-16-126#1,B161263FHDOTNBI,Boston,Moderate,Prioritize,no,Patch potholes on bridge deck
+B-16-126#2,B161263FHDOTNBI,Boston,Moderate,Prioritize,yes,Repair guardrail / bridge railing after collision
+B-16-126#3,B161263FHDOTNBI,Boston,Minor,Schedule,yes,Clean and lubricate bearings
+B-16-126#4,B161263FHDOTNBI,Boston,Minor,Schedule,yes,
+B-16-129#1,B161294VMMBTNBI,Boston,Minor,Schedule,no,Repair guardrail / bridge railing after collision
+B-16-129#2,B161294VMMBTNBI,Boston,Severe,ASAP,yes,
+B-16-129#3,B161294VMMBTNBI,Boston,Severe,ASAP,yes,
+B-16-129#4,B161294VMMBTNBI,Boston,Severe,ASAP,yes,Spot-paint corroded steel
+B-16-129#5,B161294VMMBTNBI,Boston,Minor,Schedule,yes,
+B-16-177#1,B161772KYDOTNBI,Boston,Minor,Schedule,yes,Spot-paint corroded steel
+B-16-177#2,B161772KYDOTNBI,Boston,Minor,Schedule,yes,
+B-16-177#3,B161772KYDOTNBI,Boston,Minor,Schedule,yes,Remove debris at piers / upstream face
+B-16-181#1,B161814ENDOTNBI,Boston,Moderate,Prioritize,no,Repair guardrail / bridge railing after collision
+B-16-181#2,B161814ENDOTNBI,Boston,Moderate,Prioritize,yes,Seal deck cracks
+B-16-181#3,B161814ENDOTNBI,Boston,Moderate,Prioritize,yes,Spot-paint corroded steel
+B-16-181#4,B161814ENDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-181#5,B161814ENDOTNBI,Boston,Severe,ASAP,yes,
+B-16-181#6,B161814ENDOTNBI,Boston,Severe,ASAP,yes,
+B-16-181#7,B161814ENDOTNBI,Boston,Severe,ASAP,yes,
+B-16-365#1,B163654FDDOTNBI,Boston,Severe,ASAP,no,Reseal deck joint
+B-16-365#2,B163654FDDOTNBI,Boston,Severe,ASAP,no,Patch potholes on bridge deck
+B-16-365#3,B163654FDDOTNBI,Boston,Severe,ASAP,no,Seal deck cracks
+B-16-365#4,B163654FDDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-365#5,B163654FDDOTNBI,Boston,Moderate,Prioritize,yes,
+B-16-365#6,B163654FDDOTNBI,Boston,Severe,ASAP,yes,
+B-16-365#7,B163654FDDOTNBI,Boston,Severe,ASAP,yes,
+B-16-365#8,B163654FDDOTNBI,Boston,Severe,ASAP,yes,
+B-16-365#9,B163654FDDOTNBI,Boston,Minor,Schedule,yes,
+B-16-385#1,B163854VWMBTNBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+B-16-385#2,B163854VWMBTNBI,Boston,Minor,Schedule,yes,
+B-16-385#3,B163854VWMBTNBI,Boston,Minor,Schedule,yes,
+B-16-457#1,B164574EEMDCNBI,Boston,Severe,ASAP,no,Patch potholes on bridge deck
+B-16-457#2,B164574EEMDCNBI,Boston,Severe,ASAP,yes,Seal deck cracks
+B-16-457#3,B164574EEMDCNBI,Boston,Severe,ASAP,no,Patch potholes on bridge deck
+B-16-457#4,B164574EEMDCNBI,Boston,Moderate,Prioritize,yes,Clean and lubricate bearings
+B-16-457#5,B164574EEMDCNBI,Boston,Moderate,Prioritize,yes,
+B-16-457#6,B164574EEMDCNBI,Boston,Moderate,Prioritize,yes,
+B-16-457#7,B164574EEMDCNBI,Boston,Moderate,Prioritize,yes,
+B-16-558#1,B16558A8UMPANBI,Boston,Minor,Schedule,yes,Patch potholes on bridge deck
+B-16-558#2,B16558A8UMPANBI,Boston,Minor,Schedule,no,Spot-paint corroded steel
+B-16-558#3,B16558A8UMPANBI,Boston,Minor,Schedule,yes,
+B-16-562#1,B165629GVMPANBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+B-16-562#2,B165629GVMPANBI,Boston,Minor,Schedule,no,Spot-paint corroded steel
+B-16-562#3,B165629GVMPANBI,Boston,Minor,Schedule,yes,
+B-16-586#1,B1658658KMPANBI,Boston,Minor,Schedule,yes,Seal deck cracks
+B-16-586#2,B1658658KMPANBI,Boston,Minor,Schedule,no,Clean and lubricate bearings
+B-16-586#3,B1658658KMPANBI,Boston,Minor,Schedule,yes,
+B-16-586#4,B1658658KMPANBI,Boston,Minor,Immediate,no,"Install / replace signs (clearance, posting, object markers)"
+B-16-590#1,B1659057VMPANBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+B-16-590#2,B1659057VMPANBI,Boston,Minor,Schedule,yes,
+B-16-590#3,B1659057VMPANBI,Boston,Minor,Schedule,yes,
+B-16-596#1,B165965VRDOTNBI,Boston,Minor,Schedule,yes,Seal deck cracks
+B-16-596#2,B165965VRDOTNBI,Boston,Minor,Schedule,yes,
+B-16-596#3,B165965VRDOTNBI,Boston,Minor,Schedule,yes,
+B-16-611#1,B166118Y3DOTNBI,Boston,Minor,Schedule,no,Patch potholes on bridge deck
+B-16-611#2,B166118Y3DOTNBI,Boston,Minor,Schedule,yes,
+B-16-611#3,B166118Y3DOTNBI,Boston,Minor,Schedule,yes,
+B-16-645#1,B166457LFDOTNBI,Boston,Minor,Schedule,no,Reseal deck joint
+B-16-645#2,B166457LFDOTNBI,Boston,Minor,Schedule,yes,Spot-paint corroded steel
+B-16-645#3,B166457LFDOTNBI,Boston,Minor,Schedule,yes,
+B-16-649#1,B1664991GDOTNBI,Boston,Minor,Schedule,yes,Repair guardrail / bridge railing after collision
+B-16-649#2,B1664991GDOTNBI,Boston,Minor,Schedule,yes,
+B-16-649#3,B1664991GDOTNBI,Boston,Minor,Schedule,yes,
+B-16-659#1,B166598MDDOTNBI,Boston,Minor,Schedule,no,Reseal deck joint
+B-16-659#2,B166598MDDOTNBI,Boston,Minor,Schedule,no,Spot-paint corroded steel
+B-16-659#3,B166598MDDOTNBI,Boston,Minor,Schedule,yes,
+B-16-667#1,B166679QPDOTNBI,Boston,Minor,Schedule,yes,Seal deck cracks
+B-16-667#2,B166679QPDOTNBI,Boston,Minor,Schedule,yes,
+B-16-667#3,B166679QPDOTNBI,Boston,Minor,Schedule,yes,
+B-16-671#1,B166718TLDOTNBI,Boston,Minor,Schedule,yes,Patch potholes on bridge deck
+B-16-671#2,B166718TLDOTNBI,Boston,Minor,Schedule,yes,
+B-16-671#3,B166718TLDOTNBI,Boston,Minor,Schedule,yes,
+B-28-004#1,B280040KHDOTNBI,Buckland,Severe,ASAP,yes,Patch potholes on bridge deck
+B-28-004#2,B280040KHDOTNBI,Buckland,Severe,ASAP,yes,Patch potholes on bridge deck
+B-28-004#3,B280040KHDOTNBI,Buckland,Severe,ASAP,no,Repair guardrail / bridge railing after collision
+B-28-004#4,B280040KHDOTNBI,Buckland,Moderate,Prioritize,yes,
+B-28-004#5,B280040KHDOTNBI,Buckland,Moderate,Prioritize,yes,Spot-paint corroded steel
+B-28-004#6,B280040KHDOTNBI,Buckland,Minor,Schedule,yes,
+B-28-004#7,B280040KHDOTNBI,Buckland,Moderate,Prioritize,yes,Remove debris at piers / upstream face
+B-28-004#8,B280040KHDOTNBI,Buckland,Moderate,Prioritize,yes,
+C-01-031#1,C010314DRDOTNBI,Cambridge,Severe,ASAP,no,Patch potholes on bridge deck
+C-01-031#2,C010314DRDOTNBI,Cambridge,Severe,ASAP,no,Seal deck cracks
+C-01-031#3,C010314DRDOTNBI,Cambridge,Severe,ASAP,yes,Repair guardrail / bridge railing after collision
+C-01-031#4,C010314DRDOTNBI,Cambridge,Severe,ASAP,yes,
+C-01-031#5,C010314DRDOTNBI,Cambridge,Severe,ASAP,yes,Spot-paint corroded steel
+C-01-031#6,C010314DRDOTNBI,Cambridge,Severe,ASAP,yes,Clean and lubricate bearings
+C-01-031#7,C010314DRDOTNBI,Cambridge,Moderate,Prioritize,yes,
+C-01-031#8,C010314DRDOTNBI,Cambridge,Moderate,Prioritize,yes,
+C-01-039#1,C010394DNDOTNBI,Cambridge,Severe,ASAP,no,Patch potholes on bridge deck
+C-01-039#2,C010394DNDOTNBI,Cambridge,Severe,ASAP,no,Reseal deck joint
+C-01-039#3,C010394DNDOTNBI,Cambridge,Severe,ASAP,no,Seal deck cracks
+C-01-039#4,C010394DNDOTNBI,Cambridge,Moderate,Prioritize,yes,
+C-01-039#5,C010394DNDOTNBI,Cambridge,Moderate,Prioritize,yes,Spot-paint corroded steel
+C-01-039#6,C010394DNDOTNBI,Cambridge,Moderate,Prioritize,yes,
+C-01-039#7,C010394DNDOTNBI,Cambridge,Moderate,Prioritize,yes,
+C-01-039#8,C010394DNDOTNBI,Cambridge,Minor,Schedule,yes,Remove debris at piers / upstream face
+C-10-003#1,C1000303HMUNNBI,Cheshire,Severe,ASAP,no,Seal deck cracks
+C-10-003#2,C1000303HMUNNBI,Cheshire,Severe,ASAP,yes,Patch potholes on bridge deck
+C-10-003#3,C1000303HMUNNBI,Cheshire,Severe,ASAP,yes,Reseal deck joint
+C-10-003#4,C1000303HMUNNBI,Cheshire,Moderate,Prioritize,no,Clean and lubricate bearings
+C-10-003#5,C1000303HMUNNBI,Cheshire,Moderate,Prioritize,yes,Spot-paint corroded steel
+C-10-003#6,C1000303HMUNNBI,Cheshire,Moderate,Prioritize,yes,
+C-10-003#7,C1000303HMUNNBI,Cheshire,Moderate,Prioritize,yes,
+C-10-003#8,C1000303HMUNNBI,Cheshire,Severe,ASAP,yes,
+C-10-003#9,C1000303HMUNNBI,Cheshire,Severe,ASAP,no,Remove debris at piers / upstream face
+C-10-003#10,C1000303HMUNNBI,Cheshire,Severe,ASAP,yes,
+C-15-003#1,C15003042MUNNBI,Clarksburg,Severe,ASAP,no,Patch potholes on bridge deck
+C-15-003#2,C15003042MUNNBI,Clarksburg,Severe,ASAP,no,Patch potholes on bridge deck
+C-15-003#3,C15003042MUNNBI,Clarksburg,Severe,ASAP,yes,Seal deck cracks
+C-15-003#4,C15003042MUNNBI,Clarksburg,Moderate,Prioritize,no,Spot-paint corroded steel
+C-15-003#5,C15003042MUNNBI,Clarksburg,Moderate,Prioritize,yes,
+C-15-003#6,C15003042MUNNBI,Clarksburg,Severe,ASAP,yes,
+C-15-003#7,C15003042MUNNBI,Clarksburg,Severe,ASAP,yes,
+C-15-003#8,C15003042MUNNBI,Clarksburg,Severe,ASAP,yes,
+C-15-003#9,C15003042MUNNBI,Clarksburg,Minor,Schedule,yes,
+C-18-036#1,C180360GEMUNNBI,Colrain,Minor,Schedule,yes,Patch potholes on bridge deck
+C-18-036#2,C180360GEMUNNBI,Colrain,Minor,Schedule,yes,
+C-18-036#3,C180360GEMUNNBI,Colrain,Minor,Schedule,yes,
+C-18-036#4,C180360GEMUNNBI,Colrain,Moderate,Prioritize,yes,
+C-18-036#5,C180360GEMUNNBI,Colrain,Moderate,Prioritize,yes,
+C-20-004#1,C200040F1MUNNBI,Conway,Minor,Schedule,yes,Patch potholes on bridge deck
+C-20-004#2,C200040F1MUNNBI,Conway,Critical,Immediate,yes,
+C-20-004#3,C200040F1MUNNBI,Conway,Critical,Immediate,yes,
+C-20-004#4,C200040F1MUNNBI,Conway,Critical,Immediate,yes,Clean and lubricate bearings
+C-20-004#5,C200040F1MUNNBI,Conway,Moderate,Prioritize,yes,
+C-20-004#6,C200040F1MUNNBI,Conway,Moderate,Prioritize,yes,
+C-20-004#7,C200040F1MUNNBI,Conway,Severe,ASAP,yes,
+C-20-004#8,C200040F1MUNNBI,Conway,Severe,ASAP,no,Remove debris at piers / upstream face
+C-20-004#9,C200040F1MUNNBI,Conway,Severe,ASAP,yes,
+H-05-010#1,H05010010DOTNBI,Hancock,Minor,Schedule,no,Seal deck cracks
+H-05-010#2,H05010010DOTNBI,Hancock,Minor,Schedule,yes,
+H-05-010#3,H05010010DOTNBI,Hancock,Minor,Schedule,yes,
+H-05-010#4,H05010010DOTNBI,Hancock,Minor,Schedule,yes,
+N-05-009#1,N050090A1DOTNBI,New Ashford,Moderate,Prioritize,no,Patch potholes on bridge deck
+N-05-009#2,N050090A1DOTNBI,New Ashford,Moderate,Prioritize,no,Patch potholes on bridge deck
+N-05-009#3,N050090A1DOTNBI,New Ashford,Minor,Schedule,yes,Spot-paint corroded steel
+N-05-009#4,N050090A1DOTNBI,New Ashford,Moderate,Prioritize,yes,
+N-05-009#5,N050090A1DOTNBI,New Ashford,Moderate,Prioritize,yes,
+N-05-009#6,N050090A1DOTNBI,New Ashford,Minor,Schedule,yes,
+N-08-005#1,N0800506BMUNNBI,New Marlborough,Moderate,Prioritize,no,Patch potholes on bridge deck
+N-08-005#2,N0800506BMUNNBI,New Marlborough,Moderate,Prioritize,yes,Seal deck cracks
+N-08-005#3,N0800506BMUNNBI,New Marlborough,Severe,ASAP,no,Spot-paint corroded steel
+N-08-005#4,N0800506BMUNNBI,New Marlborough,Severe,ASAP,yes,
+N-08-005#5,N0800506BMUNNBI,New Marlborough,Severe,ASAP,no,Clean and lubricate bearings
+N-08-005#6,N0800506BMUNNBI,New Marlborough,Minor,Schedule,yes,
+N-08-005#7,N0800506BMUNNBI,New Marlborough,Moderate,Prioritize,yes,Remove debris at piers / upstream face
+N-08-005#8,N0800506BMUNNBI,New Marlborough,Moderate,Prioritize,yes,
+N-14-007#1,N1400701GMUNNBI,North Adams,Minor,Schedule,yes,Reseal deck joint
+N-14-007#2,N1400701GMUNNBI,North Adams,Critical,Immediate,yes,Clean and lubricate bearings
+N-14-007#3,N1400701GMUNNBI,North Adams,Critical,Immediate,yes,
+N-14-007#4,N1400701GMUNNBI,North Adams,Critical,Immediate,yes,Spot-paint corroded steel
+N-14-007#5,N1400701GMUNNBI,North Adams,Minor,Schedule,yes,
+P-10-060#1,P10060079MUNNBI,Pittsfield,Minor,Schedule,yes,
+P-10-065#1,P100650B3DOTNBI,Pittsfield,Minor,Schedule,no,Repair guardrail / bridge railing after collision
+P-10-065#2,P100650B3DOTNBI,Pittsfield,Minor,Schedule,yes,
+P-10-065#3,P100650B3DOTNBI,Pittsfield,Moderate,Prioritize,yes,
+P-10-065#4,P100650B3DOTNBI,Pittsfield,Moderate,Prioritize,yes,
+P-10-065#5,P100650B3DOTNBI,Pittsfield,Moderate,Prioritize,yes,
+P-10-065#6,P100650B3DOTNBI,Pittsfield,Moderate,Prioritize,yes,
+S-03-002#1,S0300202BMUNNBI,Sandisfield,Minor,Schedule,yes,Reseal deck joint
+S-03-002#2,S0300202BMUNNBI,Sandisfield,Moderate,Prioritize,yes,
+S-03-002#3,S0300202BMUNNBI,Sandisfield,Moderate,Prioritize,yes,Spot-paint corroded steel
+S-03-002#4,S0300202BMUNNBI,Sandisfield,Minor,Schedule,yes,
+S-03-002#5,S0300202BMUNNBI,Sandisfield,Minor,Schedule,yes,
+S-10-034#1,S1003409QDOTNBI,Sheffield,Minor,Schedule,yes,Seal deck cracks
+S-10-034#2,S1003409QDOTNBI,Sheffield,Moderate,Prioritize,yes,
+S-10-034#3,S1003409QDOTNBI,Sheffield,Moderate,Prioritize,yes,
+S-10-034#4,S1003409QDOTNBI,Sheffield,Minor,Schedule,yes,
+S-10-034#5,S1003409QDOTNBI,Sheffield,Minor,Schedule,yes,
+S-17-009#1,S170093G6DOT634,Somerville,Minor,Schedule,no,Patch potholes on bridge deck
+S-17-009#2,S170093G6DOT634,Somerville,Minor,Schedule,yes,Spot-paint corroded steel
+S-17-009#3,S170093G6DOT634,Somerville,Moderate,Prioritize,yes,
+S-17-009#4,S170093G6DOT634,Somerville,Moderate,Prioritize,yes,
+S-17-011#1,S17011AW2DOT634,Somerville,Minor,Schedule,no,Reseal deck joint
+S-17-011#2,S17011AW2DOT634,Somerville,Minor,Schedule,yes,
+S-17-011#3,S17011AW2DOT634,Somerville,Minor,Schedule,yes,
+S-17-012#1,S17012AE7DOT634,Somerville,Minor,Schedule,yes,Seal deck cracks
+S-17-012#2,S17012AE7DOT634,Somerville,Minor,Schedule,yes,
+S-17-012#3,S17012AE7DOT634,Somerville,Moderate,Prioritize,yes,
+S-17-012#4,S17012AE7DOT634,Somerville,Moderate,Prioritize,yes,
+S-17-019#1,S170193GCDOT634,Somerville,Minor,Schedule,no,Seal deck cracks
+S-17-019#2,S170193GCDOT634,Somerville,Minor,Schedule,yes,
+S-17-019#3,S170193GCDOT634,Somerville,Minor,Schedule,yes,
+S-17-036#1,S170363BKDOTNBI,Somerville,Moderate,Prioritize,no,Reseal deck joint
+S-17-036#2,S170363BKDOTNBI,Somerville,Moderate,Prioritize,no,Patch potholes on bridge deck
+S-17-036#3,S170363BKDOTNBI,Somerville,Severe,ASAP,yes,Clean and lubricate bearings
+S-17-036#4,S170363BKDOTNBI,Somerville,Severe,ASAP,yes,Spot-paint corroded steel
+S-17-036#5,S170363BKDOTNBI,Somerville,Severe,ASAP,yes,
+S-17-036#6,S170363BKDOTNBI,Somerville,Moderate,Prioritize,yes,
+S-17-036#7,S170363BKDOTNBI,Somerville,Moderate,Prioritize,yes,
+S-17-039#1,S170394E6DOTNBI,Somerville,Minor,Schedule,no,Patch potholes on bridge deck
+S-17-039#2,S170394E6DOTNBI,Somerville,Moderate,Prioritize,yes,
+S-17-039#3,S170394E6DOTNBI,Somerville,Moderate,Prioritize,yes,Spot-paint corroded steel
+S-17-039#4,S170394E6DOTNBI,Somerville,Moderate,Prioritize,yes,
+S-17-039#5,S170394E6DOTNBI,Somerville,Moderate,Prioritize,yes,
+S-26-015#1,S260154H2DOTNBI,Stockbridge,Minor,Schedule,yes,Patch potholes on bridge deck
+S-26-015#2,S260154H2DOTNBI,Stockbridge,Moderate,Prioritize,yes,
+S-26-015#3,S260154H2DOTNBI,Stockbridge,Moderate,Prioritize,yes,
+S-26-015#4,S260154H2DOTNBI,Stockbridge,Minor,Schedule,yes,
+W-09-009#1,W09009BU0MUNNBI,Washington,Minor,Schedule,yes,
+W-09-009#2,W09009BU0MUNNBI,Washington,Minor,Schedule,yes,
+W-09-009#3,W09009BU0MUNNBI,Washington,Critical,ASAP,yes,
+W-22-007#1,W22007AUHDOTNBI,West Stockbridge,Minor,Schedule,yes,Patch potholes on bridge deck
+W-22-007#2,W22007AUHDOTNBI,West Stockbridge,Minor,Schedule,yes,

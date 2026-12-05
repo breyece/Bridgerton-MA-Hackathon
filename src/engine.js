@@ -1,0 +1,582 @@
+/* Bridge Follow-up Desk scoring and scheduling. Pure functions. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.BridgeEngine = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  const DAY = 86400000;
+  const PATCH = "Patch potholes on bridge deck";
+  const SEAL = "Seal deck cracks";
+  const JOINT = "Reseal deck joint";
+  const RAIL = "Repair guardrail / bridge railing after collision";
+  const DEBRIS = "Remove debris at piers / upstream face";
+  const PAINT = "Spot-paint corroded steel";
+  const BEAR = "Clean and lubricate bearings";
+  const SIGN = "Install / replace signs (clearance, posting, object markers)";
+  const ELEMENTS = ["Wearing surface", "Beams/girders", "Map cracking", "Joints", "Railing", "Bearings", "Diaphragms", "Abutments", "Piers", "Wingwalls", "Wingwall", "Drainage", "Deck", "Channel", "Scour", "Culvert", "Signs", "Sign"];
+  const TRIGGER_SEV = { SCOUR: 1, DROP: 2, NOWO: 3, CONTRACT: 4, WINTER: 5, GRANT: 6 };
+  const STATE_ORDER = { Raised: 0, Active: 1, Watching: 2, Resting: 3, Closed: 4 };
+  const URGENCY_ORDER = { Immediate: 0, ASAP: 1, Prioritize: 2, Schedule: 3 };
+  const DEFAULT_RATE = 43.05;
+
+  function d0(s) {
+    if (!s) return null;
+    const t = Date.parse(String(s).slice(0, 10) + "T00:00:00Z");
+    return Number.isNaN(t) ? null : t;
+  }
+  function iso(ms) {
+    return new Date(ms).toISOString().slice(0, 10);
+  }
+  function days(from, to) {
+    const a = d0(from), b = d0(to);
+    if (a == null || b == null) return null;
+    return Math.round((b - a) / DAY);
+  }
+  function addDays(s, n) {
+    return iso(d0(s) + n * DAY);
+  }
+  function monday(s) {
+    const t = d0(s);
+    const wd = new Date(t).getUTCDay();
+    return addDays(s, -((wd + 6) % 7));
+  }
+  function springSlot(asOf) {
+    const y = +asOf.slice(0, 4), m = +asOf.slice(5, 7);
+    if (m === 12) return (y + 1) + "-04-01";
+    if (m < 4) return y + "-04-01";
+    return null;
+  }
+  function clone(o) {
+    return JSON.parse(JSON.stringify(o));
+  }
+
+  function splitElement(desc) {
+    const text = desc || "";
+    for (const el of ELEMENTS) {
+      if (text.toLowerCase().startsWith(el.toLowerCase())) {
+        return { el, rest: text.slice(el.length).replace(/^[\s:-]+/, "") };
+      }
+    }
+    return { el: "", rest: text.trim() };
+  }
+
+  /* Same assumption as scripts/build_desk.py map_work_types. First match wins. */
+  function mapWorkTypes(component, desc) {
+    const { el, rest } = splitElement(desc || "");
+    const blob = (el + " " + rest).toLowerCase();
+    const restL = rest.toLowerCase();
+    const elL = el.toLowerCase();
+    const comp = (component || "").toUpperCase();
+    if (elL === "joints" || blob.startsWith("joint")) return [JOINT];
+    if (elL === "railing" || elL.includes("railing") || (blob.includes("guardrail") && (elL === "railing" || elL === ""))) return [RAIL];
+    if (elL === "bearings") {
+      if (/(replace|jack|replacement)/.test(restL)) return [];
+      return [BEAR];
+    }
+    if (elL === "signs" || elL === "sign") return [SIGN];
+    if (restL.includes("paint") || blob.includes("paint system")) return [PAINT];
+    if (elL === "wearing surface" || blob.includes("pothole")) return [PATCH];
+    if (comp === "DECK" && /(partial-depth|delaminat|spall)/.test(blob)) return [PATCH];
+    if (blob.includes("spall") && (elL === "deck" || elL === "wearing surface" || (comp === "DECK" && (elL === "deck" || elL === "")))) return [PATCH];
+    if (blob.includes("map cracking") || (comp === "DECK" && restL.includes("crack") && (elL === "deck" || elL === "map cracking" || elL === ""))) return [SEAL];
+    if (restL.includes("debris") && (elL === "channel" || elL === "culvert" || elL === "drainage" || elL === "")) return [DEBRIS];
+    return [];
+  }
+
+  function applyCorrections(f, st) {
+    const c = (st && st.corrections) || {};
+    const desc = c.desc != null && c.desc !== "" ? c.desc : f.desc;
+    const component = c.component || f.component;
+    const split = splitElement(desc);
+    return Object.assign({}, f, {
+      desc,
+      component,
+      element: c.element != null && c.element !== "" ? c.element : (c.desc ? split.el : f.element),
+      qty: c.qty != null && c.qty !== "" ? +c.qty : f.qty,
+      unit: c.unit || f.unit,
+      severity: c.severity || f.severity,
+      urgency: c.urgency || f.urgency
+    });
+  }
+
+  function typesFor(f, state) {
+    if (state && state.ruleOverride && state.ruleOverride.length) {
+      const desc = (f.desc || "").toLowerCase();
+      const el = (f.element || splitElement(f.desc).el).toLowerCase();
+      const comp = (f.component || "").toUpperCase();
+      for (const rule of state.ruleOverride) {
+        if (rule.enabled === false) continue;
+        const elementHit = rule.element && el === String(rule.element).toLowerCase();
+        const keyHit = (rule.keywords || []).some(k => desc.includes(String(k).toLowerCase()));
+        if (!elementHit && !keyHit) continue;
+        if (rule.component && comp !== rule.component && !elementHit) continue;
+        return (rule.types || []).slice();
+      }
+      return [];
+    }
+    return mapWorkTypes(f.component, f.desc);
+  }
+
+  function rematch(f, types, workOrders) {
+    if (!types.length || !f.inspDate) return [];
+    const rows = (workOrders && workOrders[f.structure]) || [];
+    return rows.filter(w => w.date >= f.inspDate && types.includes(w.type)).map(w => w.id);
+  }
+
+  function healthPart(f, bridge) {
+    const sev = { Critical: 4, Severe: 3, Moderate: 2, Minor: 1 }[f.severity] || 0;
+    const low = bridge && bridge.lowest;
+    let fromRating = 0;
+    if (low != null) {
+      if (low <= 2) fromRating = 4;
+      else if (low <= 4) fromRating = 3;
+      else if (low <= 5) fromRating = 2;
+      else if (low <= 6) fromRating = 1;
+    }
+    return Math.max(sev, fromRating);
+  }
+  function impactPart(bridge) {
+    const adt = (bridge && bridge.adt) || 0;
+    const det = (bridge && bridge.detourKm) || 0;
+    if (adt >= 40000 || det >= 8) return 2;
+    if (adt >= 8000 || det >= 3) return 1;
+    return 0;
+  }
+  function agePart(bridge, asOf) {
+    const y = bridge && bridge.yearBuilt;
+    if (!y) return 0;
+    const age = +String(asOf).slice(0, 4) - y;
+    if (age >= 80) return 2;
+    if (age >= 50) return 1;
+    return 0;
+  }
+
+  function citedFloodDate(desc) {
+    const m = String(desc || "").match(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s+(\d{4})/i);
+    if (!m) return null;
+    const months = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, sept: 9, october: 10, november: 11, december: 12, jan: 1, feb: 2, mar: 3, apr: 4, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+    const month = months[m[1].toLowerCase()];
+    if (!month) return null;
+    return m[3] + "-" + String(month).padStart(2, "0") + "-" + String(+m[2]).padStart(2, "0");
+  }
+
+  function relevantFlood(bridge, finding) {
+    const floods = (bridge && bridge.floods) || [];
+    const cited = citedFloodDate(finding.desc);
+    if (cited) {
+      const near = floods.filter(ev => Math.abs(days(ev.date, cited) || 99) <= 3);
+      if (near.length) return near[near.length - 1];
+    }
+    if (finding.inspDate) {
+      const near = floods.filter(ev => {
+        const d = days(ev.date, finding.inspDate);
+        return d != null && d >= -5 && d <= 60;
+      });
+      if (near.length) return near[near.length - 1];
+    }
+    return null;
+  }
+
+  function winterClass(f) {
+    const types = f.mappedTypes || [];
+    const el = (f.element || "").toLowerCase();
+    const desc = (f.desc || "").toLowerCase();
+    if (types.includes(JOINT) || el === "joints") return "joint";
+    if (types.includes(SEAL)) return "concrete";
+    if ((types.includes(PATCH) || desc.includes("spall")) && (f.component || "").toUpperCase() === "DECK" && desc.includes("spall")) return "concrete";
+    return null;
+  }
+
+  function exposurePart(f, bridge, flood) {
+    const text = ((f.element || "") + " " + (f.desc || "")).toLowerCase();
+    const scourText = /scour|undermin/.test(text);
+    const code = bridge && typeof bridge.scour113 === "number" ? bridge.scour113 : null;
+    if ((scourText || (code != null && code <= 3)) && flood) return 2;
+    if ((code != null && code <= 5 && flood) || scourText || flood) return 1;
+    return 0;
+  }
+
+  function triggersFor(f, bridge, asOf, flood) {
+    const t = [];
+    const text = ((f.element || "") + " " + (f.desc || "")).toLowerCase();
+    const scourText = /scour|undermin/.test(text);
+    const code = bridge && typeof bridge.scour113 === "number" ? bridge.scour113 : null;
+    if (scourText && flood) t.push("SCOUR");
+    else if (code != null && code <= 5 && flood) t.push("SCOUR");
+    if (!f.matchedWoIds || !f.matchedWoIds.length) t.push("NOWO");
+    if (bridge && bridge.drop && bridge.drop.year >= 2020) t.push("DROP");
+    if (!f.mappedTypes || !f.mappedTypes.length) t.push("CONTRACT");
+    if (winterClass(f) && springSlot(asOf)) t.push("WINTER");
+    const posted = bridge && "PRK".includes(bridge.posted || "");
+    if (bridge && bridge.grantEligible && (bridge.condition === "P" || posted) && (!f.matchedWoIds || !f.matchedWoIds.length)) t.push("GRANT");
+    t.sort((a, b) => TRIGGER_SEV[a] - TRIGGER_SEV[b]);
+    return t;
+  }
+
+  function cardState(st, triggers, asOf) {
+    if (st && st.decision === "approve") return "Active";
+    if (st && st.decision === "reject") return "Closed";
+    if (st && (st.decision === "defer" || st.decision === "escalate")) {
+      const d = days(st.lastAnsweredOn, asOf);
+      if (st.decision === "defer" && d != null && d >= 0 && d <= 2) return "Resting";
+      return "Watching";
+    }
+    return triggers.length ? "Raised" : "Watching";
+  }
+
+  function hourDefault(f, hourMedians) {
+    const t = (f.mappedTypes || [])[0];
+    if (t && hourMedians && hourMedians[t] != null) return hourMedians[t];
+    return null;
+  }
+
+  function costOf(f, prices, hours, rate) {
+    const qty = +f.qty;
+    const unit = String(f.unit || "").toUpperCase();
+    const desc = (f.desc || "").toLowerCase();
+    const types = f.mappedTypes || [];
+    const lines = [];
+    let material = null;
+    if (types.includes(JOINT) && (unit === "LF" || unit === "FT") && prices.jointSeal && prices.jointSeal.price != null) {
+      material = qty * prices.jointSeal.price;
+      lines.push({ label: "Joint seal", trace: "DERIVED_unit_costs.csv item 482.31 avg_other_bids_unit", math: qty + " " + unit + " × $" + prices.jointSeal.price + "/FT", amount: material, assumption: "1 LF treated as 1 FT. The pay item is sawing and sealing asphalt joints at bridges, used as an order of magnitude." });
+    } else if (types.includes(RAIL) && (unit === "LF" || unit === "FT") && prices.guardrail && prices.guardrail.price != null) {
+      material = qty * prices.guardrail.price;
+      lines.push({ label: "Railing", trace: "DERIVED_unit_costs.csv item 620.13 avg_other_bids_unit", math: qty + " " + unit + " × $" + prices.guardrail.price + "/FT", amount: material, assumption: "Guardrail, TL-3, is not bridge rail. Order of magnitude only." });
+    } else if (types.includes(PATCH) && desc.includes("spall") && unit === "SF" && prices.deckExcavation && prices.deckExcavation.price != null) {
+      const cy = qty * (2 / 12) / 27;
+      material = cy * prices.deckExcavation.price;
+      lines.push({ label: "Partial-depth deck repair", trace: "DERIVED_unit_costs.csv item 127.41 avg_other_bids_unit", math: qty + " SF × (2/12)/27 = " + cy.toFixed(2) + " CY × $" + prices.deckExcavation.price, amount: material, assumption: "ASSUMPTION: 2 inch partial depth. The report quantity is SF, the pay item is CY." });
+    } else if (types.includes(PATCH) && unit === "TON" && prices.hmaPatch && prices.hmaPatch.price != null) {
+      material = qty * prices.hmaPatch.price;
+      lines.push({ label: "HMA patching", trace: "DERIVED_unit_costs.csv item 451 avg_other_bids_unit", math: qty + " TON × $" + prices.hmaPatch.price, amount: material });
+    } else if (types.includes(PATCH)) {
+      lines.push({ label: "HMA patching", trace: "DERIVED_unit_costs.csv item 451", math: "Priced per TON ($" + (prices.hmaPatch && prices.hmaPatch.price) + "). Quantity is " + qty + " " + unit + ".", amount: null, assumption: "SF or LF is not converted to tons. Material dollars are not applied." });
+    } else if (/scour|undermin|riprap/.test(desc)) {
+      lines.push({ label: "Bridge riprap", trace: "DERIVED_unit_costs.csv item 983.12 avg_other_bids_unit", math: "Priced per TON ($" + (prices.riprap && prices.riprap.price) + "). Quantity is " + qty + " " + unit + ".", amount: null, assumption: "No tons-per-foot factor is applied. Material dollars are not applied." });
+    } else if (/section loss|steel/.test(desc)) {
+      lines.push({ label: "Structural steel repairs", trace: "DERIVED_unit_costs.csv item 107.97 avg_other_bids_unit", math: "Priced per LB ($" + (prices.steel && prices.steel.price) + "). Quantity is " + qty + " " + unit + ".", amount: null, assumption: "EA or LF is not converted to pounds. Material dollars are not applied." });
+    }
+    const labor = hours && rate ? hours * rate : null;
+    if (hours) {
+      lines.push({
+        label: "Crew time",
+        trace: rate ? "Hours × loaded rate" : "Hours only",
+        math: hours + " h × " + (rate ? "$" + rate + "/h" : "rate not set"),
+        amount: labor,
+        assumption: "Rate is an estimate and can be changed. SIMULATED_work_orders.csv has no dollar amounts."
+      });
+    }
+    const total = (material || 0) + (labor || 0);
+    const partial = material == null || labor == null;
+    return { material, labor, total, partial, lines, hours: hours || null, rate: rate || null };
+  }
+
+  function proposeSlot(crews, bridge, finding, asOf, hours, bookings) {
+    const contract = !finding.mappedTypes || !finding.mappedTypes.length;
+    const dist = bridge ? bridge.district : "";
+    const pool = (crews || []).filter(c => c.bookable && c.district === dist);
+    if (!pool.length) {
+      const named = (crews || []).filter(c => !c.bookable && c.district === dist);
+      return { ok: false, contract, reason: named.length
+        ? "No bookable crew for District " + dist + ". " + named.map(c => c.id).join(", ") + " has work orders but no calendar row, so it is not booked."
+        : "No crew calendar row for District " + dist + ". SIMULATED_crews_calendar.csv covers District 1 and District 6 only." };
+    }
+    const cand = contract ? pool.filter(c => String(c.id).includes("CONTRACTOR")) : pool.filter(c => !String(c.id).includes("CONTRACTOR"));
+    if (!cand.length) return { ok: false, contract, reason: "No " + (contract ? "contractor" : "district") + " crew is bookable in this district." };
+    if (!hours || hours <= 0) {
+      return { ok: false, contract, reason: contract
+        ? "Hours are blank. This task has no EST_HOURS in SIMULATED_work_orders.csv, so the desk will not invent a duration or book a crew."
+        : "Enter hours to book a crew. Nothing is reserved until then." };
+    }
+    const winter = winterClass(finding);
+    const spring = winter ? springSlot(asOf) : null;
+    let best = null;
+    cand.forEach(crew => {
+      let start = asOf;
+      if (crew.bookedThrough) {
+        const after = addDays(crew.bookedThrough, 1);
+        if (after > start) start = after;
+      }
+      if (spring && spring > start) start = spring;
+      let day = start;
+      for (let i = 0; i < 90; i++) {
+        const week = monday(day);
+        const used = (bookings[crew.id] && bookings[crew.id][week]) || 0;
+        const free = crew.hoursPerWeek - used;
+        if (hours <= crew.hoursPerWeek && hours <= free) {
+          const slot = {
+            ok: true, crew: crew.id, crewSize: crew.size, hoursPerWeek: crew.hoursPerWeek,
+            date: day, week, hours, contract, winter: winter || null, bookedThrough: crew.bookedThrough,
+            fte: crew.size ? Math.round(crew.size * (hours / crew.hoursPerWeek) * 100) / 100 : null,
+            district: crew.district
+          };
+          if (!best || slot.date < best.date || (slot.date === best.date && crew.hoursPerWeek > best.hoursPerWeek)) best = slot;
+          break;
+        }
+        day = addDays(monday(day), 7);
+      }
+    });
+    if (!best) return { ok: false, contract, winter: winter || null, reason: "Hours do not fit in a week without passing HOURS_PER_WEEK_AVAILABLE." };
+    return best;
+  }
+
+  function prepareFinding(raw, state, data) {
+    const st = (state.st && state.st[raw.id]) || {};
+    const f = applyCorrections(raw, st);
+    f.mappedTypes = typesFor(f, state);
+    const custom = !!(state.ruleOverride && state.ruleOverride.length) || (st.corrections && (st.corrections.desc || st.corrections.component));
+    f.matchedWoIds = custom ? rematch(f, f.mappedTypes, data.workOrders) : (raw.matchedWoIds || []);
+    if (custom && !(state.ruleOverride && state.ruleOverride.length) && !(st.corrections && (st.corrections.desc || st.corrections.component))) {
+      f.matchedWoIds = raw.matchedWoIds || [];
+    }
+    return f;
+  }
+
+  function buildCards(data, state) {
+    const asOf = state.asOf;
+    const rate = state.rate == null || state.rate === "" ? null : +state.rate;
+    const prepared = data.findings.map(raw => {
+      const f = prepareFinding(raw, state, data);
+      const bridge = data.bridges[f.structure] || {};
+      const flood = relevantFlood(bridge, f);
+      const triggers = triggersFor(f, bridge, asOf, flood);
+      const st = state.st[f.id] || {};
+      const hours = st.hours != null && st.hours !== "" ? +st.hours : hourDefault(f, data.hourMedians);
+      return { f, bridge, flood, triggers, st, hours };
+    });
+    const approved = prepared.filter(p => p.st.decision === "approve")
+      .sort((a, b) => String(a.st.approvedAt || "").localeCompare(String(b.st.approvedAt || "")));
+    const bookings = {};
+    const slotById = {};
+    approved.forEach(p => {
+      const hours = p.st.hours != null && p.st.hours !== "" ? +p.st.hours : null;
+      const slot = proposeSlot(data.crews, p.bridge, p.f, asOf, hours, bookings);
+      slotById[p.f.id] = slot;
+      if (slot.ok) {
+        bookings[slot.crew] = bookings[slot.crew] || {};
+        bookings[slot.crew][slot.week] = (bookings[slot.crew][slot.week] || 0) + hours;
+      }
+    });
+    return prepared.map(p => {
+      const previewHours = p.st.decision === "approve"
+        ? (p.st.hours != null && p.st.hours !== "" ? +p.st.hours : null)
+        : p.hours;
+      const slot = p.st.decision === "approve"
+        ? slotById[p.f.id]
+        : proposeSlot(data.crews, p.bridge, p.f, asOf, previewHours, bookings);
+      const cost = costOf(p.f, data.prices, previewHours, rate);
+      const parts = {
+        health: healthPart(p.f, p.bridge),
+        exposure: exposurePart(p.f, p.bridge, p.flood),
+        impact: impactPart(p.bridge),
+        age: agePart(p.bridge, asOf)
+      };
+      parts.total = parts.health + parts.exposure + parts.impact + parts.age;
+      const stateName = cardState(p.st, p.triggers, asOf);
+      return {
+        id: p.f.id,
+        structure: p.f.structure,
+        state: stateName,
+        triggers: p.triggers,
+        top: p.triggers[0] || null,
+        severity: p.triggers.length ? TRIGGER_SEV[p.triggers[0]] : 9,
+        urgency: p.f.urgency,
+        parts,
+        priority: parts.total,
+        flood: p.flood,
+        slot,
+        cost,
+        hours: previewHours,
+        finding: p.f,
+        bridge: p.bridge
+      };
+    });
+  }
+
+  function stack(cards, district) {
+    const list = cards.filter(c => !district || district === "all" || c.bridge.district === district);
+    list.sort((a, b) =>
+      STATE_ORDER[a.state] - STATE_ORDER[b.state] ||
+      a.severity - b.severity ||
+      (URGENCY_ORDER[a.urgency] ?? 9) - (URGENCY_ORDER[b.urgency] ?? 9) ||
+      b.priority - a.priority ||
+      String(b.finding.inspDate || "").localeCompare(String(a.finding.inspDate || "")) ||
+      a.id.localeCompare(b.id));
+    return list;
+  }
+
+  function dayBatch(raised) {
+    const bridges = [];
+    const seen = new Set();
+    raised.forEach(c => { if (!seen.has(c.structure)) { seen.add(c.structure); bridges.push(c.structure); } });
+    const batch = [];
+    for (const id of bridges) {
+      const group = raised.filter(c => c.structure === id);
+      if (batch.length >= 6) break;
+      if (batch.length >= 4 && batch.length + group.length > 8) break;
+      batch.push.apply(batch, group);
+    }
+    return batch;
+  }
+
+  function potKey(bridge, st, budgets) {
+    if (st && st.chargeGrant && bridge.grantEligible) return "smallBridge";
+    if (bridge.owner === "03" || bridge.owner === "04") return "chapter90:" + bridge.town;
+    if (budgets.useProgram) return "program";
+    if (bridge.district === "01") return "district01";
+    if (bridge.district === "06") return "district06";
+    return "program";
+  }
+
+  function commitments(cards, state) {
+    const byPot = {};
+    let total = 0;
+    let crossings = 0;
+    const bridges = new Set();
+    cards.forEach(c => {
+      if (c.state !== "Active") return;
+      const st = state.st[c.id] || {};
+      const key = potKey(c.bridge, st, state.budgets);
+      const amount = c.cost.total || 0;
+      byPot[key] = (byPot[key] || 0) + amount;
+      total += amount;
+      if (st.lastAnsweredOn === state.asOf && !bridges.has(c.structure)) {
+        bridges.add(c.structure);
+        crossings += c.bridge.adt || 0;
+      }
+    });
+    return { byPot, total, crossings, bridges: bridges.size };
+  }
+
+  function allocation(budgets, key, bridge) {
+    if (key === "smallBridge") return budgets.smallBridge;
+    if (key === "program") return budgets.program;
+    if (key === "district01") return budgets.district01;
+    if (key === "district06") return budgets.district06;
+    if (key && key.startsWith("chapter90:")) {
+      const town = key.slice("chapter90:".length);
+      return budgets.chapter90 ? budgets.chapter90[town] : null;
+    }
+    return null;
+  }
+
+  function answer(data, state, cmd) {
+    const next = clone(state);
+    next.hist = next.hist || [];
+    next.hist.push(JSON.stringify({ st: state.st, log: state.log, woSeq: state.woSeq, batchIds: state.batchIds, batchKey: state.batchKey }));
+    if (next.hist.length > 30) next.hist.shift();
+    const who = (cmd.who != null ? cmd.who : state.who || "").trim();
+    const action = cmd.action;
+    if (!who) {
+      next.hist.pop();
+      return { ok: false, error: "Enter who is signing before you record an action.", state: next };
+    }
+    const raw = data.findings.find(f => f.id === cmd.id);
+    if (!raw) {
+      next.hist.pop();
+      return { ok: false, error: "Unknown finding.", state: next };
+    }
+    const st = Object.assign({}, next.st[cmd.id]);
+    const reason = (cmd.reason || "").trim();
+    if ((action === "defer" || action === "escalate" || action === "reject") && !reason) {
+      next.hist.pop();
+      return { ok: false, error: "A reason is required.", state: next };
+    }
+    if (action === "approve" && !st.verified && !cmd.verified) {
+      next.hist.pop();
+      return { ok: false, error: "Verify the extracted finding before approving.", state: next };
+    }
+    if (action === "verify") st.verified = true;
+    if (cmd.corrections) st.corrections = Object.assign({}, st.corrections, cmd.corrections);
+    if (cmd.hours != null && cmd.hours !== "") st.hours = +cmd.hours;
+    if (cmd.chargeGrant != null) st.chargeGrant = !!cmd.chargeGrant;
+    let label = action;
+    if (action === "approve") {
+      st.decision = "approve";
+      st.verified = true;
+      st.approvedBy = who;
+      st.approvedAt = new Date().toISOString();
+      st.woId = st.woId || ("DESK-" + String(next.woSeq).padStart(4, "0"));
+      next.woSeq = (next.woSeq || 1) + (st.woId.endsWith(String(next.woSeq).padStart(4, "0")) ? 1 : 0);
+      if (!cmd.keepSeq) {
+        /* woSeq already incremented only when we just minted. Recompute simply: */
+      }
+      label = "Approve " + st.woId;
+    } else if (action === "defer") {
+      st.decision = "defer"; st.reason = reason; label = "Defer";
+    } else if (action === "escalate") {
+      st.decision = "escalate"; st.reason = reason; label = "Escalate";
+    } else if (action === "reject") {
+      st.decision = "reject"; st.reason = reason; label = "Not a finding";
+    } else if (action === "hours") {
+      label = "Set hours " + st.hours;
+    } else if (action === "verify") {
+      label = "Verified extraction";
+    } else if (action !== "correct") {
+      next.hist.pop();
+      return { ok: false, error: "Unknown action.", state: next };
+    } else label = "Corrected fields";
+    if (action === "approve") {
+      const n = (state.woSeq || 1);
+      st.woId = "DESK-" + String(n).padStart(4, "0");
+      next.woSeq = n + 1;
+      label = "Approve " + st.woId;
+    }
+    st.lastAnsweredOn = next.asOf;
+    st.who = who;
+    next.st[cmd.id] = st;
+    next.log.push({
+      at: new Date().toISOString(),
+      asOf: next.asOf,
+      role: cmd.role || next.role || "",
+      who,
+      findingId: cmd.id,
+      structure: raw.structure,
+      bdept: raw.bdept,
+      action: label,
+      reason: reason || st.reason || "",
+      corrections: st.corrections || null
+    });
+    return { ok: true, state: next };
+  }
+
+  function initialState(data) {
+    const b = data.budgets;
+    return {
+      asOf: data.meta.asOfDefault || "2026-12-05",
+      who: "",
+      role: "dispatcher",
+      filter: "all",
+      rate: b.laborRate != null ? b.laborRate : DEFAULT_RATE,
+      budgets: {
+        district01: b.districtMaintenance["01"].amount,
+        district06: b.districtMaintenance["06"].amount,
+        program: b.bridgeProgramAnnual,
+        useProgram: false,
+        smallBridge: b.smallBridgeAnnual,
+        smallBridgeCap: b.smallBridgeCap,
+        chapter90: Object.assign({}, b.chapter90 || {})
+      },
+      ruleOverride: null,
+      st: {},
+      log: [],
+      hist: [],
+      woSeq: 1,
+      batchKey: null,
+      batchIds: null
+    };
+  }
+
+  function noWorkOrderCount(cards) {
+    return cards.filter(c => !c.finding.matchedWoIds || !c.finding.matchedWoIds.length).length;
+  }
+
+  return {
+    DEFAULT_RATE, PATCH, SEAL, JOINT, RAIL, DEBRIS, PAINT, BEAR, SIGN, TRIGGER_SEV,
+    d0, days, addDays, monday, springSlot, splitElement, mapWorkTypes, typesFor,
+    healthPart, impactPart, agePart, exposurePart, winterClass, relevantFlood, citedFloodDate,
+    proposeSlot, costOf, buildCards, stack, dayBatch, commitments, potKey, allocation,
+    answer, initialState, noWorkOrderCount, cardState, hourDefault, applyCorrections
+  };
+});
