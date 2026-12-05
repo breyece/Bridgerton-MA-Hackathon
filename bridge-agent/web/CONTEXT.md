@@ -15,10 +15,11 @@ are served. Canonical artifacts remain owned by the Python workflow.
 1. From the repository root run `python3 bridge-agent/_tools/server.py`.
 2. Open the printed local URL. Search/filter the queue, inspect a finding and
    compare its sources, history and work-order context.
-   Show on report opens the original page with the exact quote highlighted;
-   focus/zoom controls retain page context. Ambiguous matches remain unhighlighted.
-   What changed provides the same viewer for matched and other earlier findings,
-   always using the previous report and independent viewer controls.
+   One Show reports button opens both original pages in full-page view, with
+   exact quotes highlighted. Hide reports closes both. Focus/zoom controls stay
+   independent. Ambiguous matches remain unhighlighted. If no earlier finding
+   matches, the previous report's first page is shown as unhighlighted context.
+   Other earlier findings retain their individual source controls.
 3. Create another review from the report catalog or record a named decision,
    rationale and evidence-review acknowledgement against the displayed packet.
 

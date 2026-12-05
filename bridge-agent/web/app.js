@@ -97,8 +97,7 @@ function renderDetail() {
     <div class="workflow-strip" aria-label="Review progress"><div class="workflow-step"><span class="step-icon">✓</span>Evidence checked</div><div class="workflow-step"><span class="step-icon">✓</span>Comparison complete</div><div class="workflow-step"><span class="step-icon">✓</span>Proposal ready</div><div class="workflow-step ${completed ? "" : "pending"}"><span class="step-icon">${completed ? "✓" : "4"}</span>${completed ? "Decision recorded" : "Human review"}</div></div>
     ${completed ? `<div class="decision-banner"><strong>${h(labels[detail.decision.decision])} by ${h(detail.decision.reviewer)}</strong><p>${h(detail.decision.rationale)}</p><p class="field-note">Recorded ${dateLabel(detail.decision.recorded_at)}. This review is locked; revisions need a new review. No work dispatched.</p></div>` : ""}
     <div class="detail-tabs" role="tablist" aria-label="Review information">${[["findings","Findings",r.finding_count],["history","Rating history",detail.history.length],["orders","Work orders",detail.work_orders.length]].map(([key,label,count]) => `<button class="tab ${state.tab === key ? "active" : ""}" role="tab" id="tab-${key}" aria-selected="${state.tab === key}" aria-controls="review-content" data-tab="${key}">${label}<span class="count-pill">${count}</span></button>`).join("")}</div>
-    <div id="review-content" role="tabpanel" aria-labelledby="tab-${state.tab}"></div>
-    <details class="warning-panel"><summary>${detail.proposal.warnings.length} notes to consider before deciding</summary><ul>${detail.proposal.warnings.map(w => `<li>${h(w)}</li>`).join("")}</ul></details>`}`;
+    <div id="review-content" role="tabpanel" aria-labelledby="tab-${state.tab}"></div>`}`;
   $("#review-source").addEventListener("click", () => window.open(`/api/reviews/${encodeURIComponent(r.id)}/report#page=1`, "_blank", "noopener"));
   $("#record-decision").addEventListener("click", openDecision);
   if (detail.error) { $("#reload-review").addEventListener("click", route); return; }
@@ -143,36 +142,51 @@ function renderFinding() {
   const base = `/api/reviews/${encodeURIComponent(detail.review.id)}/report`;
   const source = `${base}#page=${finding.evidence.page}`;
   $("#finding-detail").innerHTML = `
-    <section class="finding-section next-step"><div class="section-title"><h3>Proposed next step</h3></div><div class="action-block ${action.route === "engineer-escalation" ? "escalation" : ""}"><span class="action-route">${h(routes[action.route] || action.route)}</span><p>${h(action.action)}</p><p class="constraint">${h(action.constraint)}</p>${action.candidates.map(c => `<div class="candidate"><strong>${h(c.crew)}</strong> ${badge("Simulated", "synthetic")}<br>Eligible no earlier than <strong>${dateLabel(c.not_before)}</strong>; ${c.weekly_hours} hours/week.<br>${h(c.restriction)}</div>`).join("")}</div></section>
+    <section class="finding-section next-step"><div class="section-title"><h3>Proposed next step</h3></div><div class="action-block ${action.route === "engineer-escalation" ? "escalation" : ""}"><span class="action-route">${h(routes[action.route] || action.route)}</span><p>${h(action.action)}</p><p class="constraint">${h(action.constraint)}</p>${action.candidates.map(c => `<div class="candidate"><strong>${h(c.crew)}</strong> ${badge("Simulated", "synthetic")}<br>Eligible no earlier than <strong>${dateLabel(c.not_before)}</strong>; ${c.weekly_hours} hours/week.<br>${h(c.restriction)}</div>`).join("")}</div>${action.change === "repeated" ? `<details class="comparison-explanation"><summary>${h(changes[action.change])}</summary><p>${h(comparisonText(action, detail))}</p></details>` : ""}<details class="warning-panel"><summary>${detail.proposal.warnings.length} notes to consider before deciding</summary><ul>${detail.proposal.warnings.map(w => `<li>${h(w)}</li>`).join("")}</ul></details></section>
     <div class="finding-detail-top"><div class="finding-tags">${badge(action.severity)}<span class="urgency-label">${h(action.urgency === "Unclassified" ? "Urgency needs review" : `Report urgency: ${action.urgency}`)}</span></div><h2>${h(finding.component)}</h2><p class="finding-description">${h(finding.description)}</p><div class="finding-meta"><span>Finding <strong>${h(finding.id)}</strong></span><span>Quantity <strong>${h(finding.quantity || "Not extracted")}</strong></span><span>${h(changes[action.change] || action.change)}</span></div></div>
+    <div class="report-toggle-bar"><span>Report pages</span><button class="button button-secondary button-small" id="toggle-reports" aria-expanded="false" aria-controls="source-preview${detail.review.has_prior ? ` ${prior ? `prior-preview-${h(prior.id)}` : "prior-context-preview"}` : ""}">${detail.review.has_prior ? "Show reports" : "Show report"}</button></div>
     <div class="evidence-comparison" aria-label="Current evidence and changes">
     <section class="finding-section evidence-source">
       <div class="section-title comparison-heading"><h3>Source evidence</h3><a href="${source}" target="_blank" rel="noopener" aria-label="Open current report PDF">Open PDF</a></div>
-      ${reportCitationMarkup(finding, detail.extraction.current.inspection_date)}
+      ${reportCitationMarkup(finding, detail.extraction.current.inspection_date, "current", false)}
       <div id="source-preview" class="source-preview evidence-viewer comparison-report" aria-label="Exact location of the source passage" hidden></div>
       <div class="comparison-extra" aria-hidden="true"></div>
     </section>
     <section class="finding-section evidence-changes">
       <div class="section-title comparison-heading"><h3>What changed</h3>${detail.review.has_prior ? `<a href="${base}?source=prior#page=${prior?.evidence.page || 1}" target="_blank" rel="noopener" aria-label="Open previous report PDF">Open PDF</a>` : ""}</div>
-      ${prior ? reportCitationMarkup(prior, detail.extraction.prior.inspection_date, "prior") : `<p class="comparison-empty">${h(comparisonText(action, detail))}</p><div class="citation-metadata" aria-hidden="true"></div><div class="source-meta comparison-citation" aria-hidden="true"></div>`}
-      ${prior ? `<div id="prior-preview-${h(prior.id)}" class="source-preview evidence-viewer comparison-report" aria-label="Exact location in the previous report" hidden></div>` : '<div class="comparison-report-empty" aria-hidden="true"></div>'}
-      <div class="comparison-extra">${prior || similar.length ? `<details class="comparison-explanation"><summary>${h(changes[action.change] || action.change)}</summary><p>${h(comparisonText(action, detail))}</p></details>` : ""}${similar.length ? `<details><summary>${similar.length} other earlier ${similar.length === 1 ? "finding" : "findings"} in this component</summary><div class="earlier-findings">${similar.map(f => priorFindingMarkup(f, detail.extraction.prior.inspection_date)).join("")}</div></details>` : ""}</div>
+      ${prior ? reportCitationMarkup(prior, detail.extraction.prior.inspection_date, "prior", false) : `<p class="comparison-empty">${h(comparisonText(action, detail))}</p><div class="citation-metadata" aria-hidden="true"></div><div class="source-meta comparison-citation" aria-hidden="true"></div>`}
+      ${detail.review.has_prior ? `<div id="${prior ? `prior-preview-${h(prior.id)}` : "prior-context-preview"}" class="source-preview evidence-viewer comparison-report" aria-label="Previous report source page" hidden></div>` : '<div class="comparison-report-empty" aria-hidden="true"></div>'}
+      <div class="comparison-extra">${(prior || similar.length) && action.change !== "repeated" ? `<details class="comparison-explanation"><summary>${h(changes[action.change] || action.change)}</summary><p>${h(comparisonText(action, detail))}</p></details>` : ""}${similar.length ? `<details><summary>${similar.length} other earlier ${similar.length === 1 ? "finding" : "findings"} in this component</summary><div class="earlier-findings">${similar.map(f => priorFindingMarkup(f, detail.extraction.prior.inspection_date)).join("")}</div></details>` : ""}</div>
     </section>
     </div>`;
-  bindEvidencePreview({buttonId:"toggle-preview", viewerId:"source-preview", findingId:finding.id,
-    runId:detail.review.id, page:finding.evidence.page, evidenceRequest});
-  for (const earlier of [prior, ...similar].filter(Boolean)) {
+  const primaryPreviews = [createEvidencePreview({viewerId:"source-preview", findingId:finding.id,
+    runId:detail.review.id, page:finding.evidence.page, evidenceRequest})];
+  if (detail.review.has_prior) {
+    primaryPreviews.push(createEvidencePreview({viewerId:prior ? `prior-preview-${prior.id}` : "prior-context-preview",
+      findingId:prior?.id, source:"prior", contextOnly:!prior, runId:detail.review.id,
+      page:prior?.evidence.page || 1, evidenceRequest}));
+  }
+  let reportsVisible = false;
+  const reportsButton = $("#toggle-reports");
+  reportsButton.addEventListener("click", async () => {
+    reportsVisible = !reportsVisible;
+    const label = primaryPreviews.length > 1 ? "reports" : "report";
+    reportsButton.textContent = `${reportsVisible ? "Hide" : "Show"} ${label}`;
+    reportsButton.setAttribute("aria-expanded", String(reportsVisible));
+    await Promise.all(primaryPreviews.map(preview => preview.setVisible(reportsVisible)));
+  });
+  for (const earlier of similar) {
     bindEvidencePreview({buttonId:`toggle-prior-${earlier.id}`, viewerId:`prior-preview-${earlier.id}`,
       findingId:earlier.id, source:"prior", runId:detail.review.id, page:earlier.evidence.page, evidenceRequest});
   }
 }
 
-function reportCitationMarkup(finding, reportDate, source="current") {
+function reportCitationMarkup(finding, reportDate, source="current", showControl=true) {
   const buttonId = source === "prior" ? `toggle-prior-${finding.id}` : "toggle-preview";
   const viewerId = source === "prior" ? `prior-preview-${finding.id}` : "source-preview";
   return `<blockquote class="quote comparison-quote">${h(finding.evidence.quote)}</blockquote>
     <dl class="citation-metadata"><div><dt>Report date</dt><dd>${dateLabel(reportDate)}</dd></div><div><dt>Quantity</dt><dd>${h(finding.quantity || "Not extracted")}</dd></div><div><dt>Severity</dt><dd>${h(finding.severity)}</dd></div></dl>
-    <div class="source-meta comparison-citation"><span>Page ${finding.evidence.page}</span><button class="text-button" id="${h(buttonId)}" aria-expanded="false" aria-controls="${h(viewerId)}">Show on report</button></div>`;
+    <div class="source-meta comparison-citation"><span>Page ${finding.evidence.page}</span>${showControl ? `<button class="text-button" id="${h(buttonId)}" aria-expanded="false" aria-controls="${h(viewerId)}">Show on report</button>` : ""}</div>`;
 }
 
 function priorFindingMarkup(finding, reportDate) {
@@ -180,26 +194,42 @@ function priorFindingMarkup(finding, reportDate) {
     <div id="prior-preview-${h(finding.id)}" class="source-preview evidence-viewer" aria-label="Exact location in the previous report" hidden></div></div>`;
 }
 
-function bindEvidencePreview({buttonId, viewerId, findingId, runId, page, evidenceRequest, source="current"}) {
+function createEvidencePreview({viewerId, findingId, runId, page, evidenceRequest, source="current", contextOnly=false}) {
   let loaded = false;
-  const button = $(`#${buttonId}`);
+  let pending = null;
   const sourceQuery = source === "prior" ? "?source=prior" : "";
   const original = `/api/reviews/${encodeURIComponent(runId)}/report${sourceQuery}#page=${page}`;
+  return { async setVisible(visible) {
+    const viewer = $(`#${viewerId}`);
+    viewer.hidden = !visible;
+    if (!visible || loaded) return;
+    if (pending) return pending;
+    viewer.innerHTML = '<div class="evidence-loading" role="status"><span class="spinner"></span>Loading the original report page…</div>';
+    pending = (async () => {
+      try {
+        const endpoint = contextOnly ? `/api/reviews/${encodeURIComponent(runId)}/report-context${sourceQuery}` : `/api/reviews/${encodeURIComponent(runId)}/evidence/${encodeURIComponent(findingId)}${sourceQuery}`;
+        const location = await api(endpoint);
+        if (state.evidenceRequest !== evidenceRequest) return;
+        renderEvidence(location, viewerId);
+        loaded = true;
+      } catch (error) {
+        if (state.evidenceRequest !== evidenceRequest) return;
+        viewer.innerHTML = `<div class="evidence-error" role="alert">${h(error.message)} <a href="${original}" target="_blank" rel="noopener">Open the original PDF</a>.</div>`;
+      } finally { pending = null; }
+    })();
+    return pending;
+  }};
+}
+
+function bindEvidencePreview(options) {
+  const preview = createEvidencePreview(options);
+  const button = $(`#${options.buttonId}`);
+  let visible = false;
   button.addEventListener("click", async () => {
-    const viewer = $(`#${viewerId}`); viewer.hidden = !viewer.hidden;
-    button.textContent = viewer.hidden ? "Show on report" : "Hide report";
-    button.setAttribute("aria-expanded", String(!viewer.hidden));
-    if (viewer.hidden || loaded) return;
-    viewer.innerHTML = '<div class="evidence-loading" role="status"><span class="spinner"></span>Finding the exact passage on the original page…</div>';
-    try {
-      const location = await api(`/api/reviews/${encodeURIComponent(runId)}/evidence/${encodeURIComponent(findingId)}${sourceQuery}`);
-      if (state.evidenceRequest !== evidenceRequest) return;
-      renderEvidence(location, viewerId);
-      loaded = true;
-    } catch (error) {
-      if (state.evidenceRequest !== evidenceRequest) return;
-      viewer.innerHTML = `<div class="evidence-error" role="alert">${h(error.message)} <a href="${original}" target="_blank" rel="noopener">Open the original PDF</a>.</div>`;
-    }
+    visible = !visible;
+    button.textContent = visible ? "Hide report" : "Show on report";
+    button.setAttribute("aria-expanded", String(visible));
+    await preview.setVisible(visible);
   });
 }
 

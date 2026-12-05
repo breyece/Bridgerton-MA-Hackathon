@@ -20,12 +20,12 @@ Stop the server with Ctrl+C. It binds only to this computer's loopback address.
 The interface reads the same saved review packets as the CLI. You can search
 and filter the queue, select a finding, preview or open its cited PDF, compare
 the earlier report, inspect inventory history and view same-bridge work orders.
-Select **Show on report** beside a source quote to see its exact location on the
-original page. The view starts with the full page visible; use Focus passage
-to center and enlarge the highlight, or change zoom. Original PDF opens the unchanged source.
-The same Show on report control appears in What changed, beside earlier findings
-and inside the other-earlier-findings section. It highlights that finding in the
-previous report, with independent full-page, focus and zoom controls.
+Select **Show reports** above the comparison to open both report pages together;
+**Hide reports** closes both. Each starts with the full page visible and its exact
+quote highlighted, with independent Focus passage and zoom controls. Original PDF
+opens the unchanged source. If no earlier finding matches, the previous report's
+first page appears as context without a highlight. Other earlier findings retain
+individual Show on report controls inside their expanded section.
 The viewer uses saved PDF coordinates for structured tables and unique verbatim
 text matches for public narratives. Multiple/absent matches are explained and
 never assigned a guessed highlight. Page images render locally with Poppler's

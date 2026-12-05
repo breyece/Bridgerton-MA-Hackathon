@@ -100,6 +100,13 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(self.request("/api/reviews/http-fixture/evidence/F999")[0], 404)
         self.assertEqual(self.request("/api/reviews/http-fixture/page/9999.png")[0], 404)
         self.assertEqual(self.request("/api/reviews/http-fixture/page/1.png?source=secret")[0], 404)
+        code, _, body = self.request("/api/reviews/http-fixture/report-context?source=prior")
+        self.assertEqual(code, 200)
+        context = json.loads(body)
+        self.assertEqual(context["source"], "prior")
+        self.assertFalse(context["located"])
+        self.assertEqual(context["boxes"], [])
+        self.assertIn("without a highlight", context["reason"])
 
     def test_cross_origin_and_wrong_token_cannot_write(self):
         payload = {"report_id": self.app.reports()[0]["id"], "as_of": "2026-12-05"}

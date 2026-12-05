@@ -60,10 +60,10 @@ test("finding view shows critical evidence with an exact on-page highlight", asy
   assert.match(markup,/\/api\/reviews\/test-review\/report#page=1/);
   assert.match(markup,/Open previous report/);
   assert.match(markup,/Newly documented does not necessarily mean newly developed/);
-  assert.match(markup,/Show on report/);
+  assert.match(markup,/id="toggle-reports"/);
   network.fetch=async () => ({ok:true,json:async () => ({located:true,boxes:[[170,454,415,461]],focus_box:[170,454,415,461],page:1,page_width:648,page_height:792,filename:"report.pdf",pdf_url:"/original.pdf#page=1",image_url:"/page.png",finding_id:"F005",provenance:"SIMULATED"})});
   node("#source-preview").hidden=true;
-  await node("#toggle-preview").events.click({target:node("#toggle-preview")});
+  await node("#toggle-reports").events.click();
   assert.equal(node("#source-preview").hidden,false);
   assert.match(node("#source-preview").innerHTML,/viewBox="0 0 648 792"/);
   assert.match(node("#source-preview").innerHTML,/<rect x="169"/);
@@ -86,32 +86,43 @@ test("an unlocated quote displays its limitation instead of a guessed region", a
   const {ui,node,network}=harness();
   ui.state.detail=detailFixture(); ui.state.finding="F005"; ui.renderFinding();
   network.fetch=async () => ({ok:true,json:async () => ({located:false,boxes:[],page:1,page_width:648,page_height:792,filename:"report.pdf",pdf_url:"/original.pdf#page=1",image_url:"/page.png",finding_id:"F005",provenance:"SIMULATED",reason:"The passage appears more than once."})});
-  await node("#toggle-preview").events.click({target:node("#toggle-preview")});
+  await node("#toggle-reports").events.click();
   assert.match(node("#source-preview").innerHTML,/No exact highlight available/);
   assert.match(node("#source-preview").innerHTML,/passage appears more than once/);
   assert.doesNotMatch(node("#source-preview").innerHTML,/<rect /);
 });
 
-test("What changed highlights the matched previous finding in its own viewer", async () => {
+test("one button toggles both matched report pages and preserves their independent controls", async () => {
   const {ui,node,network}=harness();
   ui.state.detail=detailFixture(); ui.state.finding="F002"; ui.renderFinding();
   const earlierId=ui.state.detail.reconciliation.changes.find(c => c.finding_id==="F002").prior_finding_id;
   assert.ok(earlierId);
-  assert.match(node("#finding-detail").innerHTML,new RegExp(`id="toggle-prior-${earlierId}"`));
+  assert.doesNotMatch(node("#finding-detail").innerHTML,new RegExp(`id="toggle-prior-${earlierId}"`));
+  assert.match(node("#finding-detail").innerHTML,/id="toggle-reports"/);
   const calls=[];
   network.fetch=async url => {
     calls.push(url);
     return {ok:true,json:async () => ({located:true,boxes:[[170,400,410,407]],focus_box:[170,400,410,407],page:1,page_width:648,page_height:792,filename:"previous-report.pdf",pdf_url:"/original.pdf?source=prior#page=1",image_url:"/page.png?source=prior",finding_id:earlierId,provenance:"SIMULATED",source:"prior"})};
   };
-  await node(`#toggle-prior-${earlierId}`).events.click();
-  assert.equal(calls[0],`/api/reviews/test-review/evidence/${earlierId}?source=prior`);
+  await node("#toggle-reports").events.click();
+  assert.ok(calls.includes("/api/reviews/test-review/evidence/F002"));
+  assert.ok(calls.includes(`/api/reviews/test-review/evidence/${earlierId}?source=prior`));
   const viewer=node(`#prior-preview-${earlierId}`);
   assert.equal(viewer.hidden,false);
   assert.match(viewer.innerHTML,/Previous report page 1/);
   assert.match(viewer.innerHTML,/evidence-viewport fit-page/);
   assert.match(viewer.innerHTML,new RegExp(`id="prior-preview-${earlierId}-fit-page" aria-pressed="true"`));
   assert.match(viewer.innerHTML,/Exact passage highlighted/);
+  assert.equal(node("#source-preview").hidden,false);
+  assert.equal(node("#toggle-reports").textContent,"Hide reports");
+  await node("#toggle-reports").events.click();
+  assert.equal(viewer.hidden,true);
   assert.equal(node("#source-preview").hidden,true);
+  const requestsAfterFirstOpen=calls.length;
+  await node("#toggle-reports").events.click();
+  assert.equal(viewer.hidden,false);
+  assert.equal(node("#source-preview").hidden,false);
+  assert.equal(calls.length,requestsAfterFirstOpen);
   node(`#prior-preview-${earlierId}-evidence-image`).clientWidth=1200;
   node(`#prior-preview-${earlierId}-evidence-image`).clientHeight=1466;
   node(`#prior-preview-${earlierId}-evidence-viewport`).clientWidth=600;
@@ -119,6 +130,37 @@ test("What changed highlights the matched previous finding in its own viewer", a
   node(`#prior-preview-${earlierId}-focus-passage`).events.click();
   assert.ok(node(`#prior-preview-${earlierId}-evidence-viewport`).scrollTop>0);
   assert.equal(node("#evidence-viewport").scrollTop,undefined);
+});
+
+test("the shared toggle shows unhighlighted prior context when no finding matches", async () => {
+  const {ui,node,network}=harness();
+  ui.state.detail=detailFixture(); ui.state.finding="F005"; ui.renderFinding();
+  const calls=[];
+  network.fetch=async url => {
+    calls.push(url);
+    return {ok:true,json:async () => ({located:false,boxes:[],page:1,page_width:648,page_height:792,filename:"report.pdf",pdf_url:"/original.pdf#page=1",image_url:"/page.png",source:url.includes("report-context") ? "prior" : "current",provenance:"SIMULATED",reason:"Shown for context, without a highlight."})};
+  };
+  await node("#toggle-reports").events.click();
+  assert.deepEqual(calls,["/api/reviews/test-review/evidence/F005","/api/reviews/test-review/report-context?source=prior"]);
+  assert.equal(node("#prior-context-preview").hidden,false);
+  assert.match(node("#prior-context-preview").innerHTML,/without a highlight/);
+  assert.doesNotMatch(node("#prior-context-preview").innerHTML,/<rect /);
+  await node("#toggle-reports").events.click();
+  assert.equal(node("#prior-context-preview").hidden,true);
+  assert.equal(node("#source-preview").hidden,true);
+});
+
+test("a review without a prior report only opens the current report", async () => {
+  const {ui,node,network}=harness();
+  ui.state.detail=detailFixture(); ui.state.detail.review.has_prior=false;
+  ui.state.detail.extraction.prior=null;
+  ui.state.finding="F005"; ui.renderFinding();
+  const calls=[];
+  network.fetch=async url => {calls.push(url); return {ok:false,json:async () => ({error:"Source unavailable"})};};
+  await node("#toggle-reports").events.click();
+  assert.deepEqual(calls,["/api/reviews/test-review/evidence/F005"]);
+  assert.equal(node("#toggle-reports").textContent,"Hide report");
+  assert.equal(node("#source-preview").hidden,false);
 });
 
 test("other earlier findings have their own source citations when there is no exact match", async () => {

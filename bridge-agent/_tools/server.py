@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import bridge
-from evidence import locate_quote, render_page
+from evidence import locate_quote, page_words, render_page
 from extraction import ReviewError
 
 WEB = bridge.ROOT / "web"
@@ -66,6 +66,20 @@ class ReviewApp:
                 "filename": path.name, "source_sha256": ref["sha256"], "provenance": record["provenance"],
                 "image_url": f"/api/reviews/{run_id}/page/{location['page']}.png?source={source}",
                 "pdf_url": f"/api/reviews/{run_id}/report?source={source}#page={location['page']}"}
+
+    def report_context(self, run_id, source="prior"):
+        run, path, ref = self.source(run_id, source)
+        record = bridge.require_stage(run, 0).get(source)
+        if not record:
+            raise FileNotFoundError("That source report is unavailable.")
+        page = page_words(str(path), ref["sha256"], 1)
+        return {"page": 1, "page_width": page["width"], "page_height": page["height"],
+                "located": False, "boxes": [], "quote": "", "finding_id": None,
+                "reason": "No exact earlier finding is matched. This report is shown for context, without a highlight.",
+                "source": source, "filename": path.name, "source_sha256": ref["sha256"],
+                "provenance": record["provenance"],
+                "image_url": f"/api/reviews/{run_id}/page/1.png?source={source}",
+                "pdf_url": f"/api/reviews/{run_id}/report?source={source}#page=1"}
 
     def summary(self, run):
         manifest = bridge.read_json(run / "input.json")
@@ -217,6 +231,9 @@ def handler_for(app):
                         self.reply(200, {"reports": app.reports()})
                     elif match := re.fullmatch(r"/api/reviews/([a-z0-9-]+)", parsed.path):
                         self.reply(200, app.detail(match[1]))
+                    elif match := re.fullmatch(r"/api/reviews/([a-z0-9-]+)/report-context", parsed.path):
+                        source = parse_qs(parsed.query).get("source", ["prior"])[0]
+                        self.reply(200, app.report_context(match[1], source))
                     elif match := re.fullmatch(r"/api/reviews/([a-z0-9-]+)/evidence/(F\d+)", parsed.path):
                         source = parse_qs(parsed.query).get("source", ["current"])[0]
                         self.reply(200, app.evidence(match[1], match[2], source))
