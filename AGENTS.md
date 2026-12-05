@@ -51,6 +51,7 @@ Do not pass `--refresh-verify` unless you mean to throw away edits in `stages/03
 - A corrected finding: `stages/03-verify/output/findings.csv`, then re-run the pipeline.
 - A new stage: next number, its own `CONTEXT.md` and `output/`. Do not bury it inside another stage.
 - Screen copy: `src/app.js`. The desk is a desktop dashboard: Budget, Queue, Crew. Request and schedule are two steps. Weather suggests a day and does not move it. Cost is a low-to-high range (`reference/cost-range.md`).
+- Rating history: `data/DERIVED_rating_history.csv`, joined on `CURRENT_STRUCTURE_NUMBER_008`. The sparkline is the lowest of deck, superstructure, substructure, and culvert. It is not a copy of another dashboard.
 
 ## Rules
 

@@ -416,7 +416,14 @@ def rating_history(rows: list[dict]) -> dict:
     pairs = same = drops = rises = 0
     for key, years in by.items():
         ys = sorted(years)
-        series = [[y, years[y]] for y in ys if y >= 2015]
+        series = [[y, years[y]] for y in ys]
+        flat = 0
+        if ys:
+            last = years[ys[-1]]
+            y = ys[-1]
+            while y in years and years[y] == last:
+                flat += 1
+                y -= 1
         drop = None
         # latest consecutive pair
         for a, b in zip(ys, ys[1:]):
@@ -446,7 +453,7 @@ def rating_history(rows: list[dict]) -> dict:
             while y in years and years[y] <= 4:
                 streak += 1
                 y -= 1
-        out[key] = {"series": series, "drop": latest_drop, "poorYears": streak, "low2025": years.get(2025)}
+        out[key] = {"series": series, "drop": latest_drop, "poorYears": streak, "flatYears": flat, "low2025": years.get(2025)}
     summary = {
         "pairs": pairs,
         "same": same,
@@ -454,6 +461,8 @@ def rating_history(rows: list[dict]) -> dict:
         "rises": rises,
         "pctSame": round(100 * same / pairs, 1) if pairs else None,
         "dropToRise": round(drops / rises, 2) if rises else None,
+        "source": "data/DERIVED_rating_history.csv",
+        "join": "CURRENT_STRUCTURE_NUMBER_008",
     }
     return {"by": out, "summary": summary}
 
@@ -768,7 +777,10 @@ def main():
     for r in bridges:
         by_key9[r["STRUCTURE_NUMBER_008"][:9]] = r
 
-    hist = rating_history(read_csv(base / "DERIVED_rating_history.csv"))
+    hist_path = ROOT / "data" / "DERIVED_rating_history.csv"
+    if not hist_path.exists():
+        hist_path = base / "DERIVED_rating_history.csv"
+    hist = rating_history(read_csv(hist_path))
     print("Rating pairs", hist["summary"])
 
     wos = read_csv(base / "SIMULATED_work_orders.csv")
@@ -1081,6 +1093,7 @@ def main():
             "insp090Raw": r["DATE_OF_INSPECT_090"],
             "impCost": imp,
             "trend": h.get("series", []),
+            "flatYears": h.get("flatYears", 0),
             "drop": h.get("drop"),
             "poorYears": h.get("poorYears", 0),
             "lastClosed": last_closed,

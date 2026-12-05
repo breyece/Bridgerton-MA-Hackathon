@@ -84,6 +84,11 @@ assert.ok(commit.total > 0);
 const triagePath = path.join(__dirname, "..", "stages", "06-triage", "output", "triage.json");
 if (fs.existsSync(triagePath)) {
   const triage = JSON.parse(fs.readFileSync(triagePath, "utf8"));
+  assert.equal(triage.kpis.rating.source, "data/DERIVED_rating_history.csv");
+  assert.equal(triage.kpis.rating.pctSame, 93);
+  const ash = triage.bridges.A130010KBDOTNBI;
+  assert.ok(ash.trend.length >= 10, ash.trend.length);
+  assert.ok(ash.flatYears >= 1);
   assert.equal(triage.kpis.noWorkOrder, 235);
   assert.equal(triage.kpis.findings, 307);
   let mismatches = 0;

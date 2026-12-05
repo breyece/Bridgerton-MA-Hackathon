@@ -227,6 +227,33 @@ def main():
             "note": "Real NBI codes, not an inspection sentence. No public work-order file was joined.",
         })
 
+    trends = {}
+    hist_path = ROOT / "data" / "DERIVED_rating_history.csv"
+    if hist_path.exists():
+        by = {}
+        for row in csv.DictReader(hist_path.open(newline="", encoding="utf-8", errors="replace")):
+            key = row.get("CURRENT_STRUCTURE_NUMBER_008") or ""
+            year = num(row.get("NBI_YEAR"))
+            low = lowest(row)
+            if not key or year is None or low is None:
+                continue
+            by.setdefault(key, {})[year] = low
+        for key, years in by.items():
+            ys = sorted(years)
+            flat = 0
+            if ys:
+                last = years[ys[-1]]
+                y = ys[-1]
+                while y in years and years[y] == last:
+                    flat += 1
+                    y -= 1
+            trends[key] = {"trend": [[y, years[y]] for y in ys], "flatYears": flat}
+    for sn, bridge in bridges.items():
+        extra = trends.get(sn)
+        if extra:
+            bridge["trend"] = extra["trend"]
+            bridge["flatYears"] = extra["flatYears"]
+
     # Do not call NWS again here if the cell is missing. Record the gap.
     attached = 0
     for sn, bridge in bridges.items():

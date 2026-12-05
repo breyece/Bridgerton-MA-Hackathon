@@ -49,6 +49,25 @@ function lastShort(c) {
   const dates = [b.lastClosed && b.lastClosed.date, b.lastOpen && b.lastOpen.date, c.finding.inspDate].filter(Boolean).sort();
   return dates.length ? fmtDay(dates[dates.length - 1]) : "—";
 }
+function sparkline(series) {
+  if (!series || !series.length) return "";
+  const ys = series.map(p => p[0]);
+  const minY = ys[0], maxY = ys[ys.length - 1];
+  const w = 220, h = 42;
+  const x = y => 4 + (maxY === minY ? (w - 8) / 2 : (y - minY) / (maxY - minY) * (w - 8));
+  const Y = v => h - 6 - (Number(v) / 9) * (h - 12);
+  const d = series.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
+  return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Lowest rating by year"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+}
+function flatLine(bridge) {
+  const series = bridge && bridge.trend;
+  if (!series || !series.length) return "No rating history for this bridge.";
+  const last = series[series.length - 1];
+  const n = bridge.flatYears || 0;
+  if (n >= 2) return "Flat for " + n + " years at " + last[1] + ".";
+  if (series.length === 1) return "One year on file (" + last[0] + ").";
+  return "Not flat. Lowest rating in " + last[0] + " is " + last[1] + ".";
+}
 function weatherCell(c) {
   const slot = c.slot;
   if (slot && slot.suggestedDate) return esc((slot.weather || "Poor weather") + ". Suggest " + fmtDay(slot.suggestedDate) + (slot.suggestTemp != null ? ", " + slot.suggestTemp + "F" : ""));
@@ -73,6 +92,7 @@ const HELP = {
   kpiBurn: "Share of that maintenance pot already scheduled in this browser.",
   kpiNowo: "Text findings with no matching work order. Click to show only those rows.",
   kpiCost: "Low-to-high estimate for the rows in the queue. Click to sort by the high end.",
+  spark: "Lowest of deck, superstructure, substructure, and culvert for each year in the rating history. Joined on the current structure number. A repeated rating is not a new inspection.",
   search: "Filters the table by bridge number, town, or finding words. It stays on this device.",
   theme: "Switches night and day. Night is the default."
 };
@@ -109,6 +129,7 @@ function renderBudget(cmt) {
     : '<h2 style="margin-top:22px">Findings with no work order</h2><p>' + k.noWorkOrder + ' of ' + k.findings + ' text findings. This snapshot, not a yearly trend.</p><div class="bar"><i style="width:' + gap + '%"></i></div>';
   return '<section class="panel"><h2>Budget burn</h2><p>' + money(cmt.total) + ' of ' + money(alloc) + ' scheduled (midpoint).</p><div class="bar"><i style="width:' + pct + '%"></i></div>'
     + second
+    + (k.rating && k.rating.source ? '<h2 style="margin-top:22px">Ratings stay flat</h2><p>' + k.rating.pctSame + '% of consecutive year-pairs are unchanged (' + k.rating.same + ' of ' + k.rating.pairs + ', 1997–2025). ' + hq(HELP.spark) + '</p>' : '')
     + (work == null ? "" : '<p class="muted">' + work + ' of the next 7 forecast days look workable. Forecast ' + esc(String(sample.forecast.asOf || "").slice(0, 16).replace("T", " ")) + ' UTC.</p>')
     + '</section>';
 }
@@ -140,6 +161,7 @@ function renderDetail() {
     : "";
   return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file) + " p." + esc(f.page) + "</p>"
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
+    + sparkline(c.bridge.trend) + "<p class=\"muted\">" + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
     + "<p>" + esc(f.desc) + "</p>"
     + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
     + "<p>Estimate " + rangeText(c.cost) + "</p>"
