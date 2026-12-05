@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 desk.html
 src/desk-data.json
+uploads/
+extracted/
+app.sqlite

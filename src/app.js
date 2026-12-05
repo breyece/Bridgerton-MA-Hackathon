@@ -212,7 +212,11 @@ function renderTable(rows) {
     engineer: "No funded or referred tickets are waiting. The dispatcher reviews findings, and the program manager funds routine work."
   };
   const none = rows.length ? "" : "<p>" + esc(empty[S.role] || empty.dispatcher) + "</p>";
-  return '<section class="panel"><h2>What needs my decision?</h2><div class="tools"><input id="q" placeholder="Search bridge, town, or words from the quote" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div>" + none + "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " in this queue." + (rows.length > 400 ? " Showing 400." : "") + "</p></section>";
+  const note = S.reportNote ? "<p>" + esc(S.reportNote.text) + "</p>" : "";
+  const upload = (S.role === "dispatcher" && window.DESK_UPLOAD)
+    ? '<label class="field">Inspection report <input id="reportFile" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf"></label>' + note
+    : "";
+  return '<section class="panel"><h2>What needs my decision?</h2>' + upload + '<div class="tools"><input id="q" placeholder="Search bridge, town, or words from the quote" value="' + esc(S.query) + '" aria-label="Search">' + hq(HELP.search) + "</div>" + none + "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table><p class=\"muted\">" + rows.length + " in this queue." + (rows.length > 400 ? " Showing 400." : "") + "</p></section>";
 }
 
 function renderCrew() {
@@ -245,6 +249,7 @@ function renderDetail() {
     + healthChart(c.bridge) + "<p class=\"muted\">" + prov("DERIVED") + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
     + ((E.likelyDrop(c.bridge).flag) ? "<p>" + esc(E.likelyDrop(c.bridge).text) + " " + hq(HELP.drop) + "</p>" : "")
     + "<blockquote><p>" + prov(f.simulated ? "SIMULATED" : "PUBLIC") + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
+    + (f.inspectorPriority ? "<p>Inspector priority: " + esc(f.inspectorPriority) + "</p>" : "")
     + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
     + "<p>" + prov("ESTIMATE") + "Estimate " + rangeText(c.cost) + " " + hq(HELP.prov) + "</p>"
     + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + (st.locked ? " disabled" : "") + "> I reviewed the evidence " + hq(HELP.verify) + "</label>"
@@ -482,6 +487,7 @@ document.addEventListener("focusout", e => {
 document.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "asof" && t.value) { S.asOf = t.value; save(); render(); }
+  if (t.id === "reportFile" && t.files && t.files[0]) { uploadReport(t.files[0]); return; }
   if (t.id === "viewAs") {
     S.role = t.value;
     const persona = PERSONA[S.role] || PERSONA.pm;
@@ -543,5 +549,105 @@ document.addEventListener("input", e => {
     S.drafts[S.selected] = e.target.value;
   }
 });
+function splitPriority(text) {
+  const sev = { critical: "Critical", major: "Severe", moderate: "Moderate", minor: "Minor", severe: "Severe" };
+  const urg = { immediate: "Immediate", asap: "ASAP", prioritize: "Prioritize", schedule: "Schedule", monitor: "Schedule" };
+  let severity = "", urgency = "";
+  String(text || "").split(/\s+/).forEach(word => {
+    const key = word.toLowerCase();
+    if (sev[key]) severity = sev[key];
+    if (urg[key]) urgency = urg[key];
+  });
+  return { severity, urgency };
+}
+function rememberBridge(result) {
+  const b = result.bridge;
+  if (!b || !b.structure_number) return;
+  if (DATA.bridges[b.structure_number] && DATA.bridges[b.structure_number].town) return;
+  const nums = Object.keys(b.nbi_2025 || {}).map(k => b.nbi_2025[k]).filter(n => typeof n === "number");
+  DATA.bridges[b.structure_number] = {
+    town: b.town || "",
+    district: b.district || "",
+    facility: b.facility || "",
+    condition: b.condition || "",
+    lowest: nums.length ? Math.min.apply(null, nums) : null
+  };
+}
+function deskFinding(result, f) {
+  const pri = splitPriority(f.priority);
+  let severity = pri.severity, urgency = pri.urgency;
+  if (f.rating && f.rating.value != null && f.rating.value <= 2) severity = "Critical";
+  const nbi = result.bridge && result.bridge.nbi_2025 ? result.bridge.nbi_2025[f.component] : null;
+  const notes = [];
+  if (f.extraction_confidence < 0.7) notes.push("Check against the report.");
+  if (f.rating && f.rating.value != null && typeof nbi === "number" && nbi - f.rating.value >= 2) {
+    notes.push("Report rating is " + (nbi - f.rating.value) + " points under the NBI 2025 rating.");
+  }
+  const element = (f.element && f.element.name) || "";
+  const comp = { deck: "DECK", superstructure: "SUPER", substructure: "SUB", channel: "CHANNEL", culvert: "CULVERT", joint: "JOINT", bearing: "BEARING", railing: "RAIL" }[f.component] || "OTHER";
+  const dm = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((result.report && result.report.inspection_date) || "");
+  return {
+    id: f.finding_id,
+    uploaded: true,
+    file: result.report.file,
+    page: f.report && f.report.page,
+    simulated: result.report.source_label === "SIMULATED",
+    ocr: (result.report.ocr_pages || []).indexOf(f.report && f.report.page) >= 0,
+    bdept: f.bdept,
+    bin: f.bin,
+    structure: f.structure_number,
+    component: comp,
+    element: element,
+    desc: (element ? element + " " : "") + (f.defect || ""),
+    quote: f.finding_text,
+    qty: f.element ? f.element.cs3_qty : null,
+    unit: f.element ? f.element.unit : "",
+    severity: severity,
+    urgency: urgency,
+    inspectorPriority: f.priority || "",
+    extractionConfidence: f.extraction_confidence,
+    note: notes.join(" "),
+    inspDate: dm ? dm[3] + "-" + dm[1] + "-" + dm[2] : "",
+    matchedWoIds: [],
+    sourceUrl: "uploads/" + encodeURIComponent(result.report.file) + "#page=" + ((f.report && f.report.page) || 1)
+  };
+}
+function storeFindings(result) {
+  const file = result.report && result.report.file;
+  DATA.findings = DATA.findings.filter(row => !(row.uploaded && row.file === file));
+  rememberBridge(result);
+  (result.findings || []).forEach(row => DATA.findings.push(deskFinding(result, row)));
+}
+function uploadReport(file) {
+  S.reportNote = { kind: "ok", text: "Reading " + file.name + "." };
+  render();
+  const body = new FormData();
+  body.append("file", file, file.name);
+  fetch("/api/extract", { method: "POST", body: body }).then(r => r.json()).then(result => {
+    if (!result || result.status === "no_match") {
+      S.reportNote = { kind: "error", text: (result && result.notes && result.notes[0]) || "No bridge matches. Nothing saved." };
+      render();
+      return;
+    }
+    storeFindings(result);
+    const bridge = result.bridge || {};
+    const extra = (result.notes || []).filter(Boolean).join(" ");
+    const replaced = result.replaced ? " Replaced " + result.replaced + " earlier findings." : "";
+    S.reportNote = { kind: "ok", text: result.report.file + ": matched " + (result.bdept || "") + " (" + (bridge.facility || "facility") + ", " + (bridge.town || "town") + "). " + (result.findings || []).length + " findings." + replaced + (extra ? " " + extra : "") };
+    if (result.findings && result.findings[0]) S.selected = result.findings[0].finding_id;
+    render();
+  }).catch(() => {
+    S.reportNote = { kind: "error", text: "The report was not read. Open this page from the desk server." };
+    render();
+  });
+}
 render();
+fetch("/api/ready").then(r => r.ok ? r.json() : null).then(info => {
+  if (!info || !info.ok) return;
+  window.DESK_UPLOAD = true;
+  return fetch("/api/reports").then(r => r.json()).then(rows => {
+    (rows || []).forEach(storeFindings);
+    render();
+  });
+}).catch(() => {});
 }
