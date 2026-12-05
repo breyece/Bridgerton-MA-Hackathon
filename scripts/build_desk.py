@@ -1179,6 +1179,9 @@ def main():
 
     ocr_rows = load_ocr_findings(base, by_key9, wo_by)
     findings.extend(ocr_rows)
+    for f in findings:
+        if not f.get("quote"):
+            f["quote"] = f.get("desc") or ""
     kpis["ocrFindings"] = len(ocr_rows)
     kpis["ocrNoWorkOrder"] = sum(1 for f in ocr_rows if not f.get("matchedWoIds"))
     print(f"OCR findings {len(ocr_rows)} no-WO {kpis['ocrNoWorkOrder']}")

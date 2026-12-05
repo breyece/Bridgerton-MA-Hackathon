@@ -87,12 +87,13 @@ const HELP = {
   hours: "Crew hours for this task. Typed hours are used when the work-order log has no median.",
   keep: "Schedules the calendar day from the crew’s booked-through date and the winter ban. Weather does not move it.",
   accept: "Schedules the drier day the forecast suggests. Your choice is written in the audit log.",
-  verify: "Check this when the words match the report. A request stays disabled until you do.",
+  verify: "Check this after you have read the quote and the page. A request stays disabled until you do.",
   kpiBudget: "District 1 plus District 6 maintenance, minus the midpoint of costs you have scheduled.",
   kpiBurn: "Share of that maintenance pot already scheduled in this browser.",
   kpiNowo: "Text findings with no matching work order. Click to show only those rows.",
   kpiCost: "Low-to-high estimate for the rows in the queue. Click to sort by the high end.",
   spark: "Lowest of deck, superstructure, substructure, and culvert for each year in the rating history. Joined on the current structure number. A repeated rating is not a new inspection.",
+  quote: "The quote is the extract from that page. The link opens the source PDF. This page does not host the file and does not upload anything. Read the quote before you check the box.",
   search: "Filters the table by bridge number, town, or finding words. It stays on this device.",
   theme: "Switches night and day. Night is the default."
 };
@@ -159,10 +160,12 @@ function renderDetail() {
   const suggest = slot.suggestedDate
     ? (slot.weather || "Poor weather") + ". Suggest " + fmtDay(slot.suggestedDate) + (slot.suggestTemp != null ? ", " + slot.suggestTemp + "F" : "") + (slot.suggestText ? ", " + slot.suggestText : "")
     : "";
-  return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file) + " p." + esc(f.page) + "</p>"
+  const cite = f.page ? ("Page " + f.page) : "No report page";
+  const link = f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">Open the source PDF</a>' : esc(f.file || "");
+  return '<p class="muted">' + (f.ocr ? "OCR, lower confidence. " : "") + (f.simulated ? "SIMULATED finding. " : "") + esc(f.file || "") + "</p>"
     + "<h2>" + esc(f.bdept) + " · " + esc(c.bridge.town || "") + "</h2>"
     + sparkline(c.bridge.trend) + "<p class=\"muted\">" + esc(flatLine(c.bridge)) + " " + hq(HELP.spark) + "</p>"
-    + "<p>" + esc(f.desc) + "</p>"
+    + "<blockquote><p>" + esc(f.quote || f.desc || "") + "</p><p class=\"muted\">" + esc(cite) + ". " + link + " " + hq(HELP.quote) + "</p></blockquote>"
     + (f.note ? "<p class=\"muted\">" + esc(f.note) + "</p>" : "")
     + "<p>Estimate " + rangeText(c.cost) + "</p>"
     + '<label class="check"><input type="checkbox" data-verify ' + (st.verified ? "checked" : "") + "> Words match the report " + hq(HELP.verify) + "</label>"
