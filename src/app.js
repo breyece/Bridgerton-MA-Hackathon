@@ -73,34 +73,42 @@ function recompute() {
   STACK = E.stack(CARDS, S.filter || "all");
 }
 
+function shortTitle(c) {
+  const f = c.finding;
+  const head = f.element ? f.element + " · " : "";
+  const desc = f.desc || "";
+  const text = (head + desc).replace(new RegExp("^" + (f.element || "") + "\\s+" + (f.element || "")), head.trim());
+  return text.length > 72 ? text.slice(0, 70) + "…" : text;
+}
+
+function reminderRow(c, commit) {
+  const f = c.finding, b = c.bridge || {};
+  const open = S.openId === c.id;
+  const verified = !!(S.st[c.id] || {}).verified || c.state === "Active";
+  const wx = E.weatherLine ? E.weatherLine(b, f) : "";
+  const sub = [b.town, b.adt ? b.adt.toLocaleString() + " a day" : "", f.ocr ? "Scanned, check the words" : "", wx].filter(Boolean).join(" · ");
+  return '<li class="rem' + (open ? " open" : "") + '" data-id="' + esc(c.id) + '">'
+    + '<button type="button" class="dot' + (verified ? " on" : "") + '" data-circle aria-label="Done"></button>'
+    + '<div class="rem-body"><button type="button" class="rem-tap" data-more><div class="ttl">' + esc(shortTitle(c)) + '</div><div class="sub">' + esc(sub) + '</div></button>'
+    + '<div class="rem-more"><input class="txt" data-hours value="' + (c.hours == null ? "" : esc(c.hours)) + '" placeholder="Hours" aria-label="Hours">'
+    + '<input class="txt" data-reason placeholder="Reason to defer or escalate" aria-label="Reason">'
+    + '<button class="btn" type="button" data-a="defer">Defer</button>'
+    + '<button class="btn" type="button" data-a="escalate">Escalate</button>'
+    + '<button class="btn" type="button" data-open>Details</button></div></div></li>';
+}
+
 function renderPm(commit) {
   const k = DATA.kpis;
-  const rate = S.rate;
-  const tiles = [
-    ["235-style gap", k.noWorkOrder + " / " + k.findings, (k.pctNoWorkOrder) + "% of parsed findings have no work order of the mapped type opened on or after the inspection. Matching by bridge alone hides this: those bridges do have later orders.", "SIMULATED reports + SIMULATED_work_orders.csv, bridge + WORK_TYPE + DATE_OPENED"],
-    ["Ratings unchanged", (k.rating.pctSame) + "%", k.rating.same + " of " + k.rating.pairs + " consecutive NBI years, 1997–2025. Drops " + k.rating.drops + ", rises " + k.rating.rises + " (" + k.rating.dropToRise + " to 1).", "DERIVED_rating_history.csv, lowest of items 58, 59, 60, 62"],
-    ["Poor, stuck", String(k.poorStuck5), k.poorStuck10 + " of them for 10 or more years. " + k.poorBridges + " bridges are Poor in the 2025 file.", "DERIVED_rating_history.csv, lowest rating ≤ 4 through 2025"],
-    ["Finding → order", (k.medianDaysFindingToWorkOrder == null ? "—" : k.medianDaysFindingToWorkOrder + " days"), "Median where a mapped order exists (" + k.matched + " findings). Only " + k.matchedWithin90 + " matched within 90 days. Urgent with no order: " + k.urgentNoWorkOrder + " of " + k.urgent + ".", "Inspection date to WORK_TYPE match"],
-    ["Order → close", (k.medianDaysWorkOrderToClose == null ? "—" : k.medianDaysWorkOrderToClose + " days"), "Median DATE_OPENED to DATE_CLOSED on Closed orders. Open or Scheduled: " + k.openOrScheduled + ", median age " + k.medianAgeOpenOrScheduledDays + " days. Open older than 180 days: " + k.openOlderThan180 + " of " + k.openOrders + ".", "SIMULATED_work_orders.csv"],
-    ["Need vs program", money(k.needAll), "Owner Item 96 estimates on these " + k.bridges + " bridges. Poor bridges: " + money(k.needPoor) + ". Statewide bridge program average " + money(DATA.budgets.bridgeProgramAnnual) + " a year is a different pot.", "DERIVED_bridges.csv TOTAL_IMP_COST_096 × $1,000"]
-  ];
-  const crewRows = DATA.crews.map(c => "<tr><td>" + esc(c.id) + (c.bookable ? "" : " · no calendar") + "</td><td>" + esc(c.backlogHours) + " h</td><td>" + (c.hoursPerWeek == null ? "—" : c.hoursPerWeek) + "</td><td>" + esc(c.bookedThrough || "—") + "</td><td>" + (c.size == null ? "—" : c.size) + "</td></tr>").join("");
-  const poorRows = DATA.poorStuck.slice(0, 8).map(p => "<tr><td>" + esc(p.bdept) + "</td><td>" + esc(p.town) + "</td><td>" + p.years + "</td><td>" + (p.lowest == null ? "—" : p.lowest) + "</td><td>" + (p.adt == null ? "—" : p.adt.toLocaleString()) + "</td></tr>").join("");
-  const b = S.budgets;
-  const value = "235 findings never became a work order. Where a match exists, the median wait is " + k.medianDaysFindingToWorkOrder + " days. A closed order in this log takes " + k.medianDaysWorkOrderToClose + " days. This sitting has committed " + money(commit.total) + ".";
-  return '<section><h2>This sitting</h2><p class="q">' + esc(value) + '</p><div class="kpis"><div class="tile"><div class="l">Budget committed by approvals</div><div class="n">' + money(commit.total) + '</div><div class="l">Allocation minus approved task cost. A line with no unit match is left out, not guessed.</div><div class="trace">Pots in reference/budgets.md. Task dollars from DERIVED_unit_costs.csv and the crew rate.</div></div><div class="tile"><div class="l">Crew rate</div><div class="n">' + (rate ? "$" + rate : "—") + '</div><div class="l">' + esc(DATA.budgets.laborLabel) + ". " + esc(DATA.budgets.laborBasis) + '</div></div></div></section>'
-    + '<section><h2>The gap</h2><div class="kpis">' + tiles.map(t => '<article class="tile"><div class="l">' + esc(t[0]) + '</div><div class="n">' + esc(t[1]) + '</div><div class="l">' + esc(t[2]) + '</div><div class="trace">' + esc(t[3]) + '</div></article>').join("") + "</div></section>"
-    + '<section><h2>Yearly budget remaining</h2><p class="subsum">Editable allocations. Remaining = allocation minus estimated cost of findings you approved. State bridges draw on the district maintenance line unless you switch them to the statewide program average.</p>'
-    + budgetField("district01", "District 1 FY2026 systematic bridge maintenance (STIP 612069)", b.district01, DATA.budgets.districtMaintenanceUrl)
-    + budgetField("district06", "District 6 FY2026 systematic bridge maintenance (STIP 612082)", b.district06, DATA.budgets.districtMaintenanceUrl)
-    + budgetField("program", "Bridge Program annual average ($7.111B FY27–31 ÷ 5)", b.program, DATA.budgets.bridgeProgramUrl)
-    + '<p class="trace"><label><input type="checkbox" id="useProgram" ' + (b.useProgram ? "checked" : "") + "> Charge state-owned bridges to the statewide program average instead of the district line</label></p>"
-    + budgetField("smallBridge", "Small Bridge Program annual average ($75M FY27–31 ÷ 5)", b.smallBridge, DATA.budgets.smallBridgeUrl)
-    + budgetField("smallBridgeCap", "Small Bridge construction cap (repo says $500,000; a 2026 award was $3,000,000)", b.smallBridgeCap, DATA.budgets.smallBridgeCapUrl)
-    + chapterFields()
-    + "<p class=\"trace\">" + esc(DATA.budgets.chapter90Note) + " " + esc(DATA.budgets.bridgeProgramNote) + "</p></section>"
-    + '<section><h2>Backlog by crew</h2><p class="subsum">SIMULATED. Hours are EST_HOURS on Open, Scheduled, and Deferred - winter orders. D1-BRG3 is listed because work orders name it; the calendar does not, so it cannot be booked.</p><table><thead><tr><th>Crew</th><th>Backlog</th><th>Hours/week</th><th>Booked through</th><th>Size</th></tr></thead><tbody>' + crewRows + "</tbody></table></section>"
-    + '<section><h2>Poor bridges, 5 or more years</h2><table><thead><tr><th>Bridge</th><th>Town</th><th>Years</th><th>Lowest</th><th>ADT</th></tr></thead><tbody>' + poorRows + '</tbody></table><p class="trace">' + DATA.poorStuck.length + " bridges. Showing 8.</p></section>";
+  const left = (S.budgets.district01 || 0) + (S.budgets.district06 || 0) - (commit.byPot.district01 || 0) - (commit.byPot.district06 || 0);
+  const crews = (DATA.crews || []).filter(c => c.bookable).length;
+  const sample = Object.values(DATA.bridges || {}).find(b => b.forecast);
+  const workable = sample && sample.forecast ? sample.forecast.workable7 : null;
+  return '<div class="kpi"><span>Budget left</span><b>' + money(left) + '</b></div>'
+    + '<div class="kpi"><span>No work order</span><b>' + k.noWorkOrder + '</b></div>'
+    + '<div class="kpi"><span>Days to a matching order</span><b>' + (k.medianDaysFindingToWorkOrder == null ? "—" : k.medianDaysFindingToWorkOrder) + '</b></div>'
+    + '<div class="kpi"><span>Crews with room</span><b>' + crews + '</b></div>'
+    + '<p class="sub">' + (workable == null ? "" : workable + " of the next 7 forecast days look workable. ")
+    + 'District maintenance left, after approvals. <button type="button" class="btn" id="pmMore">Sources</button></p>';
 }
 
 function budgetField(key, label, value, url) {
@@ -197,7 +205,7 @@ function cardArticle(c, i, commit) {
 function renderDispatcher(commit) {
   const raisedAll = STACK.filter(c => c.state === "Raised");
   const raised = raisedAll.filter(c => !c.finding.ocr);
-  const ocrRaised = raisedAll.filter(c => c.finding.ocr);
+  const ocr = raisedAll.filter(c => c.finding.ocr);
   const key = (S.asOf || "") + "|" + (S.filter || "all");
   if (S.batchKey !== key || !S.batchIds) {
     S.batchIds = E.dayBatch(raised).map(c => c.id);
@@ -205,49 +213,28 @@ function renderDispatcher(commit) {
     save();
   }
   const still = S.batchIds.map(id => raised.find(c => c.id === id)).filter(Boolean);
-  const cleared = S.batchIds.length > 0 && still.length === 0 && raised.length >= 0;
-  let html = "<section><h2>Needs you · this batch</h2>";
-  if (!raised.length) {
-    html += '<div class="empty"><b>Queue is clear</b>Every parsed finding in this filter has a decision, or none were raised.</div>';
-  } else if (!still.length) {
-    html += '<div class="empty"><b>Today’s batch is clear</b>Approvals in this sitting keep <b>' + commit.crossings.toLocaleString() + '</b> daily crossings on a path that now has a work order in this desk. Nothing was sent.'
-      + '<div style="margin-top:12px"><button class="btn p" type="button" id="nextBatch">Next batch</button></div></div>';
-  } else {
-    html += still.map((c, i) => cardArticle(c, i, commit)).join("");
-    html += '<p class="trace">' + still.length + " in this batch · " + raised.length + " still raised in this filter. The day stops at this bridge group.</p>";
-  }
-  if (ocrRaised.length) {
-    html += "<section><h2>Scanned reports · OCR · lower confidence</h2><p class=\"subsum\">Read from the page image. Check the sentence before you approve. These do not lead the day.</p>";
-    html += ocrRaised.slice(0, 4).map(c => cardArticle(c, 1, commit)).join("");
-    if (ocrRaised.length > 4) html += '<p class="trace">' + (ocrRaised.length - 4) + " more scanned findings are in the stack. Open the next ones from the list below as you clear the day.</p>";
-    html += "</section>";
-  }
-  const rest = STACK.filter(c => c.state !== "Raised" && !c.finding.ocr);
-  html += "</section>";
-  if (rest.length) {
-    html += "<section><h2>Decided</h2><div class=\"list\">" + rest.slice(0, 12).map(c => '<button class="item" type="button" data-id="' + esc(c.id) + '" data-open><div class="tx"><div class="ttl">' + esc(c.finding.bdept) + " · " + esc(c.finding.desc.slice(0, 80)) + '</div><div class="by">' + esc(c.state) + "</div></div><span class=\"pri\">" + c.priority + "</span></button>").join("") + "</div></section>";
-  }
+  let html = "";
+  if (!raised.length) html = '<div class="empty"><b>Clear</b>Nothing is waiting.</div>';
+  else if (!still.length) html = '<div class="empty"><b>Done for now</b>Today’s approvals keep ' + commit.crossings.toLocaleString() + ' daily crossings on a path with a desk order. Nothing was sent.<div style="margin-top:12px"><button class="btn p" type="button" id="nextBatch">Next</button></div></div>';
+  else html = '<ul class="rem-list">' + still.map(c => reminderRow(c, commit)).join("") + '</ul>';
+  if (ocr.length) html += '<h2 style="margin-top:28px">Scanned</h2><ul class="rem-list">' + ocr.slice(0, 6).map(c => reminderRow(c, commit)).join("") + '</ul>';
   return html;
 }
 
-function renderEngineer(commit) {
+function renderEngineer() {
   const active = STACK.filter(c => c.state === "Active");
-  if (!active.length) return '<div class="empty"><b>No approved orders</b>The engineer stack stays empty until a dispatcher verifies a finding and approves it. Nothing here is submitted.</div>';
-  return "<section><h2>Approved work orders</h2>" + active.map(c => {
-    const st = S.st[c.id] || {};
-    const slot = c.slot || {};
-    return '<article class="raised" data-id="' + esc(c.id) + '"><p class="why">' + esc(st.woId || "Approved") + "</p>"
-      + "<h3 class=\"ttl\">" + esc(c.finding.bdept) + " · " + esc(c.bridge.town) + "</h3>"
-      + "<p class=\"by\">" + esc(c.finding.desc) + "</p>"
-      + "<div class=\"facts\">"
-      + "<div class=\"fact\"><b>Task</b>" + esc((c.finding.mappedTypes || []).join("; ") || "Contract / no work type") + "</div>"
-      + "<div class=\"fact\"><b>Cost</b>" + money(c.cost.total) + (c.cost.partial ? " · partial" : "") + "</div>"
-      + "<div class=\"fact\"><b>Crew</b>" + (slot.ok ? esc(slot.crew) + " · " + slot.hours + " h" : esc(slot.reason || "—")) + "</div>"
-      + "<div class=\"fact\"><b>Slot</b>" + (slot.ok ? fmtDay(slot.date) : "Not booked") + "</div>"
-      + "<div class=\"fact\"><b>Approved by</b>" + esc(st.approvedBy || "—") + " · " + esc(st.approvedAt ? st.approvedAt.slice(0, 16).replace("T", " ") : "") + "</div>"
-      + "<div class=\"fact\"><b>Bridge</b>" + esc(c.bridge.facility) + " · ADT " + (c.bridge.adt == null ? "—" : c.bridge.adt.toLocaleString()) + "</div>"
-      + "</div><p class=\"trace\">SIMULATED crew calendar. Booked only on or after the day after BOOKED_THROUGH" + (slot.winter ? ", and not during the Dec 1–Mar 31 ban for this task." : ".") + " Local desk id " + esc(st.woId || "") + " was not sent to anyone.</p></article>";
-  }).join("") + "</section>";
+  if (!active.length) return '<div class="empty"><b>Nothing scheduled</b>A verified approval shows up here. Nothing is sent.</div>';
+  const c = active[0];
+  const st = S.st[c.id] || {};
+  const slot = c.slot || {};
+  const when = slot.ok ? fmtDay(slot.date) : "Not set";
+  const thread = S.log.filter(l => l.structure === c.structure || l.findingId === c.id).map(l =>
+    '<div class="bubble"><b>' + esc(l.who || "Someone") + '</b> ' + esc(l.action) + '<div class="sub">' + esc((l.at || "").slice(0, 16).replace("T", " ")) + '</div></div>'
+  ).join("");
+  return '<p class="clock">' + esc(when) + '</p><p class="clock-sub">' + esc(slot.ok ? slot.crew : (slot.reason || "No crew slot")) + (slot.weather ? " · " + esc(slot.weather) : "") + '</p>'
+    + '<label class="toggle">On the board <input type="checkbox" data-briefed data-id="' + esc(c.id) + '"' + (st.briefed ? " checked" : "") + '></label>'
+    + '<h2>Thread</h2><div class="thread">' + (thread || '<div class="bubble">No messages yet.</div>') + '</div>'
+    + (active.length > 1 ? '<p class="sub">' + (active.length - 1) + ' more approved. The latest slot is the one above.</p>' : '');
 }
 
 function sheetHTML(c) {
@@ -282,9 +269,9 @@ function render() {
   recompute();
   const commit = E.commitments(CARDS, S);
   const k = DATA.kpis;
-  document.getElementById("sum").innerHTML = "<b>" + k.noWorkOrder + "</b> of <b>" + k.findings + "</b> text findings have no matching work order.";
-  document.getElementById("subsum").textContent = (k.ocrFindings ? k.ocrFindings + " more findings were read from scanned pages (OCR, lower confidence). " : "") + "Real NBI ratings: " + k.rating.pctSame + "% of year-to-year pairs unchanged. This page sends nothing.";
-  document.getElementById("banner").innerHTML = "<b>SIMULATED</b> findings, work orders, and crews. <b>PUBLIC</b> NBI ratings, NOAA storms, bid prices. Human sign-off on every action. " + esc(DATA.budgets.laborLabel) + " crew rate.";
+  const titles = { dispatcher: "Today<em>.</em>", engineer: "Crew<em>.</em>", pm: "Month<em>.</em>" };
+  document.querySelector("h1").innerHTML = titles[S.role] || titles.dispatcher;
+  document.getElementById("sum").textContent = S.role === "dispatcher" ? "Tap the circle when it is right." : S.role === "engineer" ? "The next slot." : "Four numbers.";
   document.querySelectorAll("#roles button").forEach(bt => bt.setAttribute("aria-pressed", bt.dataset.role === S.role ? "true" : "false"));
   document.getElementById("asof").value = S.asOf;
   document.getElementById("who").value = S.who || "";
@@ -295,7 +282,7 @@ function render() {
   if (S.role === "pm") pm.innerHTML = renderPm(commit);
   if (S.role === "dispatcher") d.innerHTML = renderDispatcher(commit);
   if (S.role === "engineer") g.innerHTML = renderEngineer(commit);
-  document.getElementById("foot").textContent = "Decisions stay in this browser. Export the CSV for the audit file. Scanned findings are OCR and marked lower confidence. Nine public town reports use a different form and are not in the " + k.findings + " text findings.";
+  document.getElementById("foot").textContent = "Stays on this device. Nothing is sent.";
 }
 
 function correctionsFrom(host) {
@@ -361,6 +348,33 @@ document.addEventListener("click", e => {
     const next = cur === "dark" ? "light" : cur === "light" ? "" : "dark";
     if (next) root.setAttribute("data-theme", next); else root.removeAttribute("data-theme");
     document.querySelector(".menu").open = false;
+    return;
+  }
+  if (t.id === "pmMore") {
+    const k = DATA.kpis;
+    document.getElementById("shBody").innerHTML = "<h2 id=\"shTitle\">Sources</h2><p>" + k.noWorkOrder + " of " + k.findings + " text findings have no matching work order. Median days to a match: " + k.medianDaysFindingToWorkOrder + ". Ratings unchanged: " + k.rating.pctSame + "%. Poor for 5 or more years: " + k.poorStuck5 + ".</p><p class=\"trace\">SIMULATED reports and work orders. NBI ratings are public. Forecast is api.weather.gov, fetched at build time.</p><p><button type=\"button\" class=\"btn\" id=\"closeSheet\">Close</button></p>";
+    document.body.classList.add("sheet-open");
+    return;
+  }
+  const more = t.closest && t.closest("[data-more]");
+  if (more) {
+    const id = more.closest("[data-id]").dataset.id;
+    S.openId = S.openId === id ? null : id;
+    save(); render();
+    return;
+  }
+  const circle = t.closest && t.closest("[data-circle]");
+  if (circle) {
+    const host = circle.closest("[data-id]");
+    const id = host.dataset.id;
+    const hoursEl = host.querySelector("[data-hours]");
+    const hours = hoursEl && hoursEl.value !== "" ? hoursEl.value : (S.st[id] || {}).hours;
+    if (hours == null || hours === "") { S.openId = id; save(); showErr("Add hours, then tap the circle."); render(); return; }
+    const st = S.st[id] = Object.assign({}, S.st[id]);
+    st.verified = true;
+    st.hours = hours;
+    save();
+    doAnswer(id, "approve", host);
     return;
   }
   if (t.dataset && t.dataset.role) { S.role = t.dataset.role; save(); render(); return; }
@@ -447,6 +461,22 @@ function openSettings() {
   };
 }
 
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (!t.matches || !t.matches("[data-briefed]")) return;
+  doAnswer(t.dataset.id, "briefed", t.closest("[data-id]") || document.body);
+});
+let swipe = null;
+document.addEventListener("pointerdown", e => {
+  const row = e.target.closest && e.target.closest(".rem");
+  if (!row || e.target.closest("button,input,textarea,select")) return;
+  swipe = { id: row.dataset.id, x: e.clientX };
+});
+document.addEventListener("pointerup", e => {
+  if (!swipe) return;
+  if (swipe.x - e.clientX > 48) { S.openId = swipe.id; save(); render(); }
+  swipe = null;
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("sheet-open"); });
 render();
 }

@@ -102,6 +102,27 @@ body.sheet-open #scrim{opacity:1;pointer-events:auto}
 .track i{display:block;height:100%;background:var(--moss)}
 #out{width:100%;min-height:80px;font:12px ui-monospace,monospace;border:0;border-radius:10px;background:var(--card);padding:8px;display:none}
 .foot{color:var(--ink2);font-size:12.5px;line-height:1.45}
+.rem-list{list-style:none;margin:8px 0 0;padding:0;background:var(--card);border:1px solid var(--sep);overflow:hidden}
+.rem{display:flex;gap:14px;align-items:flex-start;padding:16px 16px;border-bottom:.5px solid var(--sep)}
+.rem:last-child{border-bottom:0}
+.dot{width:28px;height:28px;min-height:28px;border-radius:50%;corner-shape:round;border:2px solid var(--ink3);flex:none;margin-top:2px;padding:0}
+.dot.on{background:var(--moss);border-color:var(--moss)}
+.rem-body{flex:1}
+.rem-tap{display:block;width:100%;text-align:left;padding:0}
+.rem .ttl{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.rem .sub{color:var(--ink2);font-size:15px;margin-top:3px}
+.rem-more{display:none;gap:8px;margin-top:12px}
+.rem.open .rem-more{display:flex;flex-wrap:wrap}
+.clock{font:400 72px/0.95 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.04em;margin:8px 0 4px}
+.clock-sub{color:var(--ink2);font-size:17px;margin:0 0 18px}
+.thread{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.bubble{align-self:flex-start;max-width:88%;background:var(--fill);padding:10px 14px;font-size:15px}
+.bubble b{font-weight:600}
+.kpi{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 2px;border-bottom:.5px solid var(--sep)}
+.kpi b{font:500 32px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-size:17px}
+.who{margin:8px 0 18px}
+.who input{width:100%;min-height:40px;border:0;background:var(--fill);padding:0 12px}
 .settings .rule{border-top:.5px solid var(--sep);padding:8px 0}
 @media(max-width:640px){.kpis,.facts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -114,6 +135,10 @@ body.sheet-open #scrim{opacity:1;pointer-events:auto}
   <h1>Bridge <em>follow-up.</em></h1>
   <details class="menu"><summary aria-label="More">···</summary>
     <div class="pop">
+      <label>As of <input type="date" id="asof"></label>
+      <label>Rate $/h <input id="rate" inputmode="decimal" style="width:88px"></label>
+      <label>District <select id="filter"><option value="all">All</option><option value="01">District 1</option><option value="06">District 6</option></select></label>
+      <button id="demoDay" type="button">Demo day</button>
       <button id="undo" type="button">Undo last action</button>
       <button id="copy" type="button">Export decision log (CSV)</button>
       <button id="settingsBtn" type="button">Work-type map</button>
@@ -123,27 +148,14 @@ body.sheet-open #scrim{opacity:1;pointer-events:auto}
   </details>
 </header>
 <p class="sum" id="sum"></p>
-<p class="subsum" id="subsum"></p>
-<p class="banner" id="banner"></p>
+<p class="subsum" id="subsum" hidden></p>
+<p class="banner" id="banner" hidden></p>
 <div class="seg" id="roles" role="group" aria-label="Role">
-  <button type="button" data-role="pm">Project manager</button>
-  <button type="button" data-role="dispatcher">Dispatcher</button>
-  <button type="button" data-role="engineer">Engineer</button>
+  <button type="button" data-role="dispatcher">Today</button>
+  <button type="button" data-role="engineer">Crew</button>
+  <button type="button" data-role="pm">Month</button>
 </div>
-<div class="row">
-  <label>As of <input type="date" id="asof"></label>
-  <button type="button" class="btn" id="demoDay">Demo day</button>
-  <label>Signing as <input id="who" autocomplete="name" placeholder="Name or title"></label>
-  <label>Crew rate $/h <input id="rate" inputmode="decimal" style="width:88px"></label>
-  <span class="flag" id="rateFlag">estimate, adjustable</span>
-  <label>District
-    <select id="filter">
-      <option value="all">All</option>
-      <option value="01">District 1</option>
-      <option value="06">District 6</option>
-    </select>
-  </label>
-</div>
+<label class="who">Your name <input id="who" autocomplete="name" placeholder="Name"></label>
 <p class="err" id="err" hidden></p>
 <textarea id="out" readonly aria-label="Decision log CSV"></textarea>
 <div id="pm"></div>

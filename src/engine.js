@@ -539,6 +539,9 @@
       label = "Set hours " + st.hours;
     } else if (action === "verify") {
       label = "Verified extraction";
+    } else if (action === "briefed") {
+      st.briefed = !st.briefed;
+      label = st.briefed ? "On the board" : "Off the board";
     } else if (action !== "correct") {
       next.hist.pop();
       return { ok: false, error: "Unknown action.", state: next };
