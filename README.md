@@ -1,5 +1,24 @@
 # Grok Bot Hackathon: Massachusetts Infrastructure
 
+## Local Bridges agent
+
+The implemented review workflow lives in [`bridge-agent/`](bridge-agent/AGENTS.md).
+Open its [five-bridge review queue](bridge-agent/runs/_index.md) or follow the
+[runbook](bridge-agent/RUNBOOK.md) to process another inspection report.
+
+```sh
+python3 bridge-agent/_tools/server.py
+```
+
+Open `http://127.0.0.1:8765` for the interactive review workbench. CLI access:
+
+```sh
+python3 bridge-agent/_tools/bridge.py status demo-boston-critical
+python3 bridge-agent/_tools/bridge.py context demo-boston-critical F005
+```
+
+---
+
 > **Disclaimer:** Hackathon exercise using public and simulated data.
 
 **Saturday, December 5, 2026 · Enlaye office, 114 Western Ave, Allston, MA 02134 · All times Eastern Time (ET)**
